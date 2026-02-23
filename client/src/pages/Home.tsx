@@ -16,13 +16,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
-      {/* Left Column: Profile & Contact */}
-      <div className="w-full md:w-[25%] lg:w-[20%] border-r border-border flex flex-col min-h-screen">
-        <div className="p-4 border-b border-border h-[60px] flex items-center">
+      {/* Left Column: Profile & Contact - FIXED */}
+      <div className="w-full md:w-[25%] lg:w-[20%] border-r border-border flex flex-col h-screen sticky top-0 bg-white z-10">
+        <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
           <span className="uppercase tracking-wide">CARGO DEMO TEMPLATE</span>
         </div>
         
-        <div className="p-4 flex-grow flex flex-col">
+        <div className="p-4 flex-grow flex flex-col overflow-y-auto">
           <div className="mb-8">
             <h2 className="uppercase tracking-wide mb-4">PROFILE (SAMPLE)</h2>
             <div className="mb-4">
@@ -42,19 +42,19 @@ export default function Home() {
             <h2 className="uppercase tracking-wide mb-4 hover:opacity-50 cursor-pointer">CONTACT</h2>
           </div>
           
-          <div className="mt-auto pt-8">
+          <div className="mt-auto pt-8 pb-4">
             <span className="text-gray-400">{time}</span>
           </div>
         </div>
       </div>
 
-      {/* Middle Column: Material (Projects) */}
+      {/* Middle Column: Material (Projects) - SCROLLABLE */}
       <div className="w-full md:w-[50%] lg:w-[55%] border-r border-border flex flex-col min-h-screen">
-        <div className="p-4 border-b border-border h-[60px] flex items-center">
+        <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
           <span className="uppercase tracking-wide">MATERIAL (SAMPLE)</span>
         </div>
         
-        <div className="p-4 flex flex-col gap-12 overflow-y-auto">
+        <div className="p-4 flex flex-col gap-12">
           {/* Project 1 */}
           <div>
             <div className="bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group">
@@ -103,13 +103,13 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Right Column: CV */}
-      <div className="w-full md:w-[25%] lg:w-[25%] flex flex-col min-h-screen">
-        <div className="p-4 border-b border-border h-[60px] flex items-center">
+      {/* Right Column: CV - FIXED */}
+      <div className="w-full md:w-[25%] lg:w-[25%] flex flex-col h-screen sticky top-0 bg-white z-10 hidden md:flex">
+        <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
           <span className="uppercase tracking-wide">CV (SAMPLE)</span>
         </div>
         
-        <div className="p-4 overflow-y-auto">
+        <div className="p-4 overflow-y-auto flex-grow pb-8">
           {/* Education */}
           <div className="grid grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
             <div className="col-span-1">Education</div>
