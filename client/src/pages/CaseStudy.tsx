@@ -1,6 +1,5 @@
 import { useRoute } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 
 import project1 from "@/assets/images/project-1.png";
@@ -45,71 +44,54 @@ export default function CaseStudy() {
   if (!project) return <div>Project not found</div>;
 
   return (
-    <div className="min-h-screen bg-background pt-32 pb-24">
-      <div className="px-6 md:px-12 max-w-[1600px] mx-auto">
-        
-        <Link href="/" className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors mb-16 group">
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Works
-        </Link>
+    <div className="min-h-screen bg-white text-black pb-32">
+       {/* Hero Image Full Bleed */}
+       <motion.div 
+         initial={{ opacity: 0 }}
+         animate={{ opacity: 1 }}
+         transition={{ duration: 1.2 }}
+         className="w-full h-screen relative bg-gray-100 overflow-hidden"
+       >
+         <img 
+           src={project.image} 
+           alt={project.title}
+           className="w-full h-full object-cover filter grayscale"
+           data-testid={`img-case-study-${projectId}`}
+         />
+         
+         {/* Overlay Title */}
+         <div className="absolute inset-0 flex items-end p-6 md:p-12 mix-blend-difference text-white pb-24 md:pb-12">
+           <h1 className="font-serif text-[12vw] leading-[0.9] tracking-tighter indent-[-0.03em]">{project.title}</h1>
+         </div>
+       </motion.div>
 
-        {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 mb-16 md:mb-24"
-        >
-          <div className="md:col-span-8">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif leading-[1.1] mb-6">
-              {project.title}
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground font-light max-w-2xl leading-relaxed">
+       {/* Project Details */}
+       <div className="px-6 md:px-12 mt-24 md:mt-32 max-w-[2000px] mx-auto grid grid-cols-12 gap-x-4 md:gap-x-6">
+         <div className="col-span-12 md:col-span-3 font-sans text-[10px] uppercase tracking-[0.2em] text-black/40 flex flex-col gap-8 mb-16 md:mb-0">
+            <div>
+              <span className="block mb-2 text-black">Client</span>
+              {project.client}
+            </div>
+            <div>
+              <span className="block mb-2 text-black">Role</span>
+              {project.role}
+            </div>
+            <div>
+              <span className="block mb-2 text-black">Year</span>
+              {project.year}
+            </div>
+         </div>
+
+         <div className="col-span-12 md:col-span-7 md:col-start-5">
+            <p className="font-serif text-4xl md:text-5xl lg:text-[4vw] leading-[1.1] tracking-tight text-balance">
               {project.description}
             </p>
-          </div>
-          
-          <div className="md:col-span-3 md:col-start-10 flex flex-col gap-6 pt-4 border-t md:border-t-0 md:border-l border-border md:pl-6">
-            <div>
-              <span className="text-xs uppercase tracking-widest text-muted-foreground block mb-1">Client</span>
-              <span className="font-serif text-lg">{project.client}</span>
-            </div>
-            <div>
-              <span className="text-xs uppercase tracking-widest text-muted-foreground block mb-1">Role</span>
-              <span className="font-serif text-lg">{project.role}</span>
-            </div>
-            <div>
-              <span className="text-xs uppercase tracking-widest text-muted-foreground block mb-1">Year</span>
-              <span className="font-serif text-lg">{project.year}</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Hero Image */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="w-full aspect-[16/9] md:h-[80vh] bg-muted overflow-hidden mb-16 md:mb-32"
-        >
-          <img 
-            src={project.image} 
-            alt={project.title}
-            className="w-full h-full object-cover filter grayscale"
-            data-testid={`img-case-study-${projectId}`}
-          />
-        </motion.div>
-
-        {/* Story Section Placeholder */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 max-w-5xl mx-auto">
-          <div className="md:col-span-10 md:col-start-2 prose prose-lg dark:prose-invert">
-            <p className="text-xl font-serif leading-relaxed text-balance">
-              The project required a deep dive into the brand's core values, stripping away years of accumulated noise to find the fundamental truth of the product. By focusing on essential typography and a rigorous grid system, we were able to create an experience that feels both timeless and aggressively modern.
+            
+            <p className="font-sans text-base md:text-lg leading-[1.8] mt-16 max-w-2xl text-black/70">
+               The project required a deep dive into the brand's core values, stripping away years of accumulated noise to find the fundamental truth of the product. By focusing on essential typography and a rigorous grid system, we were able to create an experience that feels both timeless and aggressively modern.
             </p>
-          </div>
-        </div>
-
-      </div>
+         </div>
+       </div>
     </div>
   );
 }

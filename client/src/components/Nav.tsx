@@ -1,23 +1,39 @@
 import { Link, useLocation } from "wouter";
-import { motion } from "framer-motion";
 
 export function Nav() {
   const [location] = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 mix-blend-difference px-6 py-8 md:px-12 flex justify-between items-start pointer-events-none">
-      <Link href="/" className="font-serif text-2xl font-medium tracking-tight text-white pointer-events-auto hover:opacity-70 transition-opacity">
-        Studio.
-      </Link>
-      
-      <div className="flex flex-col gap-2 items-end pointer-events-auto">
-        <Link href="/" className={`text-sm uppercase tracking-widest text-white transition-opacity ${location === '/' ? 'opacity-100' : 'opacity-40 hover:opacity-100'}`}>
-          Selected Works
-        </Link>
-        <Link href="/about" className={`text-sm uppercase tracking-widest text-white transition-opacity ${location === '/about' ? 'opacity-100' : 'opacity-40 hover:opacity-100'}`}>
-          Information
+    <>
+      <div className="fixed top-6 left-6 z-50 mix-blend-difference pointer-events-none text-white">
+        <Link href="/">
+          <a className="font-sans text-[10px] uppercase tracking-[0.2em] pointer-events-auto hover:opacity-50 transition-opacity">
+            Studio K—
+          </a>
         </Link>
       </div>
-    </nav>
+      
+      <div className="fixed top-6 right-6 z-50 mix-blend-difference pointer-events-none text-white">
+        <Link href="/">
+          <a className={`font-sans text-[10px] uppercase tracking-[0.2em] pointer-events-auto transition-opacity ${location === '/' ? 'opacity-100' : 'opacity-40 hover:opacity-100'}`}>
+            Selected Works
+          </a>
+        </Link>
+      </div>
+
+      <div className="fixed bottom-6 left-6 z-50 mix-blend-difference pointer-events-none text-white">
+        <Link href="/about">
+          <a className={`font-sans text-[10px] uppercase tracking-[0.2em] pointer-events-auto transition-opacity ${location === '/about' ? 'opacity-100' : 'opacity-40 hover:opacity-100'}`}>
+            Information
+          </a>
+        </Link>
+      </div>
+
+      <div className="fixed bottom-6 right-6 z-50 mix-blend-difference pointer-events-none text-white">
+         <a href="mailto:hello@studio.com" className="font-sans text-[10px] uppercase tracking-[0.2em] pointer-events-auto opacity-40 hover:opacity-100 transition-opacity">
+          Contact
+        </a>
+      </div>
+    </>
   );
 }

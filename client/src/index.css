@@ -4,98 +4,29 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-primary-border: hsl(var(--primary-border));
-  --color-accent-border: hsl(var(--accent-border));
-  --color-card-border: hsl(var(--card-border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
+  /* Cargo-style typography stack */
+  --font-serif: "GT Super", "Freight Text Pro", "Tiempos Headline", "Playfair Display", Georgia, serif;
+  --font-sans: "Suisse Int'l", "Helvetica Neue", Helvetica, Arial, sans-serif;
   
-  --font-sans: 'Inter', "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  
+  --color-background: 0 0% 100%;
+  --color-foreground: 0 0% 0%;
+  --color-muted: 0 0% 96%;
+  --color-muted-foreground: 0 0% 40%;
+  --color-border: 0 0% 90%;
 }
 
-/* LIGHT MODE - Monochromatic */
 :root {
-  --background: 0 0% 98%;      /* Very light grey/off-white #FAFAFA */
-  --foreground: 0 0% 10%;      /* Near Black #1A1A1A */
-  
-  --card: 0 0% 100%;           /* Pure White #FFFFFF */
-  --card-foreground: 0 0% 10%; /* Near Black #1A1A1A */
-  
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 10%;
-  
-  --primary: 0 0% 10%;         /* Near Black #1A1A1A */
-  --primary-foreground: 0 0% 98%;
-  
-  --secondary: 0 0% 90%;       /* Light Grey #E5E5E5 */
-  --secondary-foreground: 0 0% 10%;
-  
-  --muted: 0 0% 90%;           /* Light Grey #E5E5E5 */
-  --muted-foreground: 0 0% 40%;/* Medium Grey #666666 */
-  
-  --accent: 0 0% 90%;
-  --accent-foreground: 0 0% 10%;
-  
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 98%;
-  
-  --border: 0 0% 85%;          /* Grey #D9D9D9 */
-  --input: 0 0% 85%;
-  --ring: 0 0% 10%;
-  
-  --radius: 0rem;              /* Sharp corners for Brutalist/Minimalist feel */
-}
-
-.dark {
-  --background: 0 0% 5%;       /* Very dark #0D0D0D */
-  --foreground: 0 0% 95%;      /* Off white #F2F2F2 */
-  
-  --card: 0 0% 8%;             /* Dark grey #141414 */
-  --card-foreground: 0 0% 95%;
-  
-  --popover: 0 0% 8%;
-  --popover-foreground: 0 0% 95%;
-  
-  --primary: 0 0% 95%;         /* Off white */
-  --primary-foreground: 0 0% 5%;
-  
-  --secondary: 0 0% 15%;       /* Dark grey #262626 */
-  --secondary-foreground: 0 0% 95%;
-  
-  --muted: 0 0% 15%;
-  --muted-foreground: 0 0% 60%;
-  
-  --accent: 0 0% 15%;
-  --accent-foreground: 0 0% 95%;
-  
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 95%;
-  
-  --border: 0 0% 20%;
-  --input: 0 0% 20%;
-  --ring: 0 0% 95%;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --border: 0 0% 90%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 40%;
+  --radius: 0rem;
 }
 
 @layer base {
@@ -103,28 +34,17 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground leading-relaxed;
+    @apply font-sans antialiased bg-background text-foreground leading-[1.6];
     font-feature-settings: "rlig" 1, "calt" 1;
   }
   
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif tracking-tight text-balance;
+  ::selection {
+    @apply bg-black text-white;
   }
 }
 
-/* Custom Utilities for Layout */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-  
-  .layout-grid {
-    @apply grid grid-cols-4 md:grid-cols-12 gap-x-4 md:gap-x-6;
-  }
-  
-  .full-bleed {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
   }
 }

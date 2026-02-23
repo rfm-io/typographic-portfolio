@@ -32,60 +32,66 @@ const PROJECTS = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background pt-32 pb-24">
-      <div className="px-6 md:px-12 max-w-[1600px] mx-auto">
-        
-        {/* Intro */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-32 md:mb-48 mt-12 md:mt-24 max-w-4xl"
+    <div className="min-h-screen bg-white text-black">
+      {/* Intro */}
+      <div className="px-6 md:px-12 pt-[25vh] pb-[15vh] max-w-[2000px] mx-auto">
+        <motion.h1 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="font-serif text-[12vw] md:text-[9vw] leading-[0.9] tracking-tighter indent-[-0.05em]"
         >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.1] font-serif">
-            Designing systems that are clear, <br />
-            <span className="italic text-muted-foreground">purposeful</span>, and beautiful.
-          </h1>
-        </motion.div>
+          Selected <span className="italic font-light text-black/40">Works</span><br/>
+          (2023—2024)
+        </motion.h1>
+      </div>
 
-        {/* Projects List */}
-        <div className="flex flex-col gap-24 md:gap-40">
-          {PROJECTS.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className={`group flex flex-col ${index % 2 !== 0 ? 'md:items-end' : ''}`}
-            >
-              <Link href={`/case-study/${project.id}`} className={`block w-full ${index % 2 !== 0 ? 'md:w-3/4' : 'md:w-5/6 lg:w-3/4'}`}>
-                <div className="relative overflow-hidden mb-6 aspect-[16/9] md:aspect-auto md:h-[60vh] bg-muted cursor-pointer">
-                  <motion.div 
-                    className="w-full h-full"
-                    whileHover={{ scale: 1.03 }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <img 
-                      src={project.image} 
-                      alt={project.title}
-                      className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
-                      data-testid={`img-project-${project.id}`}
-                    />
-                  </motion.div>
-                </div>
-                
-                <div className="flex justify-between items-start border-t border-border pt-4">
-                  <div>
-                    <span className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">{project.id} — {project.category}</span>
-                    <h2 className="text-2xl md:text-3xl font-serif">{project.title}</h2>
+      {/* Projects */}
+      <div className="px-6 md:px-12 pb-32 max-w-[2000px] mx-auto flex flex-col gap-32 md:gap-[20vh]">
+        {PROJECTS.map((project, index) => (
+          <div key={project.id} className="grid grid-cols-12 gap-x-4 md:gap-x-6 items-end">
+             {/* Staggered project layouts */}
+             {index % 2 === 0 ? (
+                <>
+                  <div className="col-span-12 md:col-span-4 md:col-start-2 mb-6 md:mb-0">
+                     <h2 className="font-serif text-5xl md:text-6xl lg:text-[5vw] leading-[1] tracking-tight mb-6">{project.title}</h2>
+                     <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-black/50">{project.id} — {project.category}</p>
                   </div>
-                  <span className="text-sm">{project.year}</span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+                  <div className="col-span-12 md:col-span-6 md:col-start-7">
+                    <Link href={`/case-study/${project.id}`}>
+                      <a className="block group overflow-hidden bg-gray-100 cursor-pointer">
+                         <img 
+                           src={project.image} 
+                           alt={project.title} 
+                           className="w-full aspect-[4/5] object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.2s] ease-[0.16,1,0.3,1]" 
+                           data-testid={`img-project-${project.id}`}
+                         />
+                      </a>
+                    </Link>
+                  </div>
+                </>
+             ) : (
+                <>
+                  <div className="col-span-12 md:col-span-7 md:col-start-1 order-2 md:order-1 mt-6 md:mt-0">
+                    <Link href={`/case-study/${project.id}`}>
+                      <a className="block group overflow-hidden bg-gray-100 cursor-pointer">
+                         <img 
+                           src={project.image} 
+                           alt={project.title} 
+                           className="w-full aspect-[16/9] object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.2s] ease-[0.16,1,0.3,1]" 
+                           data-testid={`img-project-${project.id}`}
+                         />
+                      </a>
+                    </Link>
+                  </div>
+                  <div className="col-span-12 md:col-span-4 md:col-start-9 order-1 md:order-2 md:pb-[10%]">
+                     <h2 className="font-serif text-5xl md:text-6xl lg:text-[5vw] leading-[1] tracking-tight mb-6">{project.title}</h2>
+                     <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-black/50">{project.id} — {project.category}</p>
+                  </div>
+                </>
+             )}
+          </div>
+        ))}
       </div>
     </div>
   );
