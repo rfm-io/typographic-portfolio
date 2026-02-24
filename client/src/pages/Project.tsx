@@ -25,7 +25,6 @@ export default function Project() {
         </Link>
         <button className="hover:opacity-50">CONTACT</button>
       </div>
-
       {/* Left Column: Profile & Contact */}
       <div className="w-full md:w-[25%] lg:w-[20%] md:border-r border-border flex-col h-screen sticky top-0 bg-white z-10 hidden md:flex">
         <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
@@ -57,7 +56,6 @@ export default function Project() {
           </div>
         </div>
       </div>
-
       {/* Main Content Area */}
       <div className="w-full md:w-[75%] lg:w-[80%] flex flex-col min-h-screen">
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
@@ -107,7 +105,7 @@ export default function Project() {
                 Suspendisse feugiat justo at mauris molestie molestie. Ut mattis urna sed sem pulvinar, 
                 vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien venenatis luctus.
               </p>
-              <p>
+              <p className="text-[12px]">
                 Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. 
                 Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis. Vestibulum euismod 
                 ultrices congue.
