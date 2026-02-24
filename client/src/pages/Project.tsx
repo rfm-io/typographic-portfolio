@@ -100,7 +100,7 @@ export default function Project() {
             </div>
             
             <div className="md:col-span-2 space-y-6 text-sm">
-              <p>
+              <p className="text-[12px]">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
                 Suspendisse feugiat justo at mauris molestie molestie. Ut mattis urna sed sem pulvinar, 
                 vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien venenatis luctus.
