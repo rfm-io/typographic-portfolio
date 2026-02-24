@@ -122,9 +122,39 @@ export default function Home() {
             </div>
           </div>
           
-          {/* Empty Space for scrolling effect like in mockup */}
-          <div className="bg-[#EFEFEF] w-full aspect-[4/1] relative hidden md:block">
-            <div className="absolute left-4 top-1/2 w-3 h-3 bg-white rounded-full z-10 shadow-inner -translate-y-1/2"></div>
+          {/* Project 2 */}
+          <div>
+            <div className="bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group">
+              {/* Binder Holes */}
+              <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+              <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+              
+              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
+                Project Documentation
+              </div>
+              
+              <img 
+                src={project1} 
+                alt="Second Project" 
+                className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
+              />
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+              <div className="mb-2 md:mb-0">
+                2. Second Project
+              </div>
+              <div className="md:pr-12">
+                <p className="mb-4">
+                  <em>Vestibulum Euismod Ultrices, Congue
+                  Suspendisse Aenean Lectus (2024)
+                  Aliquam Faucibus</em>
+                </p>
+                <p>
+                  Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
