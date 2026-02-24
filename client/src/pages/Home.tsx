@@ -41,11 +41,10 @@ export default function Home() {
         </div>
         <button className="hover:opacity-50">CONTACT</button>
       </div>
-
       {/* Left Column: Profile & Contact */}
       <div className={`w-full md:w-[25%] lg:w-[20%] md:border-r border-border flex-col h-screen sticky top-0 bg-white z-10 ${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
-          <span className="uppercase tracking-wide">CARGO DEMO TEMPLATE</span>
+          <span className="uppercase tracking-wide">Roque Montez</span>
         </div>
         
         <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
@@ -73,7 +72,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] lg:w-[55%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
@@ -158,7 +156,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] lg:w-[25%] flex-col h-screen sticky top-0 bg-white z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
