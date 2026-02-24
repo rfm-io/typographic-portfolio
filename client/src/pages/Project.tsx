@@ -1,9 +1,9 @@
-import { Link, useParams } from "wouter";
+import { Link, useRoute } from "wouter";
 import { useState, useEffect } from "react";
 import project1 from "@/assets/images/project-1.png";
 
 export default function Project() {
-  const [params] = useParams();
+  const [, params] = useRoute("/project/:id");
   const [time, setTime] = useState("");
 
   useEffect(() => {
