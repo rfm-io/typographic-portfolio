@@ -69,7 +69,7 @@ export default function Project() {
           </span>
         </div>
         
-        <div className="p-4 flex flex-col gap-8 md:gap-12 pb-24 md:pb-12 max-w-4xl mx-auto w-full">
+        <div className="p-4 flex flex-col gap-8 md:gap-12 pb-24 md:pb-12">
           
           {/* Mobile Header Info (hidden on desktop) */}
           <div className="md:hidden mt-4">
@@ -82,7 +82,7 @@ export default function Project() {
           </div>
 
           {/* Header Image */}
-          <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-[16/9] md:mt-8 relative overflow-hidden">
+          <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-[16/9] mb-4 relative overflow-hidden">
             <img 
               src={project1} 
               alt="Test Project" 
