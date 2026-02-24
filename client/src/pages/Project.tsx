@@ -91,7 +91,7 @@ export default function Project() {
           {/* Content */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
             <div className="md:col-span-4 border-t border-border pt-4">
-              <h3 className="uppercase tracking-wide mb-6 text-gray-400">Project Details</h3>
+              <h3 className="uppercase tracking-wide mb-6">PROJECT DETAILS</h3>
               <div className="flex flex-col gap-4">
                 <div className="flex justify-between border-b border-border pb-4">
                   <span className="text-gray-400">Client</span>
@@ -109,11 +109,11 @@ export default function Project() {
             </div>
             
             <div className="md:col-span-8 border-t border-border pt-4">
-              <h3 className="uppercase tracking-wide mb-6 text-gray-400">Overview</h3>
-              <div className="space-y-6 text-[12px] md:text-[13px] leading-relaxed max-w-2xl">
-                <p className="text-[14px] md:text-[16px] leading-[1.6]">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
-                  Suspendisse feugiat justo at mauris molestie molestie.
+              <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+              <div className="space-y-6">
+                <p>
+                  <em>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
+                  Suspendisse feugiat justo at mauris molestie molestie.</em>
                 </p>
                 <p>
                   Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. 
