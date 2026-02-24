@@ -75,7 +75,7 @@ export default function Home() {
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] lg:w-[55%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
-          <span className="uppercase tracking-wide">MATERIAL (SAMPLE)</span>
+          <span className="uppercase tracking-wide">Portfolio </span>
         </div>
         
         <div className="p-4 flex flex-col gap-12 pb-24 md:pb-12">
