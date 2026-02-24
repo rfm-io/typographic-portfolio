@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 
 export default function Home() {
@@ -81,25 +82,29 @@ export default function Home() {
         <div className="p-4 flex flex-col gap-12 pb-24 md:pb-12">
           {/* Project 1 */}
           <div>
-            <div className="bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group">
-              {/* Binder Holes */}
-              <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
-              <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
-              
-              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
-                Project Documentation
-              </div>
-              
-              <img 
-                src={project1} 
-                alt="Test Project" 
-                className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
-              />
-            </div>
+            <Link href="/project/1">
+              <a className="block bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group cursor-pointer">
+                {/* Binder Holes */}
+                <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+                
+                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
+                  Project Documentation
+                </div>
+                
+                <img 
+                  src={project1} 
+                  alt="Test Project" 
+                  className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
+                />
+              </a>
+            </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
-                1. Test Project
+                <Link href="/project/1">
+                  <a className="hover:underline hover:opacity-50 transition-opacity">1. Test Project</a>
+                </Link>
               </div>
               <div className="md:pr-12">
                 <p className="mb-4">
@@ -122,25 +127,29 @@ export default function Home() {
           
           {/* Project 2 */}
           <div>
-            <div className="bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group">
-              {/* Binder Holes */}
-              <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
-              <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
-              
-              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
-                Project Documentation
-              </div>
-              
-              <img 
-                src={project1} 
-                alt="Second Project" 
-                className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
-              />
-            </div>
+            <Link href="/project/2">
+              <a className="block bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group cursor-pointer">
+                {/* Binder Holes */}
+                <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+                
+                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
+                  Project Documentation
+                </div>
+                
+                <img 
+                  src={project1} 
+                  alt="Second Project" 
+                  className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
+                />
+              </a>
+            </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
-                2. Second Project
+                <Link href="/project/2">
+                  <a className="hover:underline hover:opacity-50 transition-opacity">2. Second Project</a>
+                </Link>
               </div>
               <div className="md:pr-12">
                 <p className="mb-4">
