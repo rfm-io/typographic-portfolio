@@ -159,7 +159,7 @@ export default function Home() {
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] lg:w-[25%] flex-col h-screen sticky top-0 bg-white z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
-          <span className="uppercase tracking-wide">CV (SAMPLE)</span>
+          <span className="uppercase tracking-wide">CV</span>
         </div>
         
         <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
