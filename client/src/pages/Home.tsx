@@ -3,6 +3,7 @@ import project1 from "@/assets/images/project-1.png";
 
 export default function Home() {
   const [time, setTime] = useState("");
+  const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
 
   useEffect(() => {
     const updateTime = () => {
@@ -16,13 +17,38 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
-      {/* Left Column: Profile & Contact - FIXED */}
-      <div className="w-full md:w-[25%] lg:w-[20%] border-r border-border flex flex-col h-screen sticky top-0 bg-white z-10">
+      {/* Mobile Navigation (Sticky Bottom) */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
+        <div className="flex gap-4">
+          <button 
+            onClick={() => setActiveTab('info')} 
+            className={activeTab === 'info' ? 'underline' : 'hover:opacity-50'}
+          >
+            INFO
+          </button>
+          <button 
+            onClick={() => setActiveTab('work')} 
+            className={activeTab === 'work' ? 'underline' : 'hover:opacity-50'}
+          >
+            WORK
+          </button>
+          <button 
+            onClick={() => setActiveTab('cv')} 
+            className={activeTab === 'cv' ? 'underline' : 'hover:opacity-50'}
+          >
+            CV
+          </button>
+        </div>
+        <button className="hover:opacity-50">CONTACT</button>
+      </div>
+
+      {/* Left Column: Profile & Contact */}
+      <div className={`w-full md:w-[25%] lg:w-[20%] md:border-r border-border flex-col h-screen sticky top-0 bg-white z-10 ${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
           <span className="uppercase tracking-wide">CARGO DEMO TEMPLATE</span>
         </div>
         
-        <div className="p-4 flex-grow flex flex-col overflow-y-auto">
+        <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
           <div className="mb-8">
             <h2 className="uppercase tracking-wide mb-4">PROFILE (SAMPLE)</h2>
             <div className="mb-4">
@@ -48,13 +74,13 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Middle Column: Material (Projects) - SCROLLABLE */}
-      <div className="w-full md:w-[50%] lg:w-[55%] border-r border-border flex flex-col min-h-screen">
+      {/* Middle Column: Material (Projects) */}
+      <div className={`w-full md:w-[50%] lg:w-[55%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
           <span className="uppercase tracking-wide">MATERIAL (SAMPLE)</span>
         </div>
         
-        <div className="p-4 flex flex-col gap-12">
+        <div className="p-4 flex flex-col gap-12 pb-24 md:pb-12">
           {/* Project 1 */}
           <div>
             <div className="bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group">
@@ -62,7 +88,7 @@ export default function Home() {
               <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
               <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
               
-              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10">
+              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
                 Project Documentation
               </div>
               
@@ -73,11 +99,11 @@ export default function Home() {
               />
             </div>
             
-            <div className="grid grid-cols-2 gap-8 border-b border-border pb-12">
-              <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+              <div className="mb-2 md:mb-0">
                 1. Test Project
               </div>
-              <div className="pr-12">
+              <div className="md:pr-12">
                 <p className="mb-4">
                   <em>Nemo Ipsum Dolorem, quae Amet Id Magna
                   Duis Voluptas Officia (1925-2006)
@@ -97,22 +123,22 @@ export default function Home() {
           </div>
           
           {/* Empty Space for scrolling effect like in mockup */}
-          <div className="bg-[#EFEFEF] w-full aspect-[4/1] relative">
+          <div className="bg-[#EFEFEF] w-full aspect-[4/1] relative hidden md:block">
             <div className="absolute left-4 top-1/2 w-3 h-3 bg-white rounded-full z-10 shadow-inner -translate-y-1/2"></div>
           </div>
         </div>
       </div>
 
-      {/* Right Column: CV - FIXED */}
-      <div className="w-full md:w-[25%] lg:w-[25%] flex flex-col h-screen sticky top-0 bg-white z-10 hidden md:flex">
+      {/* Right Column: CV */}
+      <div className={`w-full md:w-[25%] lg:w-[25%] flex-col h-screen sticky top-0 bg-white z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
           <span className="uppercase tracking-wide">CV (SAMPLE)</span>
         </div>
         
-        <div className="p-4 overflow-y-auto flex-grow pb-8">
+        <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
           {/* Education */}
-          <div className="grid grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
-            <div className="col-span-1">Education</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
+            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>
             <div className="col-span-2 flex flex-col gap-6">
               <div>
                 Vestibulum Euismod Ultrices<br/>
@@ -132,8 +158,8 @@ export default function Home() {
           </div>
           
           {/* Employment */}
-          <div className="grid grid-cols-3 gap-4 pb-8">
-            <div className="col-span-1">Employment</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8">
+            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Employment</div>
             <div className="col-span-2 flex flex-col gap-6">
               <div>
                 Vestibulum Ultricies<br/>
