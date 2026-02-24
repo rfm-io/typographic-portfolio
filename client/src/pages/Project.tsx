@@ -89,27 +89,42 @@ export default function Project() {
           </div>
           
           {/* Content */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-            <div className="md:col-span-1 border-t md:border-t-0 border-border pt-4 md:pt-0">
-              <h3 className="uppercase tracking-wide mb-4">OVERVIEW</h3>
-              <ul className="space-y-2 text-gray-500">
-                <li><span className="text-foreground">Client:</span> The Fleming Collection</li>
-                <li><span className="text-foreground">Role:</span> Art Direction</li>
-                <li><span className="text-foreground">Year:</span> 2024</li>
-              </ul>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+            <div className="md:col-span-4 border-t border-border pt-4">
+              <h3 className="uppercase tracking-wide mb-6 text-gray-400">Project Details</h3>
+              <div className="flex flex-col gap-4">
+                <div className="flex justify-between border-b border-border pb-4">
+                  <span className="text-gray-400">Client</span>
+                  <span className="text-right">The Fleming Collection</span>
+                </div>
+                <div className="flex justify-between border-b border-border pb-4">
+                  <span className="text-gray-400">Role</span>
+                  <span className="text-right">Art Direction<br/>Web Design</span>
+                </div>
+                <div className="flex justify-between border-b border-border pb-4">
+                  <span className="text-gray-400">Year</span>
+                  <span className="text-right">2024</span>
+                </div>
+              </div>
             </div>
             
-            <div className="md:col-span-2 space-y-6 text-sm">
-              <p className="text-[12px]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
-                Suspendisse feugiat justo at mauris molestie molestie. Ut mattis urna sed sem pulvinar, 
-                vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien venenatis luctus.
-              </p>
-              <p className="text-[12px]">
-                Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. 
-                Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis. Vestibulum euismod 
-                ultrices congue.
-              </p>
+            <div className="md:col-span-8 border-t border-border pt-4">
+              <h3 className="uppercase tracking-wide mb-6 text-gray-400">Overview</h3>
+              <div className="space-y-6 text-[12px] md:text-[13px] leading-relaxed max-w-2xl">
+                <p className="text-[14px] md:text-[16px] leading-[1.6]">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
+                  Suspendisse feugiat justo at mauris molestie molestie.
+                </p>
+                <p>
+                  Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. 
+                  Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis. Vestibulum euismod 
+                  ultrices congue.
+                </p>
+                <p>
+                  Ut mattis urna sed sem pulvinar, vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien 
+                  venenatis luctus. Nullam sit amet elementum sapien.
+                </p>
+              </div>
             </div>
           </div>
           
