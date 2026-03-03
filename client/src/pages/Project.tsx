@@ -109,21 +109,62 @@ export default function Project() {
             </div>
             
             <div className="md:col-span-8 border-t border-border pt-4">
-              <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
-              <div className="space-y-6">
-                <p>
-                  <em>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
-                  Suspendisse feugiat justo at mauris molestie molestie.</em>
-                </p>
-                <p>
-                  Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. 
-                  Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis. Vestibulum euismod 
-                  ultrices congue.
-                </p>
-                <p>
-                  Ut mattis urna sed sem pulvinar, vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien 
-                  venenatis luctus. Nullam sit amet elementum sapien.
-                </p>
+              <div className="space-y-12">
+                {/* Introduction */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+                  <div className="space-y-6">
+                    <p>
+                      <em>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
+                      Suspendisse feugiat justo at mauris molestie molestie.</em>
+                    </p>
+                    <p>
+                      Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. 
+                      Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis. Vestibulum euismod 
+                      ultrices congue.
+                    </p>
+                  </div>
+                </div>
+
+                {/* The Problem */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">THE PROBLEM</h3>
+                  <div className="space-y-6">
+                    <p>
+                      Ut mattis urna sed sem pulvinar, vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien 
+                      venenatis luctus. Nullam sit amet elementum sapien. Vivamus sed dictum mi, vel interdum turpis.
+                    </p>
+                    <p>
+                      Aliquam erat volutpat. Praesent id tincidunt tellus, ac finibus leo. Sed condimentum, lectus 
+                      vitae convallis pellentesque, quam tortor scelerisque nisl, non hendrerit turpis mi nec ex.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Full Width Image Mid-case study */}
+                <div className="bg-[#EFEFEF] w-full aspect-[21/9] relative overflow-hidden my-8">
+                  <img src={project1} className="w-full h-full object-cover mix-blend-multiply opacity-60 grayscale" />
+                </div>
+
+                {/* The Solution */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">APPROACH & SOLUTION</h3>
+                  <div className="space-y-6">
+                    <p>
+                      Cras non sapien non nisl cursus vulputate. Donec sed tellus vel nisi faucibus pulvinar. 
+                      Aenean in vestibulum metus. Maecenas finibus tristique sapien, vel tincidunt mauris cursus sit amet.
+                    </p>
+                    <p>
+                      Morbi et nisi non ipsum sollicitudin cursus et et erat. Fusce aliquet, mi at facilisis facilisis, 
+                      magna arcu viverra odio, vitae venenatis leo mi ut mi.
+                    </p>
+                    <ul className="list-disc pl-4 space-y-2 mt-4">
+                      <li>Conducted user interviews to identify core friction points</li>
+                      <li>Developed a new design system to unify the product ecosystem</li>
+                      <li>Collaborated with engineering to ensure feasible implementation</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
