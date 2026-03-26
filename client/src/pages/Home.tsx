@@ -94,7 +94,7 @@ export default function Home() {
                 
                 <img 
                   src={project1} 
-                  alt="Test Project" 
+                  alt="Sony Ci Workflow" 
                   className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
                 />
               </a>
@@ -103,23 +103,15 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
                 <Link href="/project/1">
-                  <a className="hover:underline hover:opacity-50 transition-opacity">1. Test Project</a>
+                  <a className="hover:underline hover:opacity-50 transition-opacity uppercase">1. Sony Ci Workflow</a>
                 </Link>
               </div>
               <div className="md:pr-12">
                 <p className="mb-4">
-                  <em>Nemo Ipsum Dolorem, quae Amet Id Magna
-                  Duis Voluptas Officia (1925-2006)
-                  Est Commodo Dignissim</em>
+                  <em>Designing a Seamless VFX Workflow for Film Production</em>
                 </p>
                 <p>
-                  Lorem ipsum dolor sit amet, consectetur
-                  adipiscing elit. In porta ex a porta
-                  blandit. Suspendisse feugiat justo at mauris
-                  molestie molestie. Ut mattis urna sed sem
-                  pulvinar, vitae rutrum nulla ultrices.
-                  Curabitur laoreet erat et sapien venenatis
-                  luctus.
+                  Sony Pictures needed to transform a successful but rough internal proof-of-concept into a production-ready feature within their existing SaaS platform, Ci Media Cloud.
                 </p>
               </div>
             </div>

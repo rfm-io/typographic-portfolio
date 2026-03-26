@@ -71,11 +71,19 @@ export default function Project() {
           
           {/* Mobile Header Info (hidden on desktop) */}
           <div className="md:hidden mt-4">
-            <h2 className="uppercase tracking-wide mb-2 text-lg">PROJECT {params?.id || '1'}</h2>
-            <p className="mb-4">
-              Nemo Ipsum Dolorem, quae Amet Id Magna
-              Duis Voluptas Officia (1925-2006)
-              Est Commodo Dignissim.
+            <h2 className="uppercase tracking-wide mb-2 text-lg">SONY CI WORKFLOW</h2>
+            <p className="mb-4 text-gray-500">
+              Designing a Seamless VFX Workflow for Film Production.
+            </p>
+          </div>
+
+          {/* Desktop Title Header */}
+          <div className="hidden md:block mb-8">
+            <h1 className="text-2xl tracking-tight mb-2 uppercase">
+              Ci Workflow — Sony Ci Media Cloud
+            </h1>
+            <p className="text-gray-500">
+              Designing a Seamless VFX Workflow for Film Production
             </p>
           </div>
 
@@ -83,7 +91,7 @@ export default function Project() {
           <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-[16/9] mb-4 relative overflow-hidden">
             <img 
               src={project1} 
-              alt="Test Project" 
+              alt="Ci Workflow" 
               className="w-full h-full object-cover mix-blend-multiply opacity-80" 
             />
           </div>
@@ -95,15 +103,19 @@ export default function Project() {
               <div className="flex flex-col gap-4">
                 <div className="flex justify-between border-b border-border pb-4">
                   <span className="text-gray-400">Client</span>
-                  <span className="text-right">The Fleming Collection</span>
+                  <span className="text-right">Sony Pictures</span>
                 </div>
                 <div className="flex justify-between border-b border-border pb-4">
                   <span className="text-gray-400">Role</span>
-                  <span className="text-right">Art Direction<br/>Web Design</span>
+                  <span className="text-right">Product Designer<br/>(Consultant)</span>
                 </div>
                 <div className="flex justify-between border-b border-border pb-4">
-                  <span className="text-gray-400">Year</span>
-                  <span className="text-right">2024</span>
+                  <span className="text-gray-400">Scope</span>
+                  <span className="text-right">UX/UI, UX Writing<br/>Email Design</span>
+                </div>
+                <div className="flex flex-col border-b border-border pb-4">
+                  <span className="text-gray-400 mb-2">Outcome</span>
+                  <span className="text-left text-gray-600">Shipped as a commercially available feature announced at NAB 2022; deployed across multiple Screen Gems productions.</span>
                 </div>
               </div>
             </div>
@@ -115,13 +127,13 @@ export default function Project() {
                   <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
                   <div className="space-y-6">
                     <p>
-                      <em>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. 
-                      Suspendisse feugiat justo at mauris molestie molestie.</em>
+                      <em>Sony Pictures needed to transform a successful but rough internal proof-of-concept — a system for automating VFX "pulls" and "pushes" — into a production-ready feature within their existing SaaS platform, Ci Media Cloud.</em>
                     </p>
                     <p>
-                      Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. 
-                      Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis. Vestibulum euismod 
-                      ultrices congue.
+                      I joined as a product design consultant to lead the design integration, translating a complex, multi-stakeholder VFX workflow into an intuitive experience that felt like a natural extension of the product.
+                    </p>
+                    <p>
+                      The feature, branded <strong>Ci Workflow</strong>, went on to process over 1,750 VFX pulls across 975 shots on its first two productions, and was subsequently rolled out to four additional titles.
                     </p>
                   </div>
                 </div>
@@ -131,13 +143,15 @@ export default function Project() {
                   <h3 className="uppercase tracking-wide mb-6">THE PROBLEM</h3>
                   <div className="space-y-6">
                     <p>
-                      Ut mattis urna sed sem pulvinar, vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien 
-                      venenatis luctus. Nullam sit amet elementum sapien. Vivamus sed dictum mi, vel interdum turpis.
+                      Major film productions rely on dozens of coordinated file transfers between editorial teams, VFX vendors, and studios — a process called a "VFX pull." Traditionally, this involved a tangle of manual coordination: emails, spreadsheets, multiple file transfer tools, and several people acting as human traffic controllers for critical unreleased assets.
                     </p>
-                    <p>
-                      Aliquam erat volutpat. Praesent id tincidunt tellus, ac finibus leo. Sed condimentum, lectus 
-                      vitae convallis pellentesque, quam tortor scelerisque nisl, non hendrerit turpis mi nec ex.
-                    </p>
+                    <p>The pain points were clear:</p>
+                    <ul className="list-disc pl-4 space-y-2 mt-4 text-gray-500">
+                      <li><strong className="text-foreground font-normal">Fragmented communication</strong> across editorial, VFX vendors, studios, and data teams.</li>
+                      <li><strong className="text-foreground font-normal">No single source of truth</strong> for original camera files (OCFs), leading to duplicated assets.</li>
+                      <li><strong className="text-foreground font-normal">High error potential</strong> when hundreds of pulls run concurrently across a production.</li>
+                      <li><strong className="text-foreground font-normal">Wasted creative time</strong> with VFX editors and vendors managing infrastructure instead of doing creative work.</li>
+                    </ul>
                   </div>
                 </div>
 
@@ -146,23 +160,41 @@ export default function Project() {
                   <img src={project1} className="w-full h-full object-cover mix-blend-multiply opacity-60 grayscale" />
                 </div>
 
-                {/* The Solution */}
+                {/* My Role */}
                 <div>
-                  <h3 className="uppercase tracking-wide mb-6">APPROACH & SOLUTION</h3>
+                  <h3 className="uppercase tracking-wide mb-6">MY ROLE & ENGAGEMENT</h3>
                   <div className="space-y-6">
                     <p>
-                      Cras non sapien non nisl cursus vulputate. Donec sed tellus vel nisi faucibus pulvinar. 
-                      Aenean in vestibulum metus. Maecenas finibus tristique sapien, vel tincidunt mauris cursus sit amet.
+                      An internal Sony team had built the initial proof-of-concept, codenamed <strong>Tiburon</strong>, and validated it against a real production. The system worked — but its interface was minimal and utilitarian, built to prove technical feasibility rather than to serve as a scalable product experience.
                     </p>
                     <p>
-                      Morbi et nisi non ipsum sollicitudin cursus et et erat. Fusce aliquet, mi at facilisis facilisis, 
-                      magna arcu viverra odio, vitae venenatis leo mi ut mi.
+                      I was brought in as a product design consultant to take Tiburon from POC to a fully integrated feature within Ci Media Cloud. My responsibilities spanned:
                     </p>
-                    <ul className="list-disc pl-4 space-y-2 mt-4">
-                      <li>Conducted user interviews to identify core friction points</li>
-                      <li>Developed a new design system to unify the product ecosystem</li>
-                      <li>Collaborated with engineering to ensure feasible implementation</li>
+                    <ul className="list-disc pl-4 space-y-2 mt-4 text-gray-500">
+                      <li><span className="text-foreground">End-to-end UX/UI design for the workflow configuration, file ingest, and jobs dashboard views.</span></li>
+                      <li><span className="text-foreground">UX writing across the product — making VFX-specific terminology accessible without dumbing it down.</span></li>
+                      <li><span className="text-foreground">Email notification design — a critical touchpoint for automated delivery.</span></li>
+                      <li><span className="text-foreground">Close collaboration with product and engineering throughout implementation.</span></li>
                     </ul>
+                  </div>
+                </div>
+
+                {/* Design Challenges */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">DESIGN CHALLENGES</h3>
+                  <div className="space-y-6">
+                    <p>
+                      <strong>Fitting a Complex Workflow into an Existing Product</strong><br/>
+                      Ci Media Cloud is a broad SaaS platform. Ci Workflow had to feel like it belonged — not like a bolted-on tool with its own design language. This meant working within Ci's existing design system while introducing significant new functionality for complex VFX pulls.
+                    </p>
+                    <p>
+                      <strong>Hiding Technical Complexity</strong><br/>
+                      Under the hood, a single VFX pull involves ingesting EDLs, matching them against transcoded master files, generating DPX frames, packaging assets with correct metadata, and delivering them to permissioned vendor accounts. The design goal was to compress this into something that felt effortless: upload your EDL and reference file, configure settings, and let the system handle the rest.
+                    </p>
+                    <p>
+                      <strong>Designing for Multiple User Types</strong><br/>
+                      A VFX editor initiating a pull has different needs than a studio executive monitoring asset security, and both differ from a VFX vendor receiving a delivery notification. Each touchpoint had to serve its specific audience clearly.
+                    </p>
                   </div>
                 </div>
               </div>

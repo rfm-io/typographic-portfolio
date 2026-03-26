@@ -1,0 +1,152 @@
+# Ci Workflow — Sony Ci Media Cloud
+## Designing a Seamless VFX Workflow for Film Production
+
+**Role:** Product Designer (Consultant)
+**Client:** Sony Pictures / Sony Electronics
+**Product:** Ci Media Cloud (SaaS)
+**Scope:** UX/UI Design, UX Writing, Email Design
+**Tools:** Figma (wireframes, prototypes, design system components, handoff)
+**Outcome:** Shipped as a commercially available feature announced at NAB 2022; deployed across multiple Screen Gems productions
+
+[Hero image — product screenshot or mockup of Ci Workflow dashboard in context]
+
+---
+
+## Overview
+
+Sony Pictures needed to transform a successful but rough internal proof-of-concept — a system for automating VFX "pulls" and "pushes" — into a production-ready feature within their existing SaaS platform, Ci Media Cloud. I joined as a product design consultant to lead the design integration, translating a complex, multi-stakeholder VFX workflow into an intuitive experience that felt like a natural extension of the product.
+
+The feature, branded **Ci Workflow**, went on to process over 1,750 VFX pulls across 975 shots on its first two productions, and was subsequently rolled out to four additional titles.
+
+---
+
+## The Problem
+
+Major film productions rely on dozens of coordinated file transfers between editorial teams, VFX vendors, and studios — a process called a "VFX pull." Traditionally, this involved a tangle of manual coordination: emails, spreadsheets, multiple file transfer tools, and several people acting as human traffic controllers for critical unreleased assets.
+
+The pain points were clear:
+
+- **Fragmented communication** across editorial, VFX vendors, studios, and data teams — all using different tools and channels.
+- **No single source of truth** for original camera files (OCFs), leading to duplicated assets scattered across vendor locations.
+- **High error potential** when hundreds of pulls run concurrently across a production, each involving multiple file formats, metadata, and delivery specifications.
+- **Wasted creative time** with VFX editors and vendors spending hours managing infrastructure instead of doing creative work.
+
+[Diagram — traditional VFX pull process showing the fragmented workflow between editorial, DI vendor, VFX vendor, and studio. Adapt or reference the "before" flow from the MovieLabs case study]
+
+---
+
+## My Role & Engagement
+
+An internal Sony team had built the initial proof-of-concept, codenamed **Tiburon**, and validated it against a real production. The system worked — but its interface was minimal and utilitarian, built to prove technical feasibility rather than to serve as a scalable product experience.
+
+I was brought in as a product design consultant to take Tiburon from POC to a fully integrated feature within Ci Media Cloud. All design work was done in Figma — from early wireframes and flow mapping through high-fidelity prototypes and developer handoff. My responsibilities spanned:
+
+- **End-to-end UX/UI design** for the workflow configuration, file ingest, and jobs dashboard views
+- **UX writing** across the product — making VFX-specific terminology accessible without dumbing it down
+- **Email notification design** — a critical touchpoint, since automated emails were how vendors and editors learned that pulls were ready or complete
+- **Close collaboration with product** to shape story requirements, define scope, and align on priorities as the feature evolved
+- **Close collaboration with engineering** throughout implementation, working through technical constraints, reviewing builds, and iterating on details during development
+
+[Image — Figma workspace screenshot showing file structure, key screens, or component organization]
+
+---
+
+## Understanding the Domain
+
+VFX workflows are deeply specialized. Before designing anything, I needed to understand the mental models of every user in the chain — VFX editors, VFX supervisors, editorial teams, studio executives, and vendor data teams. Each group had different priorities, different vocabularies, and different expectations for what "done" looked like.
+
+Our client partners led the formal research, but I participated in feedback sessions with a core group of users as we built out each stage of the workflow. These conversations were essential for validating that the design decisions we were making matched how people actually thought about their work — not just how the system processed it technically.
+
+Key things I learned:
+
+- **VFX editors think in shots and sequences, not files and folders.** The system needed to reflect their creative frame of reference, even though it was fundamentally a file management tool.
+- **Trust is everything.** When you're handling unreleased film assets worth millions, users need absolute confidence that the right files are going to the right people. Ambiguity in the interface wasn't just a UX problem — it was a security concern.
+- **Speed matters, but so does visibility.** Users wanted automation that ran around the clock, but they also needed to see exactly where every pull stood at any moment.
+
+[Image — user journey map, workflow diagram, or notes from user feedback sessions showing the different user types and their touchpoints]
+
+---
+
+## Design Challenges
+
+### Fitting a Complex Workflow into an Existing Product
+
+Ci Media Cloud is a broad SaaS platform used for media storage, collaboration, and asset management across many types of productions and workflows. Ci Workflow had to feel like it belonged — not like a bolted-on tool with its own design language.
+
+This meant working within Ci's existing design system, component library, and interaction patterns. The challenge was that VFX pull workflows are inherently more complex than most tasks users perform in Ci. I had to introduce significant new functionality without making the product feel heavier or more complicated for the broader user base. I worked closely with product to shape story requirements that balanced ambition with what could ship incrementally, and with engineering to understand where the design system could flex and where it couldn't.
+
+### Hiding Technical Complexity Behind a Simple Interface
+
+Under the hood, a single VFX pull involves ingesting EDLs, matching them against transcoded master files, generating DPX frames, packaging assets with correct metadata, and delivering them to permissioned vendor accounts — all automatically. That's a lot of moving parts.
+
+The design goal was to compress this into something that felt almost effortless: upload your EDL and reference file, configure your settings, and let the system handle the rest. The interface needed to provide enough information for power users to feel in control, while keeping the default experience clean and approachable for editors who just wanted to get their frames and get back to work.
+
+### Designing for Multiple User Types Simultaneously
+
+The same workflow touched very different users. A VFX editor initiating a pull has different needs than a studio executive monitoring asset security, and both differ from a VFX vendor receiving a delivery notification. Each touchpoint — the configuration view, the dashboard, the email notifications — had to serve its specific audience clearly.
+
+[Image — Diagram or Figma frames showing the simplified "after" workflow: how Ci Workflow streamlined the process compared to the traditional approach]
+
+---
+
+## What I Designed
+
+### Workflow Configuration & File Ingest
+
+The entry point for creating a VFX pull. Users upload EDLs and reference QuickTime files, configure delivery parameters, and add metadata to provide context for the receiving vendor. I focused on making this flow feel lightweight and sequential — guiding users through what is technically a multi-step process without it feeling like a form. All screens were designed in Figma and iterated on closely with engineering to ensure feasibility within Ci's existing front-end architecture.
+
+[Image — Figma screens of the workflow configuration view, showing the file ingest flow and metadata fields. Include progression from wireframe to final if available]
+
+### Jobs Dashboard
+
+The central monitoring view where production teams track the status of every active workflow. This was the "air traffic control" replacement — giving everyone from editors to studio supervisors a shared, real-time view of what's processing, what's complete, and what needs attention. I designed this to surface the most critical information at a glance while keeping detailed status accessible on demand. I worked with product to define which statuses and data points mattered most, and with engineering on how real-time updates would be surfaced.
+
+[Image — Figma screens or shipped product screenshots of the jobs dashboard, showing workflow status states and information hierarchy]
+
+### Email Notifications
+
+Automated emails were a key interaction layer — often the first way a VFX vendor learned that assets were ready. I designed these notifications to be clear, actionable, and consistent with the Ci brand. Each email needed to communicate what was delivered, provide a direct path to access the files, and reinforce trust that the system was working correctly.
+
+[Image — Email notification designs showing pull complete, push received, and/or error state variations]
+
+### UX Writing
+
+Across every surface, I worked to establish language that was precise enough for VFX professionals but accessible enough for anyone in the production who might interact with the system. This meant defining consistent terminology for workflow states, error messages, and instructional copy — bridging the gap between technical system language and the vocabulary production teams actually use.
+
+[Image — Examples of UX copy decisions: status labels, empty states, error messages, or tooltip text. A side-by-side of technical vs. final language is effective here]
+
+---
+
+## Design Principles I Followed
+
+**Seamless over flashy.** The best outcome was for Ci Workflow to feel like it had always been part of the product. No jarring transitions, no new paradigms to learn. Existing Ci users should be able to walk up to it and understand it.
+
+**Automate the tedious, surface the meaningful.** The system should handle the mechanical work silently, and only interrupt users when there's something that requires their judgment or attention.
+
+**Clarity builds trust.** Every status indicator, every notification, every label needed to be unambiguous. When you're working with assets for an unreleased film, "probably fine" isn't good enough.
+
+---
+
+## Outcome & Impact
+
+Ci Workflow shipped as a commercially available feature within Ci Media Cloud, announced at NAB 2022. On its first two productions alone:
+
+- **1,750+ VFX pulls** were processed automatically
+- **975 shots** were turned over across three months
+- **30 TB** of master files were managed in the cloud
+
+The system replaced what had previously required multiple people coordinating across email, file transfer tools, and manual tracking. VFX editors described the experience as having "the flexibility of self-pulling with the automation of a lab," and praised the system for processing thousands of frames with reliability, whether handling large batch turnovers or quick one-off requests.
+
+The feature was subsequently deployed on four additional productions, and MovieLabs recognized the project as a case study in their 2030 Vision initiative — highlighting its alignment with industry principles around cloud-native workflows, single source of truth, and software-defined automation.
+
+[Image — MovieLabs 2030 Vision case study badge or link, NAB 2022 announcement, or shipped product in production context]
+
+---
+
+## Reflection
+
+This project reinforced something I come back to often: the best design work in enterprise and B2B products is frequently invisible. The goal wasn't to make something that looked impressive in a portfolio screenshot — it was to make a genuinely complex process feel simple enough that VFX editors could focus on their creative work instead of managing file logistics.
+
+Working as a consultant on a specialized domain like VFX also sharpened my approach to domain immersion. You can't design well for workflows you don't understand. The time spent learning how VFX editors think, what their real frustrations are, and what "good" looks like in their world was just as important as the pixels I pushed.
+
+I'm proud that the result felt like a natural part of Ci rather than an afterthought — and that it's still in production, helping real teams ship real movies.
