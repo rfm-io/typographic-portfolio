@@ -197,6 +197,97 @@ export default function Project() {
                     </p>
                   </div>
                 </div>
+
+                {/* Understanding the Domain */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">UNDERSTANDING THE DOMAIN</h3>
+                  <div className="space-y-6">
+                    <p>
+                      VFX workflows are deeply specialized. Before designing anything, I needed to understand the mental models of every user in the chain — VFX editors, VFX supervisors, editorial teams, studio executives, and vendor data teams. Each group had different priorities, different vocabularies, and different expectations for what "done" looked like.
+                    </p>
+                    <p>
+                      Our client partners led the formal research, but I participated in feedback sessions with a core group of users as we built out each stage of the workflow. These conversations were essential for validating that the design decisions we were making matched how people actually thought about their work — not just how the system processed it technically.
+                    </p>
+                    <p>Key things I learned:</p>
+                    <ul className="list-disc pl-4 space-y-2 mt-4 text-gray-500">
+                      <li><strong className="text-foreground font-normal">VFX editors think in shots and sequences, not files and folders.</strong> The system needed to reflect their creative frame of reference, even though it was fundamentally a file management tool.</li>
+                      <li><strong className="text-foreground font-normal">Trust is everything.</strong> When you're handling unreleased film assets worth millions, users need absolute confidence that the right files are going to the right people. Ambiguity in the interface wasn't just a UX problem — it was a security concern.</li>
+                      <li><strong className="text-foreground font-normal">Speed matters, but so does visibility.</strong> Users wanted automation that ran around the clock, but they also needed to see exactly where every pull stood at any moment.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* What I Designed */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">WHAT I DESIGNED</h3>
+                  <div className="space-y-6">
+                    <p>
+                      <strong>Workflow Configuration & File Ingest</strong><br/>
+                      The entry point for creating a VFX pull. Users upload EDLs and reference QuickTime files, configure delivery parameters, and add metadata to provide context for the receiving vendor. I focused on making this flow feel lightweight and sequential — guiding users through what is technically a multi-step process without it feeling like a form. All screens were designed in Figma and iterated on closely with engineering to ensure feasibility within Ci's existing front-end architecture.
+                    </p>
+                    <p>
+                      <strong>Jobs Dashboard</strong><br/>
+                      The central monitoring view where production teams track the status of every active workflow. This was the "air traffic control" replacement — giving everyone from editors to studio supervisors a shared, real-time view of what's processing, what's complete, and what needs attention. I designed this to surface the most critical information at a glance while keeping detailed status accessible on demand. I worked with product to define which statuses and data points mattered most, and with engineering on how real-time updates would be surfaced.
+                    </p>
+                    <p>
+                      <strong>Email Notifications</strong><br/>
+                      Automated emails were a key interaction layer — often the first way a VFX vendor learned that assets were ready. I designed these notifications to be clear, actionable, and consistent with the Ci brand. Each email needed to communicate what was delivered, provide a direct path to access the files, and reinforce trust that the system was working correctly.
+                    </p>
+                    <p>
+                      <strong>UX Writing</strong><br/>
+                      Across every surface, I worked to establish language that was precise enough for VFX professionals but accessible enough for anyone in the production who might interact with the system. This meant defining consistent terminology for workflow states, error messages, and instructional copy — bridging the gap between technical system language and the vocabulary production teams actually use.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Design Principles I Followed */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">DESIGN PRINCIPLES I FOLLOWED</h3>
+                  <div className="space-y-6">
+                    <ul className="list-disc pl-4 space-y-2 text-gray-500">
+                      <li><strong className="text-foreground font-normal">Seamless over flashy.</strong> The best outcome was for Ci Workflow to feel like it had always been part of the product. No jarring transitions, no new paradigms to learn. Existing Ci users should be able to walk up to it and understand it.</li>
+                      <li><strong className="text-foreground font-normal">Automate the tedious, surface the meaningful.</strong> The system should handle the mechanical work silently, and only interrupt users when there's something that requires their judgment or attention.</li>
+                      <li><strong className="text-foreground font-normal">Clarity builds trust.</strong> Every status indicator, every notification, every label needed to be unambiguous. When you're working with assets for an unreleased film, "probably fine" isn't good enough.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Outcome & Impact */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">OUTCOME & IMPACT</h3>
+                  <div className="space-y-6">
+                    <p>
+                      Ci Workflow shipped as a commercially available feature within Ci Media Cloud, announced at NAB 2022. On its first two productions alone:
+                    </p>
+                    <ul className="list-disc pl-4 space-y-2 text-gray-500">
+                      <li><span className="text-foreground"><strong>1,750+ VFX pulls</strong> were processed automatically</span></li>
+                      <li><span className="text-foreground"><strong>975 shots</strong> were turned over across three months</span></li>
+                      <li><span className="text-foreground"><strong>30 TB</strong> of master files were managed in the cloud</span></li>
+                    </ul>
+                    <p>
+                      The system replaced what had previously required multiple people coordinating across email, file transfer tools, and manual tracking. VFX editors described the experience as having "the flexibility of self-pulling with the automation of a lab," and praised the system for processing thousands of frames with reliability, whether handling large batch turnovers or quick one-off requests.
+                    </p>
+                    <p>
+                      The feature was subsequently deployed on four additional productions, and MovieLabs recognized the project as a case study in their 2030 Vision initiative — highlighting its alignment with industry principles around cloud-native workflows, single source of truth, and software-defined automation.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Reflection */}
+                <div>
+                  <h3 className="uppercase tracking-wide mb-6">REFLECTION</h3>
+                  <div className="space-y-6">
+                    <p>
+                      This project reinforced something I come back to often: the best design work in enterprise and B2B products is frequently invisible. The goal wasn't to make something that looked impressive in a portfolio screenshot — it was to make a genuinely complex process feel simple enough that VFX editors could focus on their creative work instead of managing file logistics.
+                    </p>
+                    <p>
+                      Working as a consultant on a specialized domain like VFX also sharpened my approach to domain immersion. You can't design well for workflows you don't understand. The time spent learning how VFX editors think, what their real frustrations are, and what "good" looks like in their world was just as important as the pixels I pushed.
+                    </p>
+                    <p>
+                      I'm proud that the result felt like a natural part of Ci rather than an afterthought — and that it's still in production, helping real teams ship real movies.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
