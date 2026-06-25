@@ -50,10 +50,6 @@ export default function Home() {
         
         <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
           <div className="mb-8">
-            <h2 className="uppercase tracking-wide mb-4">About</h2>
-            <div className="mb-4">
-              
-            </div>
             <p className="mb-8 pr-4">
               Vestibulum et dignissim magna. Nullam at
               ultrices felis. Suspendisse facilisis
