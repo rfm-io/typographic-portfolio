@@ -97,30 +97,30 @@ export default function Project() {
           </div>
           
           {/* Content */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
-            <div className="md:col-span-4 border-t border-border pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pt-[16px] text-center">
+            <div className="md:col-span-4 border-border pt-4 border-t-[1px] text-left">
               <h3 className="uppercase tracking-wide mb-6">PROJECT DETAILS</h3>
               <div className="flex flex-col gap-4">
-                <div className="flex justify-between border-b border-border pb-4">
-                  <span className="text-gray-400">Client</span>
+                <div className="flex border-b border-border pb-4 justify-start gap-[27px]">
+                  <span className="text-[#2a2a2a]">Client</span>
                   <span className="text-right">Sony Pictures</span>
                 </div>
-                <div className="flex justify-between border-b border-border pb-4">
-                  <span className="text-gray-400">Role</span>
-                  <span className="text-right">Product Designer<br/>(Consultant)</span>
+                <div className="flex border-b border-border pb-4 justify-start items-start gap-[41px]">
+                  <span className="text-[#2a2a2a]">Role</span>
+                  <span className="text-left">Product Designer<br/>(Consultant)</span>
                 </div>
-                <div className="flex justify-between border-b border-border pb-4">
-                  <span className="text-gray-400">Scope</span>
-                  <span className="text-right">UX/UI, UX Writing<br/>Email Design</span>
+                <div className="flex border-b border-border pb-4 justify-start gap-[35px]">
+                  <span className="text-[#2a2a2a]">Scope</span>
+                  <span className="text-left">UX/UI, UX Writing<br/>Email Design</span>
                 </div>
-                <div className="flex flex-col border-b border-border pb-4">
-                  <span className="text-gray-400 mb-2">Outcome</span>
-                  <span className="text-left text-gray-600">Shipped as a commercially available feature announced at NAB 2022; deployed across multiple Screen Gems productions.</span>
+                <div className="flex border-b border-border pb-4 flex-row justify-between">
+                  <span className="mb-2 text-[#2a2a2a]">Outcome</span>
+                  <span className="text-[#2a2a2a] ml-[20px] mr-[0px] text-left">Shipped as a commercially available feature announced at NAB 2022; deployed across multiple Screen Gems productions.</span>
                 </div>
               </div>
             </div>
             
-            <div className="md:col-span-8 border-t border-border pt-4">
+            <div className="md:col-span-8 border-t border-border pt-4 text-left">
               <div className="space-y-12">
                 {/* Introduction */}
                 <div>
