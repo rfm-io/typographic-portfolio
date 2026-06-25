@@ -53,7 +53,7 @@ export default function Home() {
             <h2 className="uppercase tracking-wide mb-4">PROFILE (SAMPLE)</h2>
             <div className="mb-4">
               <a href="mailto:hello@example.com" className="block hover:opacity-50">hello@example.com</a>
-              <a href="#" className="block hover:opacity-50">Instagram</a>
+              <a href="#" className="block hover:opacity-50">LinkedIn</a>
             </div>
             <p className="mb-8 pr-4">
               Vestibulum et dignissim magna. Nullam at
