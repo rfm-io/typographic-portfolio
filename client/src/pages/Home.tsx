@@ -50,11 +50,9 @@ export default function Home() {
         
         <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
           <div className="mb-8">
-            <h2 className="uppercase tracking-wide mb-4">About
-</h2>
+            <h2 className="uppercase tracking-wide mb-4">About</h2>
             <div className="mb-4">
               <a href="mailto:hello@example.com" className="block hover:opacity-50">hello@example.com</a>
-              <a href="#" className="block hover:opacity-50">LinkedIn</a>
             </div>
             <p className="mb-8 pr-4">
               Vestibulum et dignissim magna. Nullam at
