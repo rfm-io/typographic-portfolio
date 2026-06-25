@@ -101,17 +101,17 @@ export default function Project() {
             <div className="md:col-span-4 border-t border-border pt-4">
               <h3 className="uppercase tracking-wide mb-6">PROJECT DETAILS</h3>
               <div className="flex flex-col gap-4">
-                <div className="flex justify-between border-b border-border pb-4 flex-col">
+                <div className="flex justify-between border-b border-border pb-4">
                   <span className="text-gray-400">Client</span>
-                  <span className="text-left">Sony Pictures</span>
+                  <span className="text-right">Sony Pictures</span>
                 </div>
-                <div className="flex justify-between border-b border-border pb-4 flex-col">
+                <div className="flex justify-between border-b border-border pb-4">
                   <span className="text-gray-400">Role</span>
-                  <span className="text-left">Product Designer<br/>(Consultant)</span>
+                  <span className="text-right">Product Designer<br/>(Consultant)</span>
                 </div>
-                <div className="flex justify-between border-b border-border pb-4 flex-col">
+                <div className="flex justify-between border-b border-border pb-4">
                   <span className="text-gray-400">Scope</span>
-                  <span className="text-left">UX/UI, UX Writing<br/>Email Design</span>
+                  <span className="text-right">UX/UI, UX Writing<br/>Email Design</span>
                 </div>
                 <div className="flex flex-col border-b border-border pb-4">
                   <span className="text-gray-400 mb-2">Outcome</span>
