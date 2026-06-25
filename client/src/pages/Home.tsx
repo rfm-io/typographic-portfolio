@@ -52,7 +52,7 @@ export default function Home() {
           <div className="mb-8">
             <h2 className="uppercase tracking-wide mb-4">About</h2>
             <div className="mb-4">
-              <a href="mailto:hello@example.com" className="block hover:opacity-50">hello@example.com</a>
+              
             </div>
             <p className="mb-8 pr-4">
               Vestibulum et dignissim magna. Nullam at
