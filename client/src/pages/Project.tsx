@@ -79,7 +79,7 @@ export default function Project() {
 
           {/* Desktop Title Header */}
           <div className="hidden md:block mb-8">
-            <h1 className="text-2xl tracking-tight mb-2 uppercase">
+            <h1 className="text-2xl tracking-tight mb-2 uppercase font-medium">
               Ci Workflow — Sony Ci Media Cloud
             </h1>
             <p className="text-gray-500">
