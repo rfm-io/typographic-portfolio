@@ -4,6 +4,8 @@ type ProfileSidebarProps = {
   className?: string;
 };
 
+export const CONTACT_HREF = "mailto:hello@studio.com";
+
 export default function ProfileSidebar({ className = "" }: ProfileSidebarProps) {
   const [time, setTime] = useState("");
 
@@ -34,9 +36,13 @@ export default function ProfileSidebar({ className = "" }: ProfileSidebarProps) 
             maximus id, auctor vel ex. Integer placerat massa nec tellus.
           </p>
 
-          <h2 className="uppercase tracking-wide mb-4 hover:opacity-50 cursor-pointer">
+          <a
+            href={CONTACT_HREF}
+            aria-label="Contact Roque Montez by email"
+            className="inline-block uppercase tracking-wide mb-4 hover:opacity-50"
+          >
             CONTACT
-          </h2>
+          </a>
         </div>
 
         <div className="mt-auto pt-8 pb-4">

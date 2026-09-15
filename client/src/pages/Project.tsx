@@ -1,6 +1,6 @@
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
-import ProfileSidebar from "@/components/ProfileSidebar";
+import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
 
 export default function Project() {
   const [, params] = useRoute("/project/:id");
@@ -10,7 +10,13 @@ export default function Project() {
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <Link href="/" className="hover:opacity-50">← BACK</Link>
-        <button className="hover:opacity-50">CONTACT</button>
+        <a
+          href={CONTACT_HREF}
+          aria-label="Contact Roque Montez by email"
+          className="hover:opacity-50"
+        >
+          CONTACT
+        </a>
       </div>
       {/* Left Column: Profile & Contact */}
       <ProfileSidebar className="hidden md:flex" />

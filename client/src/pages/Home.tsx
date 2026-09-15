@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import project1 from "@/assets/images/project-1.png";
-import ProfileSidebar from "@/components/ProfileSidebar";
+import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
@@ -30,7 +30,13 @@ export default function Home() {
             CV
           </button>
         </div>
-        <button className="hover:opacity-50">CONTACT</button>
+        <a
+          href={CONTACT_HREF}
+          aria-label="Contact Roque Montez by email"
+          className="hover:opacity-50"
+        >
+          CONTACT
+        </a>
       </div>
       {/* Left Column: Profile & Contact */}
       <ProfileSidebar className={`${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`} />

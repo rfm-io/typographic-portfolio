@@ -1,4 +1,5 @@
 import { Link, useLocation } from "wouter";
+import { CONTACT_HREF } from "@/components/ProfileSidebar";
 
 export function Nav() {
   const [location] = useLocation();
@@ -30,7 +31,7 @@ export function Nav() {
       </div>
 
       <div className="fixed bottom-6 right-6 z-50 mix-blend-difference pointer-events-none text-white">
-         <a href="mailto:hello@studio.com" className="font-sans text-[10px] uppercase tracking-[0.2em] pointer-events-auto opacity-40 hover:opacity-100 transition-opacity">
+          <a href={CONTACT_HREF} className="font-sans text-[10px] uppercase tracking-[0.2em] pointer-events-auto opacity-40 hover:opacity-100 transition-opacity">
           Contact
         </a>
       </div>
