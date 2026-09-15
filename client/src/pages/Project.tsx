@@ -1,20 +1,9 @@
 import { Link, useRoute } from "wouter";
-import { useState, useEffect } from "react";
 import project1 from "@/assets/images/project-1.png";
+import ProfileSidebar from "@/components/ProfileSidebar";
 
 export default function Project() {
   const [, params] = useRoute("/project/:id");
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString('en-US', { hour12: false }));
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
@@ -26,36 +15,7 @@ export default function Project() {
         <button className="hover:opacity-50">CONTACT</button>
       </div>
       {/* Left Column: Profile & Contact */}
-      <div className="w-full md:w-[25%] lg:w-[20%] md:border-r border-border flex-col h-screen sticky top-0 bg-white z-10 hidden md:flex">
-        <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
-          <span className="uppercase tracking-wide">Roque Montez</span>
-        </div>
-        
-        <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
-          <div className="mb-8">
-            <h2 className="uppercase tracking-wide mb-4">PROFILE (SAMPLE)</h2>
-            <div className="mb-4">
-              <a href="mailto:hello@example.com" className="block hover:opacity-50">hello@example.com</a>
-              <a href="#" className="block hover:opacity-50">Instagram</a>
-            </div>
-            <p className="mb-8 pr-4">
-              Vestibulum et dignissim magna. Nullam at
-              ultrices felis. Suspendisse facilisis
-              sagittis sem sit amet tempor. Nam sit amet
-              nibh et enim laoreet porta sit amet vel
-              purus. Maecenas augue velit, feugiat in
-              maximus id, auctor vel ex. Integer placerat
-              massa nec tellus.
-            </p>
-            
-            <h2 className="uppercase tracking-wide mb-4 hover:opacity-50 cursor-pointer">CONTACT</h2>
-          </div>
-          
-          <div className="mt-auto pt-8 pb-4">
-            <span className="text-gray-400">{time}</span>
-          </div>
-        </div>
-      </div>
+      <ProfileSidebar className="hidden md:flex" />
       {/* Main Content Area */}
       <div className="w-full md:w-[75%] lg:w-[80%] flex flex-col min-h-screen">
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
