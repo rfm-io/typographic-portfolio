@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import project1 from "@/assets/images/project-1.png";
+import project3 from "@/assets/images/project-3.png";
 import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
 
 export default function Home() {
@@ -110,6 +111,40 @@ export default function Home() {
                 </p>
                 <p>
                   Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Project 3 */}
+          <div>
+            <Link href="/project/3" className="block bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group cursor-pointer">
+              <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+              <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+
+              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
+                Project Documentation
+              </div>
+
+              <img
+                src={project3}
+                alt="Third project placeholder"
+                className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500"
+              />
+            </Link>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+              <div className="mb-2 md:mb-0">
+                <Link href="/project/3" className="hover:underline hover:opacity-50 transition-opacity">
+                  3. New Project
+                </Link>
+              </div>
+              <div className="md:pr-12">
+                <p className="mb-4">
+                  <em>Case study in progress</em>
+                </p>
+                <p>
+                  A new project will be added here soon. The placeholder page is ready for the story, process, and outcomes.
                 </p>
               </div>
             </div>

@@ -1,9 +1,77 @@
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
+import project3 from "@/assets/images/project-3.png";
 import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
+
+function PlaceholderCaseStudy() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pt-[16px] text-center">
+      <div className="md:col-span-4 border-border pt-4 border-t-[1px] text-left">
+        <h3 className="uppercase tracking-wide mb-6">PROJECT DETAILS</h3>
+        <div className="flex flex-col gap-4">
+          <div className="flex border-b border-border pb-4 justify-between gap-4">
+            <span className="text-[#2a2a2a]">Client</span>
+            <span className="text-right">To be added</span>
+          </div>
+          <div className="flex border-b border-border pb-4 justify-between gap-4">
+            <span className="text-[#2a2a2a]">Role</span>
+            <span className="text-right">Product Designer</span>
+          </div>
+          <div className="flex border-b border-border pb-4 justify-between gap-4">
+            <span className="text-[#2a2a2a]">Year</span>
+            <span className="text-right">—</span>
+          </div>
+          <div className="flex border-b border-border pb-4 justify-between gap-4">
+            <span className="text-[#2a2a2a]">Status</span>
+            <span className="text-right">Draft</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="md:col-span-8 border-t border-border pt-4 text-left">
+        <div className="space-y-12">
+          <div>
+            <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+            <p>
+              <em>This case study is a placeholder for a future project.</em>
+            </p>
+            <p className="mt-6">
+              Add the project context, your role, the problem you addressed, and the outcome here. The page structure is ready for the full story.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="uppercase tracking-wide mb-6">THE CHALLENGE</h3>
+            <p className="text-gray-500">
+              Describe the product, business, or user challenge that shaped the work.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="uppercase tracking-wide mb-6">APPROACH & OUTCOME</h3>
+            <p className="text-gray-500">
+              Document the process, decisions, collaboration, and measurable result when this project is ready to publish.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-[#EFEFEF] aspect-square flex items-center justify-center text-gray-400 uppercase">
+              Image placeholder
+            </div>
+            <div className="bg-[#EFEFEF] aspect-square flex items-center justify-center text-gray-400 uppercase">
+              Image placeholder
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Project() {
   const [, params] = useRoute("/project/:id");
+  const projectId = params?.id ?? "1";
+  const isThirdProject = projectId === "3";
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
@@ -25,7 +93,7 @@ export default function Project() {
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
           <span className="uppercase tracking-wide">
             <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
-            {" / CASE STUDY: "}{params?.id === '2' ? 'SECOND PROJECT' : 'TEST PROJECT'}
+            {" / CASE STUDY: "}{projectId === "2" ? "SECOND PROJECT" : isThirdProject ? "NEW PROJECT" : "SONY CI WORKFLOW"}
           </span>
         </div>
         
@@ -33,29 +101,33 @@ export default function Project() {
           
           {/* Mobile Header Info (hidden on desktop) */}
           <div className="md:hidden mt-4">
-            <h2 className="uppercase tracking-wide mb-2 text-lg">SONY CI WORKFLOW</h2>
+            <h2 className="uppercase tracking-wide mb-2 text-lg">{isThirdProject ? "NEW PROJECT" : "SONY CI WORKFLOW"}</h2>
             <p className="mb-4 text-gray-500">
-              Designing a Seamless VFX Workflow for Film Production.
+              {isThirdProject ? "Case study in progress." : "Designing a Seamless VFX Workflow for Film Production."}
             </p>
           </div>
 
           {/* Desktop Title Header */}
           <div className="hidden md:block mb-8">
-            <h1 className="text-2xl tracking-tight mb-2 uppercase font-medium text-left">Designing a Seamless VFX Workflow for Film Production</h1>
+            <h1 className="text-2xl tracking-tight mb-2 uppercase font-medium text-left">
+              {isThirdProject ? "New Project" : "Designing a Seamless VFX Workflow for Film Production"}
+            </h1>
             <p className="text-[#2d2d2d]">
-              Sony Ci Media Cloud
+              {isThirdProject ? "Case study in progress" : "Sony Ci Media Cloud"}
             </p>
           </div>
 
           {/* Header Image */}
           <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-[16/9] mb-4 relative overflow-hidden">
             <img 
-              src={project1} 
-              alt="Ci Workflow" 
+              src={isThirdProject ? project3 : project1}
+              alt={isThirdProject ? "New project placeholder" : "Ci Workflow"}
               className="w-full h-full object-cover mix-blend-multiply opacity-80" 
             />
           </div>
           
+          {isThirdProject ? <PlaceholderCaseStudy /> : (
+          <>
           {/* Content */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pt-[16px] text-center">
             <div className="md:col-span-4 border-border pt-4 border-t-[1px] text-left">
@@ -261,14 +333,20 @@ export default function Project() {
                <img src={project1} className="w-full h-full object-cover mix-blend-multiply opacity-30" />
              </div>
           </div>
+          </>
+          )}
           
           {/* Bottom Navigation */}
           <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase">
-            <span className="text-gray-400">Previous Project</span>
-            {params?.id === '2' ? (
-              <Link href="/project/1" className="hover:opacity-50">Test Project →</Link>
+            {projectId === "1" ? (
+              <span className="text-gray-400">Previous Project</span>
             ) : (
-              <Link href="/project/2" className="hover:opacity-50">Next Project →</Link>
+              <Link href={`/project/${Number(projectId) - 1}`} className="hover:opacity-50">← Previous Project</Link>
+            )}
+            {projectId === "3" ? (
+              <span className="text-gray-400">Next Project</span>
+            ) : (
+              <Link href={`/project/${Number(projectId) + 1}`} className="hover:opacity-50">Next Project →</Link>
             )}
           </div>
           
