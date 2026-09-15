@@ -5,6 +5,19 @@ const projectRoutes = {
   second: "/project/2",
 } as const;
 
+const directProjectVisits = [
+  {
+    name: "the first case study",
+    route: projectRoutes.first,
+    breadcrumb: "CASE STUDY: TEST PROJECT",
+  },
+  {
+    name: "the second case study",
+    route: projectRoutes.second,
+    breadcrumb: "CASE STUDY: SECOND PROJECT",
+  },
+] as const;
+
 function trackBrowserErrors(page: Page) {
   const errors: string[] = [];
 
@@ -22,6 +35,24 @@ function trackBrowserErrors(page: Page) {
 
 async function expectHealthyNavigation(page: Page) {
   await expect(page.locator("a a")).toHaveCount(0);
+}
+
+for (const { name, route, breadcrumb } of directProjectVisits) {
+  test(`directly loads ${name}`, async ({ page }) => {
+    const browserErrors = trackBrowserErrors(page);
+
+    await page.goto(route);
+    await expect(page).toHaveURL(new RegExp(`${route}$`));
+    await expect(page.getByText(breadcrumb, { exact: false })).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        name: "Designing a Seamless VFX Workflow for Film Production",
+      }),
+    ).toBeVisible();
+    await expectHealthyNavigation(page);
+
+    expect(browserErrors, browserErrors.join("\n")).toEqual([]);
+  });
 }
 
 test("portfolio links and project navigation keep working", async ({ page }) => {
