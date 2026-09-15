@@ -9,9 +9,7 @@ export default function Project() {
     <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
-        <Link href="/">
-          <a className="hover:opacity-50">← BACK</a>
-        </Link>
+        <Link href="/" className="hover:opacity-50">← BACK</Link>
         <button className="hover:opacity-50">CONTACT</button>
       </div>
       {/* Left Column: Profile & Contact */}
@@ -20,9 +18,7 @@ export default function Project() {
       <div className="w-full md:w-[75%] lg:w-[80%] flex flex-col min-h-screen">
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
           <span className="uppercase tracking-wide">
-            <Link href="/">
-              <a className="hover:opacity-50 transition-opacity">Portfolio</a>
-            </Link>
+            <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
             {" / CASE STUDY: "}{params?.id === '2' ? 'SECOND PROJECT' : 'TEST PROJECT'}
           </span>
         </div>
@@ -264,9 +260,9 @@ export default function Project() {
           <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase">
             <span className="text-gray-400">Previous Project</span>
             {params?.id === '2' ? (
-              <Link href="/project/1"><a className="hover:opacity-50">Test Project →</a></Link>
+              <Link href="/project/1" className="hover:opacity-50">Test Project →</Link>
             ) : (
-              <Link href="/project/2"><a className="hover:opacity-50">Next Project →</a></Link>
+              <Link href="/project/2" className="hover:opacity-50">Next Project →</Link>
             )}
           </div>
           
