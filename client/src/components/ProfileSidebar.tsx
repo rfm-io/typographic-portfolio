@@ -25,7 +25,7 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
       className={`w-full md:w-[25%] md:border-r border-border flex-col h-screen sticky top-0 bg-background z-10 ${className}`}
     >
       <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
-        <span className="uppercase tracking-wide">Roque Montez</span>
+        <span className="text-[20px] leading-6 font-semibold tracking-[-0.03em]">Roque Montez</span>
       </div>
 
       {showContent && <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
@@ -40,14 +40,14 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
           <a
             href={CONTACT_HREF}
             aria-label="Contact Roque Montez by email"
-            className="inline-block uppercase tracking-wide mb-4 hover:opacity-50"
+            className="inline-block portfolio-label mb-4 hover:opacity-50"
           >
             CONTACT
           </a>
         </div>
 
         <div className="mt-auto pt-8 pb-4">
-          <span className="text-muted">{time}</span>
+          <span className="text-muted font-mono text-[12px]">{time}</span>
         </div>
       </div>}
     </aside>

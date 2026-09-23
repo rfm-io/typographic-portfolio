@@ -8,9 +8,9 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div className="min-h-screen flex flex-col md:flex-row text-[13px] md:text-[14px] leading-[1.6]">
       {/* Mobile Navigation (Sticky Bottom) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 portfolio-label">
         <div className="flex gap-4">
           <button 
             onClick={() => setActiveTab('info')} 
@@ -44,7 +44,7 @@ export default function Home() {
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
-          <span className="uppercase tracking-wide">Portfolio </span>
+          <span className="portfolio-label">Portfolio</span>
         </div>
         
         <div className="p-4 flex flex-col gap-12 md:gap-16 pb-24 md:pb-12">
@@ -55,7 +55,7 @@ export default function Home() {
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
-                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
+                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 font-mono text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
                   Project Documentation
                 </div>
                 
@@ -66,11 +66,11 @@ export default function Home() {
                 />
             </Link>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
-                <Link href="/project/1" className="hover:underline hover:opacity-50 transition-opacity uppercase">1. Sony Ci Workflow</Link>
+                 <Link href="/project/1" className="text-[16px] leading-6 font-medium tracking-[-0.02em] hover:underline hover:opacity-50 transition-opacity">1. Sony Ci Workflow</Link>
               </div>
-              <div className="md:pr-12">
+              <div className="lg:pr-8">
                 <p className="mb-4">
                   <em>Designing a Seamless VFX Workflow for Film Production</em>
                 </p>
@@ -88,7 +88,7 @@ export default function Home() {
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
-                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
+                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 font-mono text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
                   Project Documentation
                 </div>
                 
@@ -99,11 +99,11 @@ export default function Home() {
                 />
             </Link>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
-                <Link href="/project/2" className="hover:underline hover:opacity-50 transition-opacity">2. Second Project</Link>
+                 <Link href="/project/2" className="text-[16px] leading-6 font-medium tracking-[-0.02em] hover:underline hover:opacity-50 transition-opacity">2. Second Project</Link>
               </div>
-              <div className="md:pr-12">
+              <div className="lg:pr-8">
                 <p className="mb-4">
                   <em>Vestibulum Euismod Ultrices, Congue
                   Suspendisse Aenean Lectus (2024)
@@ -122,7 +122,7 @@ export default function Home() {
               <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
               <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
 
-              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
+              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 font-mono text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
                 Project Documentation
               </div>
 
@@ -133,13 +133,13 @@ export default function Home() {
               />
             </Link>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
-                <Link href="/project/3" className="hover:underline hover:opacity-50 transition-opacity">
+                <Link href="/project/3" className="text-[16px] leading-6 font-medium tracking-[-0.02em] hover:underline hover:opacity-50 transition-opacity">
                   3. New Project
                 </Link>
               </div>
-              <div className="md:pr-12">
+              <div className="lg:pr-8">
                 <p className="mb-4">
                   <em>Case study in progress</em>
                 </p>
@@ -154,14 +154,14 @@ export default function Home() {
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
         <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
-          <span className="uppercase tracking-wide">CV</span>
+          <span className="portfolio-label">CV</span>
         </div>
         
         <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
           {/* Education */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
-            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>
-            <div className="col-span-2 flex flex-col gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
+            <div className="col-span-1 mb-2 lg:mb-0 font-medium">Education</div>
+            <div className="lg:col-span-2 flex flex-col gap-6">
               <div>
                 Vestibulum Euismod Ultrices<br/>
                 (Congue)<br/>
@@ -180,9 +180,9 @@ export default function Home() {
           </div>
           
           {/* Employment */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8">
-            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Employment</div>
-            <div className="col-span-2 flex flex-col gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pb-8">
+            <div className="col-span-1 mb-2 lg:mb-0 font-medium">Employment</div>
+            <div className="lg:col-span-2 flex flex-col gap-6">
               <div>
                 Vestibulum Ultricies<br/>
                 Suspendisse Aenean<br/>
