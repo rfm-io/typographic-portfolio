@@ -97,7 +97,7 @@ export default function Project() {
           </span>
         </div>
         
-        <div className="p-4 flex flex-col md:gap-12 pb-24 md:pb-12 gap-[32px]">
+        <div className="p-4 flex flex-col md:gap-12 pb-24 md:pb-12 gap-[24px]">
           
           {/* Mobile Header Info (hidden on desktop) */}
           <div className="md:hidden mt-4">
