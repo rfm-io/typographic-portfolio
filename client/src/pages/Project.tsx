@@ -113,13 +113,13 @@ export default function Project() {
         </a>
       </div>
       {/* Project context stays in view while the story scrolls. */}
-      <aside className="w-full md:w-[34%] lg:w-[30%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-white">
+      <aside className="w-full md:w-[25%] lg:w-[20%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-white">
         <div className="hidden md:flex p-4 border-b border-border h-[60px] items-center">
           <Link href="/" className="uppercase tracking-wide hover:opacity-50 transition-opacity">Roque Montez</Link>
         </div>
-        <div className="p-4 md:p-6 lg:p-8">
+        <div className="p-4">
           <p className="uppercase tracking-wide text-gray-500 mb-4">Case study / 0{projectId}</p>
-          <h1 className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
+          <h1 className="text-base leading-snug tracking-tight uppercase break-words">
             {project.title}
           </h1>
           <p className="mt-3 text-[#2d2d2d]">{project.subtitle}</p>
@@ -128,7 +128,7 @@ export default function Project() {
             <h2 className="uppercase tracking-wide mb-4">Project details</h2>
             <dl>
               {project.details.map(({ label, value }) => (
-                <div key={label} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
+                <div key={label} className="grid grid-cols-[52px_minmax(0,1fr)] gap-2 border-b border-border py-3 first:pt-0">
                   <dt className="text-[#2a2a2a]">{label}</dt>
                   <dd className="min-w-0">{value}</dd>
                 </div>
@@ -139,7 +139,7 @@ export default function Project() {
       </aside>
 
       {/* Story, images and navigation scroll in the wider column. */}
-      <main className="w-full md:w-[66%] lg:w-[70%] min-w-0 flex flex-col min-h-screen">
+      <main className="w-full md:w-[75%] lg:w-[80%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 border-b border-border h-[60px] items-center sticky top-0 bg-white z-10">
           <span className="uppercase tracking-wide">
             <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
