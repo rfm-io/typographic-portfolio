@@ -117,7 +117,7 @@ export default function Project() {
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center">
           <Link href="/" className="text-[20px] leading-6 font-semibold tracking-[-0.03em] hover:opacity-50 transition-opacity">Roque Montez</Link>
         </div>
-        <div className="p-4 md:p-6 lg:p-8">
+        <div className="p-4 md:p-6 lg:p-8 pl-[16px] pr-[16px]">
           <p className="portfolio-label text-muted mb-4">Case study / 0{projectId}</p>
           <h1 className="text-[24px] lg:text-[28px] leading-[1.25] font-medium tracking-[-0.025em] break-words">
             {project.title}
@@ -137,7 +137,6 @@ export default function Project() {
           </div>
         </div>
       </aside>
-
       {/* Story, images and navigation scroll in the wider column. */}
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
