@@ -24,7 +24,7 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
     <aside
       className={`w-full md:w-[25%] md:border-r border-border flex-col h-screen sticky top-0 bg-background z-10 ${className}`}
     >
-      <div className="p-4 border-b border-border h-[60px] md:h-[88px] flex items-center shrink-0">
+      <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
         <span className="uppercase tracking-wide">Roque Montez</span>
       </div>
 

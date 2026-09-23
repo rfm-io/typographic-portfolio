@@ -33,3 +33,19 @@
     @apply font-normal;
   }
 }
+
+@layer components {
+  .inset-divider {
+    position: relative;
+  }
+
+  .inset-divider::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    border-bottom: 1px solid var(--border);
+    pointer-events: none;
+  }
+}
