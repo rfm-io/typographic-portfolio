@@ -3,18 +3,27 @@ import { expect, test, type Page } from "@playwright/test";
 const projectRoutes = {
   first: "/project/1",
   second: "/project/2",
+  third: "/project/3",
 } as const;
 
 const directProjectVisits = [
   {
     name: "the first case study",
     route: projectRoutes.first,
-    breadcrumb: "CASE STUDY: TEST PROJECT",
+    breadcrumb: "CASE STUDY: SONY CI WORKFLOW",
+    title: "Designing a Seamless VFX Workflow for Film Production",
   },
   {
     name: "the second case study",
     route: projectRoutes.second,
     breadcrumb: "CASE STUDY: SECOND PROJECT",
+    title: "Second Project",
+  },
+  {
+    name: "the third case study",
+    route: projectRoutes.third,
+    breadcrumb: "CASE STUDY: NEW PROJECT",
+    title: "New Project",
   },
 ] as const;
 
@@ -37,18 +46,19 @@ async function expectHealthyNavigation(page: Page) {
   await expect(page.locator("a a")).toHaveCount(0);
 }
 
-for (const { name, route, breadcrumb } of directProjectVisits) {
+for (const { name, route, breadcrumb, title } of directProjectVisits) {
   test(`directly loads ${name}`, async ({ page }) => {
     const browserErrors = trackBrowserErrors(page);
 
     await page.goto(route);
     await expect(page).toHaveURL(new RegExp(`${route}$`));
-    await expect(page.getByText(breadcrumb, { exact: false })).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "Designing a Seamless VFX Workflow for Film Production",
-      }),
-    ).toBeVisible();
+    await expect(page.getByRole("main").getByText(breadcrumb, { exact: false })).toBeVisible();
+    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+    const colors = await page.locator("aside").evaluate((aside) => ({
+      aside: getComputedStyle(aside).backgroundColor,
+      body: getComputedStyle(document.body).backgroundColor,
+    }));
+    expect(colors.aside).toBe(colors.body);
     await expectHealthyNavigation(page);
 
     expect(browserErrors, browserErrors.join("\n")).toEqual([]);
@@ -73,7 +83,7 @@ test("portfolio links and project navigation keep working", async ({ page }) => 
   await expect(page).toHaveURL(new RegExp(`${projectRoutes.second}$`));
   await expectHealthyNavigation(page);
 
-  await page.getByRole("link", { name: "Test Project →", exact: true }).click();
+  await page.getByRole("link", { name: "← Previous Project", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${projectRoutes.first}$`));
   await expectHealthyNavigation(page);
 
