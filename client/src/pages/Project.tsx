@@ -1,35 +1,55 @@
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
+import project2 from "@/assets/images/project-2.png";
 import project3 from "@/assets/images/project-3.png";
-import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
+import { CONTACT_HREF } from "@/components/ProfileSidebar";
+
+const caseStudies = {
+  "1": {
+    label: "Sony Ci Workflow",
+    title: "Designing a Seamless VFX Workflow for Film Production",
+    subtitle: "Sony Ci Media Cloud",
+    image: project1,
+    imageAlt: "Ci Workflow project illustration",
+    details: [
+      { label: "Client", value: "Sony Pictures" },
+      { label: "Role", value: "Product Designer (Consultant)" },
+      { label: "Scope", value: "UX/UI, UX Writing, Email Design" },
+      { label: "Outcome", value: "Shipped as a commercially available feature announced at NAB 2022; deployed across multiple Screen Gems productions." },
+    ],
+  },
+  "2": {
+    label: "Second Project",
+    title: "Second Project",
+    subtitle: "Case study in progress",
+    image: project2,
+    imageAlt: "Second project placeholder",
+    details: [
+      { label: "Client", value: "To be added" },
+      { label: "Role", value: "To be added" },
+      { label: "Year", value: "—" },
+      { label: "Status", value: "Draft" },
+    ],
+  },
+  "3": {
+    label: "New Project",
+    title: "New Project",
+    subtitle: "Case study in progress",
+    image: project3,
+    imageAlt: "New project placeholder",
+    details: [
+      { label: "Client", value: "To be added" },
+      { label: "Role", value: "Product Designer" },
+      { label: "Year", value: "—" },
+      { label: "Status", value: "Draft" },
+    ],
+  },
+};
 
 function PlaceholderCaseStudy() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pt-[16px] text-center">
-      <div className="md:col-span-4 border-border pt-4 border-t-[1px] text-left">
-        <h3 className="uppercase tracking-wide mb-6">PROJECT DETAILS</h3>
-        <div className="flex flex-col gap-4">
-          <div className="flex border-b border-border pb-4 justify-between gap-4">
-            <span className="text-[#2a2a2a]">Client</span>
-            <span className="text-right">To be added</span>
-          </div>
-          <div className="flex border-b border-border pb-4 justify-between gap-4">
-            <span className="text-[#2a2a2a]">Role</span>
-            <span className="text-right">Product Designer</span>
-          </div>
-          <div className="flex border-b border-border pb-4 justify-between gap-4">
-            <span className="text-[#2a2a2a]">Year</span>
-            <span className="text-right">—</span>
-          </div>
-          <div className="flex border-b border-border pb-4 justify-between gap-4">
-            <span className="text-[#2a2a2a]">Status</span>
-            <span className="text-right">Draft</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="md:col-span-8 border-t border-border pt-4 text-left">
-        <div className="space-y-12">
+    <div className="border-t border-border pt-4">
+      <div className="space-y-12">
           <div>
             <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
             <p>
@@ -62,7 +82,6 @@ function PlaceholderCaseStudy() {
               Image placeholder
             </div>
           </div>
-        </div>
       </div>
     </div>
   );
@@ -71,10 +90,17 @@ function PlaceholderCaseStudy() {
 export default function Project() {
   const [, params] = useRoute("/project/:id");
   const projectId = params?.id ?? "1";
-  const isThirdProject = projectId === "3";
+  const project = caseStudies[projectId as keyof typeof caseStudies] ?? caseStudies["1"];
+  const isSony = projectId === "1";
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
+      <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-white">
+        <span className="uppercase tracking-wide">
+          <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
+          {" / CASE STUDY: "}{project.label}
+        </span>
+      </div>
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <Link href="/" className="hover:opacity-50">← BACK</Link>
@@ -86,73 +112,55 @@ export default function Project() {
           CONTACT
         </a>
       </div>
-      {/* Keep the name rail, but hide the profile content on case studies. */}
-      <ProfileSidebar className="hidden md:flex" showContent={false} />
-      {/* Main Content Area */}
-      <div className="w-full md:w-[75%] lg:w-[80%] flex flex-col min-h-screen">
-        <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
+      {/* Project context stays in view while the story scrolls. */}
+      <aside className="w-full md:w-[34%] lg:w-[30%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-white">
+        <div className="hidden md:flex p-4 border-b border-border h-[60px] items-center">
+          <Link href="/" className="uppercase tracking-wide hover:opacity-50 transition-opacity">Roque Montez</Link>
+        </div>
+        <div className="p-4 md:p-6 lg:p-8">
+          <p className="uppercase tracking-wide text-gray-500 mb-4">Case study / 0{projectId}</p>
+          <h1 className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
+            {project.title}
+          </h1>
+          <p className="mt-3 text-[#2d2d2d]">{project.subtitle}</p>
+
+          <div className="border-t border-border mt-8 pt-4">
+            <h2 className="uppercase tracking-wide mb-4">Project details</h2>
+            <dl>
+              {project.details.map(({ label, value }) => (
+                <div key={label} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
+                  <dt className="text-[#2a2a2a]">{label}</dt>
+                  <dd className="min-w-0">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </aside>
+
+      {/* Story, images and navigation scroll in the wider column. */}
+      <main className="w-full md:w-[66%] lg:w-[70%] min-w-0 flex flex-col min-h-screen">
+        <div className="hidden md:flex p-4 border-b border-border h-[60px] items-center sticky top-0 bg-white z-10">
           <span className="uppercase tracking-wide">
             <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
-            {" / CASE STUDY: "}{projectId === "2" ? "SECOND PROJECT" : isThirdProject ? "NEW PROJECT" : "SONY CI WORKFLOW"}
+            {" / CASE STUDY: "}{project.label}
           </span>
         </div>
         
-        <div className="p-4 flex flex-col md:gap-12 pb-24 md:pb-12 gap-[24px]">
-          
-          {/* Mobile Header Info (hidden on desktop) */}
-          <div className="md:hidden mt-4">
-            <h2 className="uppercase tracking-wide mb-2 text-lg">{isThirdProject ? "NEW PROJECT" : "SONY CI WORKFLOW"}</h2>
-            <p className="mb-4 text-gray-500">
-              {isThirdProject ? "Case study in progress." : "Designing a Seamless VFX Workflow for Film Production."}
-            </p>
-          </div>
-
-          {/* Desktop Title Header */}
-          <div className="hidden md:block mb-[0px] mt-[16px]">
-            <h1 className="text-2xl tracking-tight mb-2 uppercase font-medium text-left">
-              {isThirdProject ? "New Project" : "Designing a Seamless VFX Workflow for Film Production"}
-            </h1>
-            <p className="text-[#2d2d2d]">
-              {isThirdProject ? "Case study in progress" : "Sony Ci Media Cloud"}
-            </p>
-          </div>
-
+        <div className="p-4 md:p-6 lg:p-8 flex flex-col gap-8 md:gap-12 pb-24 md:pb-12">
           {/* Header Image */}
-          <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-[16/9] mb-4 relative overflow-hidden">
+          <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <img 
-              src={isThirdProject ? project3 : project1}
-              alt={isThirdProject ? "New project placeholder" : "Ci Workflow"}
+              src={project.image}
+              alt={project.imageAlt}
               className="w-full h-full object-cover mix-blend-multiply opacity-80" 
             />
           </div>
           
-          {isThirdProject ? <PlaceholderCaseStudy /> : (
+          {isSony ? (
           <>
           {/* Content */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pt-[16px] text-center">
-            <div className="md:col-span-4 border-border pt-4 border-t-[1px] text-left">
-              <h3 className="uppercase tracking-wide mb-6">PROJECT DETAILS</h3>
-              <div className="flex flex-col gap-4">
-                <div className="flex border-b border-border pb-4 justify-start gap-[27px]">
-                  <span className="text-[#2a2a2a]">Client</span>
-                  <span className="text-right">Sony Pictures</span>
-                </div>
-                <div className="flex border-b border-border pb-4 justify-start items-start gap-[41px]">
-                  <span className="text-[#2a2a2a]">Role</span>
-                  <span className="text-left">Product Designer<br/>(Consultant)</span>
-                </div>
-                <div className="flex border-b border-border pb-4 justify-start gap-[35px]">
-                  <span className="text-[#2a2a2a]">Scope</span>
-                  <span className="text-left">UX/UI, UX Writing<br/>Email Design</span>
-                </div>
-                <div className="flex border-b border-border pb-4 flex-row justify-between">
-                  <span className="mb-2 text-[#2a2a2a]">Outcome</span>
-                  <span className="text-[#2a2a2a] ml-[20px] mr-[0px] text-left">Shipped as a commercially available feature announced at NAB 2022; deployed across multiple Screen Gems productions.</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="md:col-span-8 border-t border-border pt-4 text-left">
+          <div className="border-t border-border pt-4 text-left">
               <div className="space-y-12">
                 {/* Introduction */}
                 <div>
@@ -321,7 +329,6 @@ export default function Project() {
                   </div>
                 </div>
               </div>
-            </div>
           </div>
           
           {/* Additional Images Grid */}
@@ -334,7 +341,7 @@ export default function Project() {
              </div>
           </div>
           </>
-          )}
+          ) : <PlaceholderCaseStudy />}
           
           {/* Bottom Navigation */}
           <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase">
@@ -351,7 +358,7 @@ export default function Project() {
           </div>
           
         </div>
-      </div>
+      </main>
     </div>
   );
 }
