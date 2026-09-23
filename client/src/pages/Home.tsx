@@ -8,9 +8,9 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
+    <div className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       {/* Mobile Navigation (Sticky Bottom) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <div className="flex gap-4">
           <button 
             onClick={() => setActiveTab('info')} 
@@ -42,27 +42,27 @@ export default function Home() {
       {/* Left Column: Profile & Contact */}
       <ProfileSidebar className={`${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`} />
       {/* Middle Column: Material (Projects) */}
-      <div className={`w-full md:w-[50%] lg:w-[55%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
+      <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
+        <div className="p-4 border-b border-border h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">Portfolio </span>
         </div>
         
-        <div className="p-4 flex flex-col gap-12 pb-24 md:pb-12">
+        <div className="p-4 flex flex-col gap-12 md:gap-16 pb-24 md:pb-12">
           {/* Project 1 */}
           <div>
-            <Link href="/project/1" className="block bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group cursor-pointer">
+            <Link href="/project/1" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
                 {/* Binder Holes */}
-                <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
-                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+                <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
+                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
-                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
+                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
                   Project Documentation
                 </div>
                 
                 <img 
                   src={project1} 
                   alt="Sony Ci Workflow" 
-                  className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
+                  className="w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-500"
                 />
             </Link>
             
@@ -83,19 +83,19 @@ export default function Home() {
           
           {/* Project 2 */}
           <div>
-            <Link href="/project/2" className="block bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group cursor-pointer">
+            <Link href="/project/2" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
                 {/* Binder Holes */}
-                <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
-                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+                <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
+                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
-                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
+                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
                   Project Documentation
                 </div>
                 
                 <img 
                   src={project1} 
                   alt="Second Project" 
-                  className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500" 
+                  className="w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-500"
                 />
             </Link>
             
@@ -118,18 +118,18 @@ export default function Home() {
 
           {/* Project 3 */}
           <div>
-            <Link href="/project/3" className="block bg-[#EFEFEF] w-full aspect-[4/3] mb-4 relative overflow-hidden group cursor-pointer">
-              <div className="absolute left-4 top-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
-              <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-white rounded-full z-10 shadow-inner"></div>
+            <Link href="/project/3" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
+              <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
+              <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
 
-              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-gray-400 tracking-widest origin-left z-10 hidden md:block">
+              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
                 Project Documentation
               </div>
 
               <img
                 src={project3}
                 alt="Third project placeholder"
-                className="w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:opacity-100 transition-opacity duration-500"
+                className="w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-500"
               />
             </Link>
 
@@ -152,8 +152,8 @@ export default function Home() {
         </div>
       </div>
       {/* Right Column: CV */}
-      <div className={`w-full md:w-[25%] lg:w-[25%] flex-col h-screen sticky top-0 bg-white z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
+      <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
+        <div className="p-4 border-b border-border h-[60px] md:h-[88px] flex items-center shrink-0">
           <span className="uppercase tracking-wide">CV</span>
         </div>
         

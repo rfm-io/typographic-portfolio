@@ -1,0 +1,1 @@
+- [Portfolio reference direction](portfolio-reference-direction.md) — Cargo reference guides the dark editorial treatment, not a literal copy; keep case-study and home rails aligned.

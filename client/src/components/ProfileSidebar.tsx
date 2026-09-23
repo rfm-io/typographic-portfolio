@@ -22,9 +22,9 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
 
   return (
     <aside
-      className={`w-full md:w-[25%] lg:w-[20%] md:border-r border-border flex-col h-screen sticky top-0 bg-white z-10 ${className}`}
+      className={`w-full md:w-[25%] md:border-r border-border flex-col h-screen sticky top-0 bg-background z-10 ${className}`}
     >
-      <div className="p-4 border-b border-border h-[60px] flex items-center shrink-0">
+      <div className="p-4 border-b border-border h-[60px] md:h-[88px] flex items-center shrink-0">
         <span className="uppercase tracking-wide">Roque Montez</span>
       </div>
 
@@ -47,7 +47,7 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
         </div>
 
         <div className="mt-auto pt-8 pb-4">
-          <span className="text-gray-400">{time}</span>
+          <span className="text-muted">{time}</span>
         </div>
       </div>}
     </aside>

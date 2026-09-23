@@ -5,16 +5,20 @@
 
 @theme inline {
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  
-  --color-background: 0 0% 100%;
-  --color-foreground: 0 0% 20%;
-  --color-border: 0 0% 90%;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-media: var(--media);
 }
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 20%;
-  --border: 0 0% 90%;
+  --background: #222222;
+  --foreground: #cecece;
+  --border: #505050;
+  --muted: #a6a6a6;
+  --media: #343434;
 }
 
 @layer base {
