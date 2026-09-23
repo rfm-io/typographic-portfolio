@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 
 type ProfileSidebarProps = {
   className?: string;
+  showContent?: boolean;
 };
 
 export const CONTACT_HREF = "mailto:hello@studio.com";
 
-export default function ProfileSidebar({ className = "" }: ProfileSidebarProps) {
+export default function ProfileSidebar({ className = "", showContent = true }: ProfileSidebarProps) {
   const [time, setTime] = useState("");
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export default function ProfileSidebar({ className = "" }: ProfileSidebarProps) 
         <span className="uppercase tracking-wide">Roque Montez</span>
       </div>
 
-      <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
+      {showContent && <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
         <div className="mb-8">
           <p className="mb-8 pr-4">
             Vestibulum et dignissim magna. Nullam at ultrices felis. Suspendisse
@@ -48,7 +49,7 @@ export default function ProfileSidebar({ className = "" }: ProfileSidebarProps) 
         <div className="mt-auto pt-8 pb-4">
           <span className="text-gray-400">{time}</span>
         </div>
-      </div>
+      </div>}
     </aside>
   );
 }

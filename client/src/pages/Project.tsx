@@ -86,8 +86,8 @@ export default function Project() {
           CONTACT
         </a>
       </div>
-      {/* Left Column: Profile & Contact */}
-      <ProfileSidebar className="hidden md:flex" />
+      {/* Keep the name rail, but hide the profile content on case studies. */}
+      <ProfileSidebar className="hidden md:flex" showContent={false} />
       {/* Main Content Area */}
       <div className="w-full md:w-[75%] lg:w-[80%] flex flex-col min-h-screen">
         <div className="p-4 border-b border-border h-[60px] flex items-center sticky top-0 bg-white z-10">
