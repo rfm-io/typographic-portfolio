@@ -97,7 +97,7 @@ export default function Project() {
           </span>
         </div>
         
-        <div className="p-4 flex flex-col gap-8 md:gap-12 pb-24 md:pb-12">
+        <div className="p-4 flex flex-col md:gap-12 pb-24 md:pb-12 gap-[32px]">
           
           {/* Mobile Header Info (hidden on desktop) */}
           <div className="md:hidden mt-4">
@@ -108,7 +108,7 @@ export default function Project() {
           </div>
 
           {/* Desktop Title Header */}
-          <div className="hidden md:block mb-8">
+          <div className="hidden md:block mb-[0px] mt-[8px]">
             <h1 className="text-2xl tracking-tight mb-2 uppercase font-medium text-left">
               {isThirdProject ? "New Project" : "Designing a Seamless VFX Workflow for Film Production"}
             </h1>
