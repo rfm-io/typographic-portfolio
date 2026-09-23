@@ -94,15 +94,15 @@ export default function Project() {
   const isSony = projectId === "1";
 
   return (
-    <div className="portfolio-case min-h-screen flex flex-col md:flex-row text-[13px] md:text-[14px] leading-[1.65]">
+    <div className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
-        <span className="portfolio-label text-[11px]">
+        <span className="uppercase tracking-wide">
           <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
           {" / CASE STUDY: "}{project.label}
         </span>
       </div>
       {/* Mobile Navigation (Sticky Bottom) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 portfolio-label">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <Link href="/" className="hover:opacity-50">← BACK</Link>
         <a
           href={CONTACT_HREF}
@@ -115,20 +115,20 @@ export default function Project() {
       {/* Project context stays in view while the story scrolls. */}
       <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-background">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center">
-          <Link href="/" className="text-[20px] leading-6 font-semibold tracking-[-0.03em] hover:opacity-50 transition-opacity">Roque Montez</Link>
+          <Link href="/" className="uppercase tracking-wide hover:opacity-50 transition-opacity">Roque Montez</Link>
         </div>
-        <div className="p-4 md:p-6 lg:p-8 pl-[16px] pr-[16px]">
-          <p className="portfolio-label text-muted mb-4">Case study / 0{projectId}</p>
-          <h1 className="text-[24px] lg:text-[28px] leading-[1.25] font-medium tracking-[-0.025em] break-words">
+        <div className="p-4 md:p-6 lg:p-8">
+          <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
+          <h1 className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
           </h1>
           <p className="mt-3 text-muted">{project.subtitle}</p>
 
           <div className="border-t border-border mt-8 pt-4">
-            <h2 className="portfolio-label mb-4">Project details</h2>
-            <dl className="text-[13px] leading-[1.5]">
+            <h2 className="uppercase tracking-wide mb-4">Project details</h2>
+            <dl>
               {project.details.map(({ label, value }) => (
-                <div key={label} className="grid grid-cols-[56px_minmax(0,1fr)] lg:grid-cols-[72px_minmax(0,1fr)] gap-3 border-b border-border py-3 first:pt-0">
+                <div key={label} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
                   <dt className="text-muted">{label}</dt>
                   <dd className="min-w-0">{value}</dd>
                 </div>
@@ -137,16 +137,17 @@ export default function Project() {
           </div>
         </div>
       </aside>
+
       {/* Story, images and navigation scroll in the wider column. */}
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
-          <span className="portfolio-label">
+          <span className="uppercase tracking-wide">
             <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
             {" / CASE STUDY: "}{project.label}
           </span>
         </div>
         
-        <div className="p-4 md:p-6 lg:p-8 flex flex-col gap-8 md:gap-12 md:pb-12 pl-[16px] pr-[16px] pt-[16px] pb-[16px]">
+        <div className="p-4 md:p-6 lg:p-8 flex flex-col gap-8 md:gap-12 pb-24 md:pb-12">
           {/* Header Image */}
           <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <img 
@@ -159,7 +160,7 @@ export default function Project() {
           {isSony ? (
           <>
           {/* Content */}
-          <div className="border-t border-border pt-4 text-left pl-[0px] pr-[0px]">
+          <div className="border-t border-border pt-4 text-left">
               <div className="space-y-12">
                 {/* Introduction */}
                 <div>
@@ -343,7 +344,7 @@ export default function Project() {
           ) : <PlaceholderCaseStudy />}
           
           {/* Bottom Navigation */}
-           <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between portfolio-label">
+          <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase">
             {projectId === "1" ? (
               <span className="text-muted">Previous Project</span>
             ) : (

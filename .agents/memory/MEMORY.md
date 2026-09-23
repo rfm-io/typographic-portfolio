@@ -1,2 +1,1 @@
 - [Portfolio reference direction](portfolio-reference-direction.md) — Cargo reference guides the dark editorial treatment, not a literal copy; keep case-study and home rails aligned.
-- [Portfolio typography exploration](portfolio-typography-exploration.md) — Inter-led hierarchy from Chadwin is a first pass, not an approved final style; keep the dark editorial layout.

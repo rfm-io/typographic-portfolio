@@ -4,7 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --color-background: var(--background);
@@ -27,7 +26,7 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground text-sm leading-[1.5];
+    @apply font-mono antialiased bg-background text-foreground text-xs leading-normal;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -36,25 +35,6 @@
 }
 
 @layer components {
-  .portfolio-label {
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .portfolio-case h3 {
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0.1em;
-  }
-
-  .portfolio-case strong {
-    font-weight: 500;
-  }
-
   .inset-divider {
     position: relative;
   }
