@@ -108,7 +108,7 @@ export default function Project() {
           </div>
 
           {/* Desktop Title Header */}
-          <div className="hidden md:block mb-[0px] mt-[8px]">
+          <div className="hidden md:block mb-[0px] mt-[16px]">
             <h1 className="text-2xl tracking-tight mb-2 uppercase font-medium text-left">
               {isThirdProject ? "New Project" : "Designing a Seamless VFX Workflow for Film Production"}
             </h1>
