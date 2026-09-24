@@ -43,11 +43,11 @@ export default function Home() {
       <ProfileSidebar className={`${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`} />
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
+        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10 pl-[32px] pr-[32px]">
           <span className="uppercase tracking-wide">Portfolio </span>
         </div>
         
-        <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
+        <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12 justify-end items-center pl-[32px] pr-[32px] pt-[32px]">
           {/* Project 1 */}
           <div>
             <Link href="/project/1" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
@@ -160,11 +160,11 @@ export default function Home() {
       </div>
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
+        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0 pl-[32px] pr-[32px]">
           <span className="uppercase tracking-wide">CV</span>
         </div>
         
-        <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
+        <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8 pl-[32px] pr-[32px]">
           {/* Education */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
             <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>
