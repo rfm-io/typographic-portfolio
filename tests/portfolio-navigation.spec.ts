@@ -59,11 +59,40 @@ for (const { name, route, breadcrumb, title } of directProjectVisits) {
       body: getComputedStyle(document.body).backgroundColor,
     }));
     expect(colors.aside).toBe(colors.body);
+    const headerColor = await page.locator("main > div").first().evaluate(
+      (header) => getComputedStyle(header).backgroundColor,
+    );
+    expect(headerColor).toBe(colors.body);
     await expectHealthyNavigation(page);
 
     expect(browserErrors, browserErrors.join("\n")).toEqual([]);
   });
 }
+
+test("case-study rails match the portfolio and stay readable on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto("/");
+  const homeRailWidth = await page.locator("aside").evaluate((aside) => aside.getBoundingClientRect().width);
+
+  await page.goto(projectRoutes.first);
+  const projectRailWidth = await page.locator("aside").evaluate((aside) => aside.getBoundingClientRect().width);
+  expect(projectRailWidth).toBe(homeRailWidth);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of Object.values(projectRoutes)) {
+    await page.goto(route);
+    const layout = await page.evaluate(() => ({
+      body: getComputedStyle(document.body).backgroundColor,
+      header: getComputedStyle(document.querySelector(".md\\:hidden")!).backgroundColor,
+      navigation: getComputedStyle(document.querySelector(".fixed.bottom-0")!).backgroundColor,
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+    }));
+    expect(layout.header).toBe(layout.body);
+    expect(layout.navigation).toBe(layout.body);
+    expect(layout.overflow).toBe(false);
+    await expect(page.getByRole("link", { name: "← BACK", exact: true })).toBeVisible();
+  }
+});
 
 test("portfolio links and project navigation keep working", async ({ page }) => {
   const browserErrors = trackBrowserErrors(page);
