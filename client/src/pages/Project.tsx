@@ -3,6 +3,7 @@ import project1 from "@/assets/images/project-1.png";
 import project2 from "@/assets/images/project-2.png";
 import project3 from "@/assets/images/project-3.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
+import PortfolioFooter from "@/components/PortfolioFooter";
 
 const caseStudies = {
   "1": {
@@ -94,7 +95,7 @@ export default function Project() {
   const isSony = projectId === "1";
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div id="project-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
         <span className="uppercase tracking-wide">
           <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
@@ -146,7 +147,7 @@ export default function Project() {
           </span>
         </div>
         
-        <div className="p-4 pb-24 md:pb-12 flex flex-col gap-8 md:gap-12">
+        <div className="p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
           {/* Header Image */}
           <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <img 
@@ -357,6 +358,7 @@ export default function Project() {
           </div>
           
         </div>
+        <PortfolioFooter topId="project-top" />
       </main>
     </div>
   );

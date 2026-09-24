@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 import project3 from "@/assets/images/project-3.png";
 import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
+import PortfolioFooter from "@/components/PortfolioFooter";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
@@ -150,13 +151,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <footer className="mt-auto px-4 pb-24 md:pb-4 text-[10px] uppercase tracking-wide text-muted">
-          <div className="border-t border-border pt-4 grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-start gap-x-3 gap-y-2">
-            <span>© {new Date().getFullYear()} Roque Montez</span>
-            <span className="order-3 col-span-2 lg:order-none lg:col-span-1 lg:text-center">• Selected work / Product design</span>
-            <a href="#portfolio-top" className="order-2 lg:order-none justify-self-end text-foreground hover:underline">Back to top ↑</a>
-          </div>
-        </footer>
+        <PortfolioFooter topId="portfolio-top" />
       </div>
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
