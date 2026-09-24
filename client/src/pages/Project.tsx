@@ -344,7 +344,7 @@ export default function Project() {
           ) : <PlaceholderCaseStudy />}
           
           {/* Bottom Navigation */}
-          <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase">
+          <div className="border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase border-t-[0px]">
             {projectId === "1" ? (
               <span className="text-muted">Previous Project</span>
             ) : (
