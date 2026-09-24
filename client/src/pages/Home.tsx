@@ -43,11 +43,11 @@ export default function Home() {
       <ProfileSidebar className={`${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`} />
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10 pl-[32px] pr-[32px]">
+        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">Portfolio </span>
         </div>
         
-        <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12 justify-end items-center pl-[32px] pr-[32px] pt-[32px]">
+        <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
           {/* Project 1 */}
           <div>
             <Link href="/project/1" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
@@ -66,11 +66,11 @@ export default function Home() {
                 />
             </Link>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
                 <Link href="/project/1" className="hover:underline hover:opacity-50 transition-opacity uppercase">1. Sony Ci Workflow</Link>
               </div>
-              <div className="md:pr-12">
+              <div>
                 <p className="mb-4">
                   <em>Designing a Seamless VFX Workflow for Film Production</em>
                 </p>
@@ -99,11 +99,11 @@ export default function Home() {
                 />
             </Link>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
                 <Link href="/project/2" className="hover:underline hover:opacity-50 transition-opacity">2. Second Project</Link>
               </div>
-              <div className="md:pr-12">
+              <div>
                 <p className="mb-4">
                   <em>Vestibulum Euismod Ultrices, Congue
                   Suspendisse Aenean Lectus (2024)
@@ -133,13 +133,13 @@ export default function Home() {
               />
             </Link>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
               <div className="mb-2 md:mb-0">
                 <Link href="/project/3" className="hover:underline hover:opacity-50 transition-opacity">
                   3. New Project
                 </Link>
               </div>
-              <div className="md:pr-12">
+              <div>
                 <p className="mb-4">
                   <em>Case study in progress</em>
                 </p>
@@ -160,11 +160,11 @@ export default function Home() {
       </div>
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0 pl-[32px] pr-[32px]">
+        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
           <span className="uppercase tracking-wide">CV</span>
         </div>
         
-        <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8 pl-[32px] pr-[32px]">
+        <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
           {/* Education */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
             <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>
