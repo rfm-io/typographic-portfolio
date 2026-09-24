@@ -62,23 +62,23 @@ function PlaceholderCaseStudy() {
 
           <div>
             <h3 className="uppercase tracking-wide mb-6">THE CHALLENGE</h3>
-            <p className="text-muted">
+            <p className="text-gray-500">
               Describe the product, business, or user challenge that shaped the work.
             </p>
           </div>
 
           <div>
             <h3 className="uppercase tracking-wide mb-6">APPROACH & OUTCOME</h3>
-            <p className="text-muted">
+            <p className="text-gray-500">
               Document the process, decisions, collaboration, and measurable result when this project is ready to publish.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-media aspect-square flex items-center justify-center text-muted uppercase">
+            <div className="bg-[#EFEFEF] aspect-square flex items-center justify-center text-gray-400 uppercase">
               Image placeholder
             </div>
-            <div className="bg-media aspect-square flex items-center justify-center text-muted uppercase">
+            <div className="bg-[#EFEFEF] aspect-square flex items-center justify-center text-gray-400 uppercase">
               Image placeholder
             </div>
           </div>
@@ -94,15 +94,15 @@ export default function Project() {
   const isSony = projectId === "1";
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
-      <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
+    <div className="min-h-screen flex flex-col md:flex-row text-[11px] leading-[1.6]">
+      <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-white">
         <span className="uppercase tracking-wide">
           <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
           {" / CASE STUDY: "}{project.label}
         </span>
       </div>
       {/* Mobile Navigation (Sticky Bottom) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <Link href="/" className="hover:opacity-50">← BACK</Link>
         <a
           href={CONTACT_HREF}
@@ -113,23 +113,23 @@ export default function Project() {
         </a>
       </div>
       {/* Project context stays in view while the story scrolls. */}
-      <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-background">
-        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center">
+      <aside className="w-full md:w-[34%] lg:w-[30%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-white">
+        <div className="hidden md:flex p-4 border-b border-border h-[60px] items-center">
           <Link href="/" className="uppercase tracking-wide hover:opacity-50 transition-opacity">Roque Montez</Link>
         </div>
         <div className="p-4 md:p-6 lg:p-8">
-          <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
+          <p className="uppercase tracking-wide text-gray-500 mb-4">Case study / 0{projectId}</p>
           <h1 className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
           </h1>
-          <p className="mt-3 text-muted">{project.subtitle}</p>
+          <p className="mt-3 text-[#2d2d2d]">{project.subtitle}</p>
 
           <div className="border-t border-border mt-8 pt-4">
             <h2 className="uppercase tracking-wide mb-4">Project details</h2>
             <dl>
               {project.details.map(({ label, value }) => (
                 <div key={label} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
-                  <dt className="text-muted">{label}</dt>
+                  <dt className="text-[#2a2a2a]">{label}</dt>
                   <dd className="min-w-0">{value}</dd>
                 </div>
               ))}
@@ -139,8 +139,8 @@ export default function Project() {
       </aside>
 
       {/* Story, images and navigation scroll in the wider column. */}
-      <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
-        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
+      <main className="w-full md:w-[66%] lg:w-[70%] min-w-0 flex flex-col min-h-screen">
+        <div className="hidden md:flex p-4 border-b border-border h-[60px] items-center sticky top-0 bg-white z-10">
           <span className="uppercase tracking-wide">
             <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
             {" / CASE STUDY: "}{project.label}
@@ -149,11 +149,11 @@ export default function Project() {
         
         <div className="p-4 md:p-6 lg:p-8 flex flex-col gap-8 md:gap-12 pb-24 md:pb-12">
           {/* Header Image */}
-          <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
+          <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <img 
               src={project.image}
               alt={project.imageAlt}
-              className="w-full h-full object-cover grayscale brightness-[.75] opacity-90"
+              className="w-full h-full object-cover mix-blend-multiply opacity-80" 
             />
           </div>
           
@@ -186,7 +186,7 @@ export default function Project() {
                       Major film productions rely on dozens of coordinated file transfers between editorial teams, VFX vendors, and studios — a process called a "VFX pull." Traditionally, this involved a tangle of manual coordination: emails, spreadsheets, multiple file transfer tools, and several people acting as human traffic controllers for critical unreleased assets.
                     </p>
                     <p>The pain points were clear:</p>
-                    <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 mt-4 text-gray-500">
                       <li><strong className="text-foreground font-normal">Fragmented communication</strong> across editorial, VFX vendors, studios, and data teams.</li>
                       <li><strong className="text-foreground font-normal">No single source of truth</strong> for original camera files (OCFs), leading to duplicated assets.</li>
                       <li><strong className="text-foreground font-normal">High error potential</strong> when hundreds of pulls run concurrently across a production.</li>
@@ -196,8 +196,8 @@ export default function Project() {
                 </div>
 
                 {/* Full Width Image Mid-case study */}
-                <div className="bg-media w-full aspect-[21/9] relative overflow-hidden my-8">
-                  <img src={project1} alt="Ci Workflow visual study" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" />
+                <div className="bg-[#EFEFEF] w-full aspect-[21/9] relative overflow-hidden my-8">
+                  <img src={project1} className="w-full h-full object-cover mix-blend-multiply opacity-60 grayscale" />
                 </div>
 
                 {/* My Role */}
@@ -210,7 +210,7 @@ export default function Project() {
                     <p>
                       I was brought in as a product design consultant to take Tiburon from POC to a fully integrated feature within Ci Media Cloud. My responsibilities spanned:
                     </p>
-                    <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 mt-4 text-gray-500">
                       <li><span className="text-foreground">End-to-end UX/UI design for the workflow configuration, file ingest, and jobs dashboard views.</span></li>
                       <li><span className="text-foreground">UX writing across the product — making VFX-specific terminology accessible without dumbing it down.</span></li>
                       <li><span className="text-foreground">Email notification design — a critical touchpoint for automated delivery.</span></li>
@@ -249,7 +249,7 @@ export default function Project() {
                       Our client partners led the formal research, but I participated in feedback sessions with a core group of users as we built out each stage of the workflow. These conversations were essential for validating that the design decisions we were making matched how people actually thought about their work — not just how the system processed it technically.
                     </p>
                     <p>Key things I learned:</p>
-                    <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 mt-4 text-gray-500">
                       <li><strong className="text-foreground font-normal">VFX editors think in shots and sequences, not files and folders.</strong> The system needed to reflect their creative frame of reference, even though it was fundamentally a file management tool.</li>
                       <li><strong className="text-foreground font-normal">Trust is everything.</strong> When you're handling unreleased film assets worth millions, users need absolute confidence that the right files are going to the right people. Ambiguity in the interface wasn't just a UX problem — it was a security concern.</li>
                       <li><strong className="text-foreground font-normal">Speed matters, but so does visibility.</strong> Users wanted automation that ran around the clock, but they also needed to see exactly where every pull stood at any moment.</li>
@@ -284,7 +284,7 @@ export default function Project() {
                 <div>
                   <h3 className="uppercase tracking-wide mb-6">DESIGN PRINCIPLES I FOLLOWED</h3>
                   <div className="space-y-6">
-                    <ul className="list-disc pl-4 space-y-2 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 text-gray-500">
                       <li><strong className="text-foreground font-normal">Seamless over flashy.</strong> The best outcome was for Ci Workflow to feel like it had always been part of the product. No jarring transitions, no new paradigms to learn. Existing Ci users should be able to walk up to it and understand it.</li>
                       <li><strong className="text-foreground font-normal">Automate the tedious, surface the meaningful.</strong> The system should handle the mechanical work silently, and only interrupt users when there's something that requires their judgment or attention.</li>
                       <li><strong className="text-foreground font-normal">Clarity builds trust.</strong> Every status indicator, every notification, every label needed to be unambiguous. When you're working with assets for an unreleased film, "probably fine" isn't good enough.</li>
@@ -299,7 +299,7 @@ export default function Project() {
                     <p>
                       Ci Workflow shipped as a commercially available feature within Ci Media Cloud, announced at NAB 2022. On its first two productions alone:
                     </p>
-                    <ul className="list-disc pl-4 space-y-2 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 text-gray-500">
                       <li><span className="text-foreground"><strong>1,750+ VFX pulls</strong> were processed automatically</span></li>
                       <li><span className="text-foreground"><strong>975 shots</strong> were turned over across three months</span></li>
                       <li><span className="text-foreground"><strong>30 TB</strong> of master files were managed in the cloud</span></li>
@@ -333,11 +333,11 @@ export default function Project() {
           
           {/* Additional Images Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-             <div className="bg-media w-full aspect-square relative overflow-hidden">
-               <img src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" />
+             <div className="bg-[#EFEFEF] w-full aspect-square relative overflow-hidden">
+               <img src={project1} className="w-full h-full object-cover mix-blend-multiply opacity-50 grayscale" />
              </div>
-             <div className="bg-media w-full aspect-[4/3] md:aspect-square relative overflow-hidden">
-               <img src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" />
+             <div className="bg-[#EFEFEF] w-full aspect-[4/3] md:aspect-square relative overflow-hidden">
+               <img src={project1} className="w-full h-full object-cover mix-blend-multiply opacity-30" />
              </div>
           </div>
           </>
@@ -346,12 +346,12 @@ export default function Project() {
           {/* Bottom Navigation */}
           <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase">
             {projectId === "1" ? (
-              <span className="text-muted">Previous Project</span>
+              <span className="text-gray-400">Previous Project</span>
             ) : (
               <Link href={`/project/${Number(projectId) - 1}`} className="hover:opacity-50">← Previous Project</Link>
             )}
             {projectId === "3" ? (
-              <span className="text-muted">Next Project</span>
+              <span className="text-gray-400">Next Project</span>
             ) : (
               <Link href={`/project/${Number(projectId) + 1}`} className="hover:opacity-50">Next Project →</Link>
             )}

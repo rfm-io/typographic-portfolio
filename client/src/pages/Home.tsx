@@ -8,7 +8,7 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div id="portfolio-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <div className="flex gap-4">
@@ -47,7 +47,7 @@ export default function Home() {
           <span className="uppercase tracking-wide">Portfolio </span>
         </div>
         
-        <div className="p-4 flex flex-col gap-12 md:gap-16 pb-24 md:pb-12">
+        <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
           {/* Project 1 */}
           <div>
             <Link href="/project/1" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
@@ -133,7 +133,7 @@ export default function Home() {
               />
             </Link>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 border-b border-border pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 pb-12">
               <div className="mb-2 md:mb-0">
                 <Link href="/project/3" className="hover:underline hover:opacity-50 transition-opacity">
                   3. New Project
@@ -150,6 +150,13 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <footer className="mt-auto px-4 pb-24 md:pb-4 text-[10px] uppercase tracking-wide text-muted">
+          <div className="border-t border-border pt-4 grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-start gap-x-3 gap-y-2">
+            <span>© {new Date().getFullYear()} Roque Montez</span>
+            <span className="order-3 col-span-2 lg:order-none lg:col-span-1 lg:text-center">• Selected work / Product design</span>
+            <a href="#portfolio-top" className="order-2 lg:order-none justify-self-end text-foreground hover:underline">Back to top ↑</a>
+          </div>
+        </footer>
       </div>
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
