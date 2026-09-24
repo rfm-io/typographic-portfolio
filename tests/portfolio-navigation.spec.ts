@@ -94,6 +94,27 @@ test("case-study rails match the portfolio and stay readable on mobile", async (
   }
 });
 
+test("project navigation sits in the details rail and omits unavailable directions", async ({ page }) => {
+  for (const [index, route] of Object.values(projectRoutes).entries()) {
+    await page.goto(route);
+    const desktopNavigation = page.locator('aside nav[aria-label="Project navigation"]');
+    await expect(desktopNavigation).toBeVisible();
+    await expect(page.locator('main nav[aria-label="Project navigation"]')).toBeHidden();
+    await expect(desktopNavigation.getByRole("link", { name: "← Previous Project" })).toHaveCount(index === 0 ? 0 : 1);
+    await expect(desktopNavigation.getByRole("link", { name: "Next Project →" })).toHaveCount(index === 2 ? 0 : 1);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [index, route] of Object.values(projectRoutes).entries()) {
+    await page.goto(route);
+    await expect(page.locator('aside nav[aria-label="Project navigation"]')).toBeHidden();
+    const mobileNavigation = page.locator('main nav[aria-label="Project navigation"]');
+    await expect(mobileNavigation).toBeVisible();
+    await expect(mobileNavigation.getByRole("link", { name: "← Previous Project" })).toHaveCount(index === 0 ? 0 : 1);
+    await expect(mobileNavigation.getByRole("link", { name: "Next Project →" })).toHaveCount(index === 2 ? 0 : 1);
+  }
+});
+
 test("portfolio links and project navigation keep working", async ({ page }) => {
   const browserErrors = trackBrowserErrors(page);
 
