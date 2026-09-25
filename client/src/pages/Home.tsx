@@ -56,10 +56,6 @@ export default function Home() {
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
-                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
-                  Project Documentation
-                </div>
-                
                 <img 
                   src={project1} 
                   alt="Sony Ci Workflow" 
@@ -88,10 +84,6 @@ export default function Home() {
                 {/* Binder Holes */}
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-                
-                <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
-                  Project Documentation
-                </div>
                 
                 <img 
                   src={project1} 
@@ -122,10 +114,6 @@ export default function Home() {
             <Link href="/project/3" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
               <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
               <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-
-              <div className="absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] text-muted tracking-widest origin-left z-10 hidden md:block">
-                Project Documentation
-              </div>
 
               <img
                 src={project3}
