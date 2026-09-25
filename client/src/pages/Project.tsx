@@ -3,7 +3,7 @@ import project1 from "@/assets/images/project-1.png";
 import project2 from "@/assets/images/project-2.png";
 import project3 from "@/assets/images/project-3.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
-import PortfolioFooter from "@/components/PortfolioFooter";
+import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 
 const caseStudies = {
   "1": {
@@ -53,12 +53,12 @@ function ProjectNavigation({ previousId, nextId }: { previousId?: string; nextId
   if (!previousId && !nextId) return null;
 
   return (
-    <nav aria-label="Project navigation" className="flex justify-between gap-4 border-t border-border pt-4 uppercase md:flex-col md:items-start">
+    <nav aria-label="Project navigation" className={`${footerRowClassName} ${footerTypeClassName}`}>
       {previousId && (
-        <Link href={`/project/${previousId}`} className="hover:opacity-50">← Previous Project</Link>
+        <Link href={`/project/${previousId}`} className="justify-self-start text-foreground hover:opacity-50">← Previous</Link>
       )}
       {nextId && (
-        <Link href={`/project/${nextId}`} className="ml-auto hover:opacity-50 md:ml-0">Next Project →</Link>
+        <Link href={`/project/${nextId}`} className="col-start-2 justify-self-end text-foreground hover:opacity-50">Next →</Link>
       )}
     </nav>
   );

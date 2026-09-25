@@ -100,8 +100,36 @@ test("project navigation sits in the details rail and omits unavailable directio
     const desktopNavigation = page.locator('aside nav[aria-label="Project navigation"]');
     await expect(desktopNavigation).toBeVisible();
     await expect(page.locator('main nav[aria-label="Project navigation"]')).toBeHidden();
-    await expect(desktopNavigation.getByRole("link", { name: "← Previous Project" })).toHaveCount(index === 0 ? 0 : 1);
-    await expect(desktopNavigation.getByRole("link", { name: "Next Project →" })).toHaveCount(index === 2 ? 0 : 1);
+    await expect(desktopNavigation.getByRole("link", { name: "← Previous" })).toHaveCount(index === 0 ? 0 : 1);
+    await expect(desktopNavigation.getByRole("link", { name: "Next →" })).toHaveCount(index === 2 ? 0 : 1);
+    const metrics = await page.evaluate(() => {
+      const nav = document.querySelector('aside nav[aria-label="Project navigation"]')!;
+      const footer = document.querySelector("main footer > div")!;
+      const navStyle = getComputedStyle(nav);
+      const footerStyle = getComputedStyle(footer);
+      const previous = nav.querySelector("a.justify-self-start");
+      const next = nav.querySelector("a.col-start-2");
+      return {
+        navPadding: [navStyle.paddingTop, navStyle.paddingBottom],
+        footerPadding: [footerStyle.paddingTop, footerStyle.paddingBottom],
+        navFontSize: navStyle.fontSize,
+        footerFontSize: getComputedStyle(footer.parentElement!).fontSize,
+        navBorder: navStyle.borderTopWidth,
+        footerBorder: footerStyle.borderTopWidth,
+        navHeight: nav.getBoundingClientRect().height,
+        footerHeight: footer.getBoundingClientRect().height,
+        previousLeft: previous?.getBoundingClientRect().left ?? null,
+        navLeft: nav.getBoundingClientRect().left,
+        nextRight: next?.getBoundingClientRect().right ?? null,
+        navRight: nav.getBoundingClientRect().right,
+      };
+    });
+    expect(metrics.navPadding).toEqual(metrics.footerPadding);
+    expect(metrics.navFontSize).toBe(metrics.footerFontSize);
+    expect(metrics.navBorder).toBe(metrics.footerBorder);
+    expect(metrics.navHeight).toBe(metrics.footerHeight);
+    if (index > 0) expect(metrics.previousLeft).toBeCloseTo(metrics.navLeft, 0);
+    if (index < 2) expect(metrics.nextRight).toBeCloseTo(metrics.navRight, 0);
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -110,9 +138,22 @@ test("project navigation sits in the details rail and omits unavailable directio
     await expect(page.locator('aside nav[aria-label="Project navigation"]')).toBeHidden();
     const mobileNavigation = page.locator('main nav[aria-label="Project navigation"]');
     await expect(mobileNavigation).toBeVisible();
-    await expect(mobileNavigation.getByRole("link", { name: "← Previous Project" })).toHaveCount(index === 0 ? 0 : 1);
-    await expect(mobileNavigation.getByRole("link", { name: "Next Project →" })).toHaveCount(index === 2 ? 0 : 1);
+    await expect(mobileNavigation.getByRole("link", { name: "← Previous" })).toHaveCount(index === 0 ? 0 : 1);
+    await expect(mobileNavigation.getByRole("link", { name: "Next →" })).toHaveCount(index === 2 ? 0 : 1);
+    const rowHeights = await page.evaluate(() => ({
+      nav: document.querySelector('main nav[aria-label="Project navigation"]')!.getBoundingClientRect().height,
+      footer: document.querySelector("main footer > div")!.getBoundingClientRect().height,
+    }));
+    expect(rowHeights.nav).toBe(rowHeights.footer);
   }
+
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto(projectRoutes.second);
+  const narrowRowHeights = await page.evaluate(() => ({
+    nav: document.querySelector('main nav[aria-label="Project navigation"]')!.getBoundingClientRect().height,
+    footer: document.querySelector("main footer > div")!.getBoundingClientRect().height,
+  }));
+  expect(narrowRowHeights.nav).toBe(narrowRowHeights.footer);
 });
 
 test("portfolio links and project navigation keep working", async ({ page }) => {
@@ -133,11 +174,11 @@ test("portfolio links and project navigation keep working", async ({ page }) => 
   await expect(page).toHaveURL(new RegExp(`${projectRoutes.second}$`));
   await expectHealthyNavigation(page);
 
-  await page.getByRole("link", { name: "← Previous Project", exact: true }).click();
+  await page.getByRole("link", { name: "← Previous", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${projectRoutes.first}$`));
   await expectHealthyNavigation(page);
 
-  await page.getByRole("link", { name: "Next Project →", exact: true }).click();
+  await page.getByRole("link", { name: "Next →", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${projectRoutes.second}$`));
   await expectHealthyNavigation(page);
 
