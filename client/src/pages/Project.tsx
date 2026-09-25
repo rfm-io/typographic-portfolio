@@ -3,7 +3,6 @@ import project1 from "@/assets/images/project-1.png";
 import project2 from "@/assets/images/project-2.png";
 import project3 from "@/assets/images/project-3.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
-import PortfolioFooter from "@/components/PortfolioFooter";
 
 const caseStudies = {
   "1": {
@@ -46,23 +45,6 @@ const caseStudies = {
     ],
   },
 };
-
-const projectIds = Object.keys(caseStudies);
-
-function ProjectNavigation({ previousId, nextId }: { previousId?: string; nextId?: string }) {
-  if (!previousId && !nextId) return null;
-
-  return (
-    <nav aria-label="Project navigation" className="flex justify-between gap-4 border-t border-border pt-4 uppercase md:flex-col md:items-start">
-      {previousId && (
-        <Link href={`/project/${previousId}`} className="hover:opacity-50">← Previous Project</Link>
-      )}
-      {nextId && (
-        <Link href={`/project/${nextId}`} className="ml-auto hover:opacity-50 md:ml-0">Next Project →</Link>
-      )}
-    </nav>
-  );
-}
 
 function PlaceholderCaseStudy() {
   return (
@@ -110,12 +92,9 @@ export default function Project() {
   const projectId = params?.id ?? "1";
   const project = caseStudies[projectId as keyof typeof caseStudies] ?? caseStudies["1"];
   const isSony = projectId === "1";
-  const projectIndex = projectIds.indexOf(projectId);
-  const previousId = projectIndex > 0 ? projectIds[projectIndex - 1] : undefined;
-  const nextId = projectIndex >= 0 ? projectIds[projectIndex + 1] : undefined;
 
   return (
-    <div id="project-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
         <span className="uppercase tracking-wide">
           <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
@@ -134,11 +113,11 @@ export default function Project() {
         </a>
       </div>
       {/* Project context stays in view while the story scrolls. */}
-      <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:flex md:flex-col md:overflow-hidden bg-background">
-        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center shrink-0">
+      <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:overflow-y-auto bg-background">
+        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center">
           <Link href="/" className="uppercase tracking-wide hover:opacity-50 transition-opacity">Roque Montez</Link>
         </div>
-        <div className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
+        <div className="p-4">
           <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
           <h1 className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
@@ -157,9 +136,6 @@ export default function Project() {
             </dl>
           </div>
         </div>
-        <div className="hidden md:block mt-auto shrink-0 px-4 pb-4">
-          <ProjectNavigation previousId={previousId} nextId={nextId} />
-        </div>
       </aside>
       {/* Story, images and navigation scroll in the wider column. */}
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
@@ -170,7 +146,7 @@ export default function Project() {
           </span>
         </div>
         
-        <div className="p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
+        <div className="p-4 pb-24 md:pb-12 flex flex-col gap-8 md:gap-12">
           {/* Header Image */}
           <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <img 
@@ -366,13 +342,21 @@ export default function Project() {
           </>
           ) : <PlaceholderCaseStudy />}
           
-          {/* Keep navigation after the story when the details rail stacks above it. */}
-          <div className="md:hidden">
-            <ProjectNavigation previousId={previousId} nextId={nextId} />
+          {/* Bottom Navigation */}
+          <div className="border-t border-border pt-8 mt-4 md:mt-12 flex justify-between uppercase">
+            {projectId === "1" ? (
+              <span className="text-muted">Previous Project</span>
+            ) : (
+              <Link href={`/project/${Number(projectId) - 1}`} className="hover:opacity-50">← Previous Project</Link>
+            )}
+            {projectId === "3" ? (
+              <span className="text-muted">Next Project</span>
+            ) : (
+              <Link href={`/project/${Number(projectId) + 1}`} className="hover:opacity-50">Next Project →</Link>
+            )}
           </div>
           
         </div>
-        <PortfolioFooter topId="project-top" />
       </main>
     </div>
   );
