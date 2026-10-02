@@ -14,3 +14,9 @@ Keep case-study Previous/Next navigation at the bottom of the details rail on de
 **Why (navigation placement):** The user asked for project navigation in the left detail column's footer and later for both footer controls to match in size and divider placement. On mobile that column stacks before the story, so keeping navigation after the story preserves reading order.
 
 **How to apply (navigation):** When adding projects or changing responsive layout, verify the rail control remains reachable without scrolling through a long detail list on desktop, while mobile readers encounter it only after the story.
+
+Keep motion understated and preserve the dark editorial design. Prefer scoped CSS for simple hover and entrance effects rather than changing animation dependencies just to add polish. Respect reduced-motion preferences.
+
+**Why (motion):** The user asked to install and use the Motion AI Kit for restrained portfolio motion without unnecessary dependency changes, and declined switching to Design mode for that request.
+
+**How to apply (motion):** Use the installed Motion guidance for animation work; reserve a library change for interactions that actually need it.

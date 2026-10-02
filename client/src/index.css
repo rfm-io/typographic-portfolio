@@ -107,5 +107,14 @@
     .motion-arrow {
       transition: none;
     }
+
+    .portfolio-project-image {
+      will-change: auto;
+    }
+
+    .group:hover .motion-arrow,
+    .group:focus-visible .motion-arrow {
+      transform: none;
+    }
   }
 }

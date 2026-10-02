@@ -20,6 +20,11 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
   expect(await story.evaluate((element) => getComputedStyle(element).animationName))
     .toBe("none");
 
+  const nextLink = page.locator("aside").getByRole("link", { name: "Next →", exact: true });
+  await nextLink.hover();
+  expect(await nextLink.locator(".motion-arrow").evaluate((element) => getComputedStyle(element).transform))
+    .toBe("none");
+
   await page.goto("/");
   const reducedMotionImage = page.locator('a[href="/project/1"]').first().locator("img");
   await page.locator('a[href="/project/1"]').first().hover();
