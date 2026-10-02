@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+
+test("portfolio micro-interactions are subtle and respect reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto("/");
+
+  const projectCard = page.locator('a[href="/project/1"]').first();
+  const image = projectCard.locator("img");
+  await projectCard.hover();
+  await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform))
+    .not.toBe("none");
+
+  await page.goto("/project/2");
+  const story = page.locator(".case-study-story-enter");
+  await expect(story).toHaveCount(1);
+  expect(await story.evaluate((element) => getComputedStyle(element).animationName))
+    .toBe("case-study-story-enter");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await story.evaluate((element) => getComputedStyle(element).animationName))
+    .toBe("none");
+
+  await page.goto("/");
+  const reducedMotionImage = page.locator('a[href="/project/1"]').first().locator("img");
+  await page.locator('a[href="/project/1"]').first().hover();
+  const reducedMotionStyles = await reducedMotionImage.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { transitionProperty: style.transitionProperty, transform: style.transform };
+  });
+  expect(reducedMotionStyles.transitionProperty).toBe("none");
+  expect(reducedMotionStyles.transform).toBe("none");
+});

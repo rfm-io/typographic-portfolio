@@ -5,6 +5,8 @@ import project3 from "@/assets/images/project-3.png";
 import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter from "@/components/PortfolioFooter";
 
+const projectCardImageClassName = "portfolio-project-image w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100";
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
 
@@ -15,19 +17,19 @@ export default function Home() {
         <div className="flex gap-4">
           <button 
             onClick={() => setActiveTab('info')} 
-            className={activeTab === 'info' ? 'underline' : 'hover:opacity-50'}
+            className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'info' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
           >
             INFO
           </button>
           <button 
             onClick={() => setActiveTab('work')} 
-            className={activeTab === 'work' ? 'underline' : 'hover:opacity-50'}
+            className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'work' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
           >
             WORK
           </button>
           <button 
             onClick={() => setActiveTab('cv')} 
-            className={activeTab === 'cv' ? 'underline' : 'hover:opacity-50'}
+            className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'cv' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
           >
             CV
           </button>
@@ -51,7 +53,7 @@ export default function Home() {
         <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
           {/* Project 1 */}
           <div>
-            <Link href="/project/1" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
+            <Link href="/project/1" className="portfolio-project-card block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground">
                 {/* Binder Holes */}
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
@@ -59,13 +61,13 @@ export default function Home() {
                 <img 
                   src={project1} 
                   alt="Sony Ci Workflow" 
-                  className="w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-500"
+                  className={projectCardImageClassName}
                 />
             </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
-                <Link href="/project/1" className="hover:underline hover:opacity-50 transition-opacity uppercase">1. Sony Ci Workflow</Link>
+                <Link href="/project/1" className="uppercase transition-opacity duration-200 ease-out hover:underline hover:opacity-50 motion-reduce:transition-none">1. Sony Ci Workflow</Link>
               </div>
               <div>
                 <p className="mb-4">
@@ -80,7 +82,7 @@ export default function Home() {
           
           {/* Project 2 */}
           <div>
-            <Link href="/project/2" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
+            <Link href="/project/2" className="portfolio-project-card block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground">
                 {/* Binder Holes */}
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
@@ -88,13 +90,13 @@ export default function Home() {
                 <img 
                   src={project1} 
                   alt="Second Project" 
-                  className="w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-500"
+                  className={projectCardImageClassName}
                 />
             </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div className="mb-2 md:mb-0">
-                <Link href="/project/2" className="hover:underline hover:opacity-50 transition-opacity">2. Second Project</Link>
+                <Link href="/project/2" className="transition-opacity duration-200 ease-out hover:underline hover:opacity-50 motion-reduce:transition-none">2. Second Project</Link>
               </div>
               <div>
                 <p className="mb-4">
@@ -111,20 +113,20 @@ export default function Home() {
 
           {/* Project 3 */}
           <div>
-            <Link href="/project/3" className="block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer">
+            <Link href="/project/3" className="portfolio-project-card block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground">
               <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
               <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
 
               <img
                 src={project3}
                 alt="Third project placeholder"
-                className="w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-500"
+                className={projectCardImageClassName}
               />
             </Link>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
               <div className="mb-2 md:mb-0">
-                <Link href="/project/3" className="hover:underline hover:opacity-50 transition-opacity">
+                <Link href="/project/3" className="transition-opacity duration-200 ease-out hover:underline hover:opacity-50 motion-reduce:transition-none">
                   3. New Project
                 </Link>
               </div>
