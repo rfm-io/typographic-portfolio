@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 import project2 from "@/assets/images/project-2.png";
@@ -109,6 +110,9 @@ export default function Project() {
   const [, params] = useRoute("/project/:id");
   const projectId = params?.id ?? "1";
   const project = caseStudies[projectId as keyof typeof caseStudies] ?? caseStudies["1"];
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [projectId]);
   const isSony = projectId === "1";
   const projectIndex = projectIds.indexOf(projectId);
   const previousId = projectIndex > 0 ? projectIds[projectIndex - 1] : undefined;

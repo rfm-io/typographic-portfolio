@@ -189,3 +189,23 @@ test("portfolio links and project navigation keep working", async ({ page }) => 
 
   expect(browserErrors, browserErrors.join("\n")).toEqual([]);
 });
+
+test("case studies open at the top when entered from the portfolio or another project", async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+
+    const lastProject = page.locator(`a[href="${projectRoutes.third}"]`).first();
+    await lastProject.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await lastProject.click();
+    await expect(page).toHaveURL(new RegExp(`${projectRoutes.third}$`));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await page.getByRole("link", { name: "← Previous", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${projectRoutes.second}$`));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  }
+});
