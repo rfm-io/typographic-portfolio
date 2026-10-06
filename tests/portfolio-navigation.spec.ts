@@ -48,7 +48,7 @@ async function expectHealthyNavigation(page: Page) {
 
 for (const { name, route, breadcrumb, title } of directProjectVisits) {
   test(`directly loads ${name}`, async ({ page }) => {
-    const browserErrors = trackBrowserErrors(page);
+  const browserErrors = trackBrowserErrors(page);
 
     await page.goto(route);
     await expect(page).toHaveURL(new RegExp(`${route}$`));
@@ -208,4 +208,49 @@ test("case studies open at the top when entered from the portfolio or another pr
     await expect(page).toHaveURL(new RegExp(`${projectRoutes.second}$`));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   }
+});
+
+test("mobile portfolio tabs keep the project links accessible", async ({ page }) => {
+  const browserErrors = trackBrowserErrors(page);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  await expect(page.getByRole("button", { name: "WORK", exact: true })).toHaveClass(
+    /underline/,
+  );
+  await expect(
+    page.getByRole("link", { name: "1. Sony Ci Workflow", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "2. Second Project", exact: true }),
+  ).toBeVisible();
+  await expectHealthyNavigation(page);
+
+  await page.getByRole("button", { name: "INFO", exact: true }).click();
+  await expect(page.getByText("Roque Montez", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "1. Sony Ci Workflow", exact: true }),
+  ).toBeHidden();
+  await expectHealthyNavigation(page);
+
+  await page.getByRole("button", { name: "CV", exact: true }).click();
+  await expect(page.getByText("Education", { exact: true })).toBeVisible();
+  await expect(page.getByText("Employment", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "1. Sony Ci Workflow", exact: true }),
+  ).toBeHidden();
+  await expectHealthyNavigation(page);
+
+  await page.getByRole("button", { name: "WORK", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "1. Sony Ci Workflow", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "2. Second Project", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Education", { exact: true })).toBeHidden();
+  await expectHealthyNavigation(page);
+
+  expect(browserErrors, browserErrors.join("\n")).toEqual([]);
 });
