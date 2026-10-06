@@ -56,12 +56,12 @@ function ProjectNavigation({ previousId, nextId }: { previousId?: string; nextId
   return (
     <nav aria-label="Project navigation" className={`${footerRowClassName} ${footerTypeClassName}`}>
       {previousId && (
-        <Link href={`/project/${previousId}`} className="group inline-flex items-center justify-self-start text-foreground hover:opacity-50">
+        <Link href={`/project/${previousId}`} className="group inline-flex items-center gap-1 justify-self-start text-foreground hover:opacity-50">
           <span className="motion-arrow motion-arrow-left">←</span>{" Previous"}
         </Link>
       )}
       {nextId && (
-        <Link href={`/project/${nextId}`} className="group inline-flex items-center col-start-2 justify-self-end text-foreground hover:opacity-50">
+        <Link href={`/project/${nextId}`} className="group inline-flex items-center gap-1 col-start-2 justify-self-end text-foreground hover:opacity-50">
           {"Next "}<span className="motion-arrow motion-arrow-right">→</span>
         </Link>
       )}

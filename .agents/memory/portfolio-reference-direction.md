@@ -20,3 +20,9 @@ Keep motion understated and preserve the dark editorial design. Prefer scoped CS
 **Why (motion):** The user asked to install and use the Motion AI Kit for restrained portfolio motion without unnecessary dependency changes, and declined switching to Design mode for that request.
 
 **How to apply (motion):** Use the installed Motion guidance for animation work; reserve a library change for interactions that actually need it.
+
+For mobile section switching, animate only the incoming pane and hide the outgoing pane immediately.
+
+**Why (pane transitions):** Crossfading two full-height panes while both remain in the page layout can temporarily stack screens and shift the scroll position.
+
+**How to apply (pane transitions):** Keep section visibility changes immediate; use a brief entry-only effect rather than delaying removal for an exit animation.
