@@ -56,14 +56,10 @@ function ProjectNavigation({ previousId, nextId }: { previousId?: string; nextId
   return (
     <nav aria-label="Project navigation" className={`${footerRowClassName} ${footerTypeClassName}`}>
       {previousId && (
-        <Link href={`/project/${previousId}`} className="group inline-flex items-center justify-self-start text-foreground hover:opacity-50">
-          <span className="motion-arrow motion-arrow-left">←</span>{" Previous"}
-        </Link>
+        <Link href={`/project/${previousId}`} className="justify-self-start text-foreground hover:opacity-50">← Previous</Link>
       )}
       {nextId && (
-        <Link href={`/project/${nextId}`} className="group inline-flex items-center col-start-2 justify-self-end text-foreground hover:opacity-50">
-          {"Next "}<span className="motion-arrow motion-arrow-right">→</span>
-        </Link>
+        <Link href={`/project/${nextId}`} className="col-start-2 justify-self-end text-foreground hover:opacity-50">Next →</Link>
       )}
     </nav>
   );
@@ -178,7 +174,7 @@ export default function Project() {
           </span>
         </div>
         
-        <div key={projectId} className="case-study-story-enter p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
+        <div className="p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
           {/* Header Image */}
           <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <img 
