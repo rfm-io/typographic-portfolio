@@ -43,9 +43,9 @@ export default function Home() {
         </a>
       </div>
       {/* Left Column: Profile & Contact */}
-      <ProfileSidebar className={`${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`} />
+      <ProfileSidebar className={`${activeTab === 'info' ? 'mobile-tab-active flex' : 'hidden'} md:flex`} />
       {/* Middle Column: Material (Projects) */}
-      <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
+      <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'mobile-tab-active flex' : 'hidden'} md:flex`}>
         <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">Portfolio </span>
         </div>
@@ -144,7 +144,7 @@ export default function Home() {
         <PortfolioFooter topId="portfolio-top" />
       </div>
       {/* Right Column: CV */}
-      <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
+      <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'mobile-tab-active flex' : 'hidden'} md:flex`}>
         <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
           <span className="uppercase tracking-wide">CV</span>
         </div>

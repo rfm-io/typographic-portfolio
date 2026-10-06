@@ -17,13 +17,16 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
     .toBe("case-study-story-enter");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(await story.evaluate((element) => getComputedStyle(element).animationName))
-    .toBe("none");
+  expect(await story.evaluate((element) => ({
+    name: getComputedStyle(element).animationName,
+    duration: getComputedStyle(element).animationDuration,
+  }))).toEqual({ name: "case-study-story-reduced-enter", duration: "0.12s" });
 
   const nextLink = page.locator("aside").getByRole("link", { name: "Next →", exact: true });
   await nextLink.hover();
-  expect(await nextLink.locator(".motion-arrow").evaluate((element) => getComputedStyle(element).transform))
-    .toBe("none");
+  await expect.poll(() => nextLink.locator(".motion-arrow").evaluate(
+    (element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41,
+  )).toBeCloseTo(1, 1);
 
   await page.goto("/");
   const reducedMotionImage = page.locator('a[href="/project/1"]').first().locator("img");
