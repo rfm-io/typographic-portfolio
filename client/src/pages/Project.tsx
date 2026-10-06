@@ -1,4 +1,4 @@
-/import { useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 import project2 from "@/assets/images/project-2.png";

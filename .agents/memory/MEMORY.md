@@ -1,3 +1,2 @@
 - [Portfolio reference direction](portfolio-reference-direction.md) — Cargo reference guides the dark editorial treatment, not a literal copy; keep case-study and home rails aligned.
 - [Drizzle release alignment](drizzle-release-alignment.md) — keep Kit and ORM on matching release channels; use direct Zod validation until compatible drizzle-zod support exists.
-- [Skill visibility](skill-visibility.md) — project skill discovery and the Workspace Skills picker are separate; use GitHub import for picker visibility.
