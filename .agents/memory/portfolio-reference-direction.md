@@ -25,6 +25,18 @@ Interaction polish should preserve the existing layout rather than redesigning i
 
 **How to apply (motion):** Use the installed Motion guidance for animation work; reserve a library change for interactions that actually need it.
 
+Presentation reveals should feel deliberate without making controls or navigation slower.
+
+**Why (pacing):** The user found the existing content reveals too quick and requested a modest pacing adjustment, not a new animation system.
+
+**How to apply (pacing):** Tune presentation timing independently of interaction feedback; preserve reveal triggers and short, movement-free reduced-motion behavior.
+
+Use a restrained blur-to-focus and grouped stagger for the first visit only, not as a recurring route or mobile-tab transition. Keep the navigation and dividers immediately clear.
+
+**Why (first-visit entrance):** The user still found independent reveals rushed and approved an overlapping sequence. The initial subtle blur/stagger also felt too fast; they supplied https://www.ericsin.com/ as the motion/interactions reference.
+
+**How to apply (first-visit entrance):** Use Eric Sin's more pronounced blur-to-focus and deliberate biography-before-work cadence as the motion reference, not as a layout or content reference. Animate only initially visible content, never wait for all images to load, and let reading or interaction end the decorative sequence. Returning to work should not replay it.
+
 For mobile section switching, animate only the incoming pane and hide the outgoing pane immediately.
 
 **Why (pane transitions):** Crossfading two full-height panes while both remain in the page layout can temporarily stack screens and shift the scroll position.

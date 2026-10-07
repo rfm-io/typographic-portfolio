@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 import project2 from "@/assets/images/project-2.png";
@@ -6,6 +6,7 @@ import project3 from "@/assets/images/project-3.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
+import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
 
 const caseStudies = {
   "1": {
@@ -112,19 +113,21 @@ function PlaceholderCaseStudy() {
 }
 
 export default function Project() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [, params] = useRoute("/project/:id");
   const projectId = params?.id ?? "1";
   const project = caseStudies[projectId as keyof typeof caseStudies] ?? caseStudies["1"];
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [projectId]);
+  usePortfolioIntro(rootRef, projectId);
   const isSony = projectId === "1";
   const projectIndex = projectIds.indexOf(projectId);
   const previousId = projectIndex > 0 ? projectIds[projectIndex - 1] : undefined;
   const nextId = projectIndex >= 0 ? projectIds[projectIndex + 1] : undefined;
 
   return (
-    <div id="project-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div ref={rootRef} id="project-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
         <span className="uppercase tracking-wide">
           <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
@@ -149,18 +152,18 @@ export default function Project() {
         </div>
         <div className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
           <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
-          <h1 className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
+          <h1 data-intro-step="0" className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
           </h1>
-          <p className="mt-3 text-muted">{project.subtitle}</p>
+          <p data-intro-step="1" className="mt-3 text-muted">{project.subtitle}</p>
 
           <div className="border-t border-border mt-8 pt-4">
-            <h2 className="uppercase tracking-wide mb-4">Project details</h2>
+            <h2 data-intro-step="1" className="uppercase tracking-wide mb-4">Project details</h2>
             <dl>
               {project.details.map(({ label, value }) => (
                 <div key={label} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="min-w-0">{value}</dd>
+                  <dt data-intro-step="1" className="text-muted">{label}</dt>
+                  <dd data-intro-step="1" className="min-w-0">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -197,8 +200,8 @@ export default function Project() {
               <div className="space-y-12">
                 {/* Introduction */}
                 <div>
-                  <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
-                  <div className="space-y-6">
+                  <h3 data-intro-step="3" className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+                  <div data-intro-step="3" className="space-y-6">
                     <p>
                       <em>Sony Pictures needed to transform a successful but rough internal proof-of-concept — a system for automating VFX "pulls" and "pushes" — into a production-ready feature within their existing SaaS platform, Ci Media Cloud.</em>
                     </p>

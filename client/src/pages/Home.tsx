@@ -6,12 +6,14 @@ import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
 import { usePortfolioPosition } from "@/hooks/use-portfolio-position";
+import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
 
 const projectCardImageClassName = "portfolio-project-image w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100";
 
 export default function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
   const { activeTab, selectTab } = usePortfolioPosition(rootRef);
+  usePortfolioIntro(rootRef);
 
   return (
     <div ref={rootRef} id="portfolio-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
@@ -50,7 +52,7 @@ export default function Home() {
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'mobile-tab-active flex' : 'hidden'} md:flex`}>
         <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
-          <span className="uppercase tracking-wide">Portfolio </span>
+          <span data-intro-step="0" className="uppercase tracking-wide">Portfolio </span>
         </div>
         
         <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
@@ -70,10 +72,10 @@ export default function Home() {
             </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
-              <div className="mb-2 md:mb-0">
+              <div data-intro-step="3" className="mb-2 md:mb-0">
                 <Link href="/project/1" className="uppercase transition-opacity duration-200 ease-out hover:underline hover:opacity-50 motion-reduce:transition-none">1. Sony Ci Workflow</Link>
               </div>
-              <div>
+              <div data-intro-step="3">
                 <p className="mb-4">
                   <em>Designing a Seamless VFX Workflow for Film Production</em>
                 </p>
@@ -152,14 +154,14 @@ export default function Home() {
       {/* Right Column: CV */}
       <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'mobile-tab-active flex' : 'hidden'} md:flex`}>
         <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
-          <span className="uppercase tracking-wide">CV</span>
+          <span data-intro-step="0" className="uppercase tracking-wide">CV</span>
         </div>
         
         <div data-portfolio-scroll="cv" className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
           {/* Education */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
-            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>
-            <div className="col-span-2 flex flex-col gap-6">
+            <div data-intro-step="1" className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>
+            <div data-intro-step="1" className="col-span-2 flex flex-col gap-6">
               <div>
                 Vestibulum Euismod Ultrices<br/>
                 (Congue)<br/>
@@ -179,8 +181,8 @@ export default function Home() {
           
           {/* Employment */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8">
-            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Employment</div>
-            <div className="col-span-2 flex flex-col gap-6">
+            <div data-intro-step="1" className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Employment</div>
+            <div data-intro-step="1" className="col-span-2 flex flex-col gap-6">
               <div>
                 Vestibulum Ultricies<br/>
                 Suspendisse Aenean<br/>

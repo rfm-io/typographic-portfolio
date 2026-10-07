@@ -11,6 +11,19 @@ test("images reserve space while loading and fade in after decoding", async ({ p
   const card = page.locator('a.portfolio-project-card[href="/project/1"]');
   const image = card.locator("[data-image-state]");
   await expect(image).toHaveAttribute("data-image-state", "loading");
+  await expect(image).toHaveAttribute("data-revealed", "true");
+  expect(await image.locator(".portfolio-image-frame").evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      duration: style.transitionDuration,
+      delay: style.transitionDelay,
+      easing: style.transitionTimingFunction,
+    };
+  })).toEqual({
+    duration: "0.24s",
+    delay: "0s",
+    easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+  });
   const before = await card.boundingBox();
   expect(before!.height).toBeGreaterThan(200);
   await expect(card.locator("img")).toHaveAttribute("loading", "eager");
@@ -90,6 +103,18 @@ test("below-the-fold images reveal once and reading text is never hidden", async
   await page.goto("/");
   const lastImage = page.locator('a.portfolio-project-card[href="/project/3"] [data-image-state]');
   await expect(lastImage).toHaveAttribute("data-revealed", "false");
+  expect(await lastImage.locator(".portfolio-image-reveal").evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      duration: style.transitionDuration,
+      delay: style.transitionDelay,
+      easing: style.transitionTimingFunction,
+    };
+  })).toEqual({
+    duration: "0.32s, 0.32s",
+    delay: "0s, 0s",
+    easing: "cubic-bezier(0.23, 1, 0.32, 1), cubic-bezier(0.23, 1, 0.32, 1)",
+  });
   await page.locator('a.portfolio-project-card[href="/project/3"]').scrollIntoViewIfNeeded();
   await expect(lastImage).toHaveAttribute("data-revealed", "true");
   await expect(lastImage).toHaveAttribute("data-image-state", "loaded");
@@ -161,6 +186,12 @@ test("touch presses give feedback without sticky image zoom, and reduced motion 
     expect(await lastImage.locator(".portfolio-image-reveal").evaluate(
       (element) => getComputedStyle(element).transform,
     )).toBe("none");
+    expect(await lastImage.locator(".portfolio-image-reveal").evaluate(
+      (element) => getComputedStyle(element).transitionDuration,
+    )).toBe("0.12s, 0.12s");
+    expect(await lastImage.locator(".portfolio-image-frame").evaluate(
+      (element) => getComputedStyle(element).transitionDuration,
+    )).toBe("0.12s");
   } finally {
     await context.close();
   }

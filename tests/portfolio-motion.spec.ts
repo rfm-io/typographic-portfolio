@@ -6,6 +6,10 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
 
   const projectCard = page.locator('a[href="/project/1"]').first();
   const image = projectCard.locator("img");
+  expect(await image.evaluate((element) => getComputedStyle(element).transitionDuration))
+    .toBe("0.22s, 0.22s, 0.22s");
+  expect(await projectCard.evaluate((element) => getComputedStyle(element).transitionDuration))
+    .toBe("0.12s");
   await projectCard.hover();
   await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform))
     .not.toBe("none");

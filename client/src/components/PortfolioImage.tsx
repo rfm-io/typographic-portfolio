@@ -154,7 +154,11 @@ export default function PortfolioImage({
       data-image-state={imageState}
       data-revealed={revealed ? "true" : "false"}
     >
-      <span className="portfolio-image-reveal">
+      <span
+        className="portfolio-image-reveal"
+        data-intro-step={priority ? "2" : undefined}
+        data-intro-kind={priority ? "image" : undefined}
+      >
         <span className="portfolio-image-frame">
           <img
             ref={imageRef}
