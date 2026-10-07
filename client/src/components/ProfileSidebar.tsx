@@ -27,7 +27,7 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
       <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
         <span className="uppercase tracking-wide">Roque Montez</span>
       </div>
-      {showContent && <div className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
+      {showContent && <div data-portfolio-scroll="info" className="p-4 flex-grow flex flex-col overflow-y-auto pb-20 md:pb-4">
         <div className="mb-8">
           <p className="mb-8 pr-4">
             Vestibulum et dignissim magna. Nullam at ultrices felis. Suspendisse

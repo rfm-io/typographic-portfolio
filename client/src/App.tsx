@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -19,6 +20,16 @@ function Router() {
 }
 
 function App() {
+  useLayoutEffect(() => {
+    // The portfolio restores its own position, including its mobile panes.
+    // Prevent the browser's delayed history restoration from overwriting it.
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

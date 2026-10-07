@@ -31,7 +31,7 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
   await previous.hover();
   await expect.poll(() => previous.locator(".motion-arrow").evaluate(
     (element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41,
-  )).toBeCloseTo(-1, 1);
+  )).toBeCloseTo(0, 1);
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/project/2");

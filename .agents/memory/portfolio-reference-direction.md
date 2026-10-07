@@ -17,6 +17,10 @@ Keep case-study Previous/Next navigation at the bottom of the details rail on de
 
 Keep motion understated and preserve the dark editorial design. Prefer scoped CSS for simple hover and entrance effects rather than changing animation dependencies just to add polish. Respect reduced-motion preferences.
 
+Interaction polish should preserve the existing layout rather than redesigning it.
+
+**Why (layout scope):** The user said, "I'm happy with the layout of the site and everything," and requested improvements to interactions, scrolling, and loading states.
+
 **Why (motion):** The user asked to install and use the Motion AI Kit for restrained portfolio motion without unnecessary dependency changes, and declined switching to Design mode for that request.
 
 **How to apply (motion):** Use the installed Motion guidance for animation work; reserve a library change for interactions that actually need it.

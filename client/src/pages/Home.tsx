@@ -1,34 +1,37 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { Link } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 import project3 from "@/assets/images/project-3.png";
 import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter from "@/components/PortfolioFooter";
+import PortfolioImage from "@/components/PortfolioImage";
+import { usePortfolioPosition } from "@/hooks/use-portfolio-position";
 
 const projectCardImageClassName = "portfolio-project-image w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100";
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<'info' | 'work' | 'cv'>('work');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const { activeTab, selectTab } = usePortfolioPosition(rootRef);
 
   return (
-    <div id="portfolio-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div ref={rootRef} id="portfolio-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <div className="flex gap-4">
           <button 
-            onClick={() => setActiveTab('info')} 
+            onClick={() => selectTab('info')} 
             className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'info' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
           >
             INFO
           </button>
           <button 
-            onClick={() => setActiveTab('work')} 
+            onClick={() => selectTab('work')} 
             className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'work' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
           >
             WORK
           </button>
           <button 
-            onClick={() => setActiveTab('cv')} 
+            onClick={() => selectTab('cv')} 
             className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'cv' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
           >
             CV
@@ -58,10 +61,11 @@ export default function Home() {
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
-                <img 
+                <PortfolioImage
                   src={project1} 
                   alt="Sony Ci Workflow" 
                   className={projectCardImageClassName}
+                  priority
                 />
             </Link>
             
@@ -87,10 +91,11 @@ export default function Home() {
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
-                <img 
+                <PortfolioImage
                   src={project1} 
                   alt="Second Project" 
                   className={projectCardImageClassName}
+                  reveal
                 />
             </Link>
             
@@ -117,10 +122,11 @@ export default function Home() {
               <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
               <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
 
-              <img
+              <PortfolioImage
                 src={project3}
                 alt="Third project placeholder"
                 className={projectCardImageClassName}
+                reveal
               />
             </Link>
 
@@ -149,7 +155,7 @@ export default function Home() {
           <span className="uppercase tracking-wide">CV</span>
         </div>
         
-        <div className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
+        <div data-portfolio-scroll="cv" className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
           {/* Education */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
             <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>

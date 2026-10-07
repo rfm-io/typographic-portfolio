@@ -51,10 +51,62 @@
 
   .portfolio-project-image {
     transition:
-      filter 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
-      opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    will-change: transform;
+      filter 220ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .portfolio-image-root {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .portfolio-image-reveal,
+  .portfolio-image-frame {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .portfolio-image-reveal {
+    transition:
+      opacity 240ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .portfolio-image-frame {
+    opacity: 0;
+    transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .portfolio-image-root[data-image-state="loaded"] .portfolio-image-frame {
+    opacity: 1;
+  }
+
+  .portfolio-image-root[data-revealed="false"] .portfolio-image-reveal {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .portfolio-image-frame > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .portfolio-image-error {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 1;
+    color: var(--muted);
+    font-size: 0.625rem;
+    line-height: 1.25;
+    pointer-events: none;
   }
 
   .motion-arrow {
@@ -76,16 +128,24 @@
     }
   }
 
-  .group:focus-visible .motion-arrow-left {
-    transform: translateX(-2px);
+  #portfolio-top button:active:not(:focus-visible),
+  #project-top button:active:not(:focus-visible) {
+    transform: scale(0.98);
   }
 
-  .group:focus-visible .motion-arrow-right {
-    transform: translateX(2px);
+  #portfolio-top button,
+  #project-top button {
+    transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .group:focus-visible .motion-arrow-up {
-    transform: translateY(-2px);
+  #portfolio-top a:active:not(:focus-visible),
+  #project-top a:active:not(:focus-visible) {
+    opacity: 0.68;
+  }
+
+  #portfolio-top a,
+  #project-top a {
+    transition: opacity 120ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   @media (max-width: 767px) {
@@ -132,7 +192,7 @@
     }
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .portfolio-project-card:hover .portfolio-project-image,
     .portfolio-project-card:focus-visible .portfolio-project-image {
       transform: scale(1.02);
@@ -141,24 +201,36 @@
 
   @media (prefers-reduced-motion: reduce) {
     .portfolio-project-image {
-      transition: none;
-      will-change: auto;
+      transition-duration: 120ms;
+    }
+
+    #portfolio-top button:active:not(:focus-visible),
+    #project-top button:active:not(:focus-visible) {
+      transform: none;
+      opacity: 0.78;
+    }
+
+    #portfolio-top button,
+    #project-top button {
+      transition: opacity 120ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .portfolio-image-reveal {
+      transition:
+        opacity 120ms cubic-bezier(0.23, 1, 0.32, 1),
+        transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .portfolio-image-frame {
+      transition-duration: 120ms;
+    }
+
+    .portfolio-image-root[data-revealed="false"] .portfolio-image-reveal {
+      transform: none;
     }
 
     .motion-arrow {
       transition-duration: 120ms;
-    }
-
-    .group:focus-visible .motion-arrow-left {
-      transform: translateX(-1px);
-    }
-
-    .group:focus-visible .motion-arrow-right {
-      transform: translateX(1px);
-    }
-
-    .group:focus-visible .motion-arrow-up {
-      transform: translateY(-1px);
     }
 
     .case-study-story-enter {
@@ -173,16 +245,29 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-    .group:hover .motion-arrow-left {
-      transform: translateX(-1px);
+    .group:hover .motion-arrow-left,
+    .group:focus-visible .motion-arrow-left {
+      transform: none;
+      opacity: 0.72;
     }
 
-    .group:hover .motion-arrow-right {
-      transform: translateX(1px);
+    .group:hover .motion-arrow-right,
+    .group:focus-visible .motion-arrow-right {
+      transform: none;
+      opacity: 0.72;
     }
 
-    .group:hover .motion-arrow-up {
-      transform: translateY(-1px);
+    .group:hover .motion-arrow-up,
+    .group:focus-visible .motion-arrow-up {
+      transform: none;
+      opacity: 0.72;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .group:focus-visible .motion-arrow {
+      transform: none;
+      opacity: 0.72;
     }
   }
 }

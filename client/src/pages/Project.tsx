@@ -5,6 +5,7 @@ import project2 from "@/assets/images/project-2.png";
 import project3 from "@/assets/images/project-3.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
+import PortfolioImage from "@/components/PortfolioImage";
 
 const caseStudies = {
   "1": {
@@ -181,10 +182,11 @@ export default function Project() {
         <div key={projectId} className="case-study-story-enter p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
           {/* Header Image */}
           <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
-            <img 
+            <PortfolioImage
               src={project.image}
               alt={project.imageAlt}
               className="w-full h-full object-cover grayscale brightness-[.75] opacity-90"
+              priority
             />
           </div>
           
@@ -228,7 +230,7 @@ export default function Project() {
 
                 {/* Full Width Image Mid-case study */}
                 <div className="bg-media w-full aspect-[21/9] relative overflow-hidden my-8">
-                  <img src={project1} alt="Ci Workflow visual study" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" />
+                  <PortfolioImage src={project1} alt="Ci Workflow visual study" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" reveal />
                 </div>
 
                 {/* My Role */}
@@ -365,10 +367,10 @@ export default function Project() {
           {/* Additional Images Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
              <div className="bg-media w-full aspect-square relative overflow-hidden">
-               <img src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" />
+               <PortfolioImage src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" reveal />
              </div>
              <div className="bg-media w-full aspect-[4/3] md:aspect-square relative overflow-hidden">
-               <img src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" />
+               <PortfolioImage src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" reveal />
              </div>
           </div>
           </>

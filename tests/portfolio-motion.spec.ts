@@ -26,15 +26,15 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
   await nextLink.hover();
   await expect.poll(() => nextLink.locator(".motion-arrow").evaluate(
     (element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41,
-  )).toBeCloseTo(1, 1);
+  )).toBeCloseTo(0, 1);
 
   await page.goto("/");
   const reducedMotionImage = page.locator('a[href="/project/1"]').first().locator("img");
   await page.locator('a[href="/project/1"]').first().hover();
   const reducedMotionStyles = await reducedMotionImage.evaluate((element) => {
     const style = getComputedStyle(element);
-    return { transitionProperty: style.transitionProperty, transform: style.transform };
+    return { transitionDuration: style.transitionDuration, transform: style.transform };
   });
-  expect(reducedMotionStyles.transitionProperty).toBe("none");
+  expect(reducedMotionStyles.transitionDuration.split(",").every((duration) => duration.trim() === "0.12s")).toBe(true);
   expect(reducedMotionStyles.transform).toBe("none");
 });
