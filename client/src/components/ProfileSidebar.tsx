@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 
 type ProfileSidebarProps = {
   className?: string;
@@ -36,13 +37,16 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
             maximus id, auctor vel ex. Integer placerat massa nec tellus.
           </p>
 
-          <a
-            href={CONTACT_HREF}
-            aria-label="Contact Roque Montez by email"
-            className="inline-block uppercase tracking-wide mb-4 hover:opacity-50"
-          >
-            CONTACT
-          </a>
+          <nav aria-label="Profile" className="flex gap-4 mb-4 uppercase tracking-wide">
+            <Link href="/about" className="hover:opacity-50">About</Link>
+            <a
+              href={CONTACT_HREF}
+              aria-label="Contact Roque Montez by email"
+              className="hover:opacity-50"
+            >
+              CONTACT
+            </a>
+          </nav>
         </div>
 
         <div className="mt-auto pt-8 pb-4">

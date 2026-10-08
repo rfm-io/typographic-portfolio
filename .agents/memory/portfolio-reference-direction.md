@@ -54,3 +54,9 @@ For mobile section switching, animate only the incoming pane and hide the outgoi
 **Why (pane transitions):** Crossfading two full-height panes while both remain in the page layout can temporarily stack screens and shift the scroll position.
 
 **How to apply (pane transitions):** Keep section visibility changes immediate; use a brief entry-only effect rather than delaying removal for an exit animation.
+
+The dedicated About page may use Eric Sin's About composition as a structural reference, while retaining the portfolio's dark mono treatment and 25% profile rail.
+
+**Why (About structure):** The user requested a dedicated About page inspired by that reference, without copying its identity, factual claims, or light theme. This is a scoped exception to using Eric only as a motion reference.
+
+**How to apply (About structure):** Preserve portrait/profile beside biography/experience on desktop and portrait → biography → profile → experience on mobile. Treat placeholder biography and CV claims as unverified, not as facts to reuse.

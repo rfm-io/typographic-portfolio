@@ -7,17 +7,17 @@ async function holdIntro(page: Page) {
     new MutationObserver((records) => {
       for (const record of records) {
         const element = record.target as HTMLElement;
-        if (!element.hasAttribute("data-intro-playing")) continue;
+        if (!element.hasAttribute("data-intro-playing") && !element.hasAttribute("data-route-playing")) continue;
         for (const animation of element.getAnimations()) {
           if (animation instanceof CSSAnimation
-            && animation.animationName.startsWith("portfolio-intro-")) {
+            && /^portfolio-(intro|route)-/.test(animation.animationName)) {
             animation.pause();
             animation.currentTime = 0;
           }
         }
       }
     }).observe(document, {
-      subtree: true, attributes: true, attributeFilter: ["data-intro-playing"],
+      subtree: true, attributes: true, attributeFilter: ["data-intro-playing", "data-route-playing"],
     });
   });
 }
@@ -220,8 +220,18 @@ test("a late image decodes promptly without restarting the focus sequence", asyn
 
 test("disabled session storage does not break browsing or replay the intro on route return", async ({ page }) => {
   await page.addInitScript(() => {
-    Storage.prototype.getItem = () => { throw new Error("Storage disabled"); };
-    Storage.prototype.setItem = () => { throw new Error("Storage disabled"); };
+    const getItem = Storage.prototype.getItem;
+    const setItem = Storage.prototype.setItem;
+    // The portfolio's intro uses session storage; leave the preview banner's
+    // unrelated local storage intact so this exercises the application itself.
+    Storage.prototype.getItem = function (key) {
+      if (this === sessionStorage) throw new Error("Storage disabled");
+      return getItem.call(this, key);
+    };
+    Storage.prototype.setItem = function (key, value) {
+      if (this === sessionStorage) throw new Error("Storage disabled");
+      return setItem.call(this, key, value);
+    };
   });
   await holdIntro(page);
   const errors: string[] = [];

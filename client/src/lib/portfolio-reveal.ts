@@ -10,7 +10,7 @@ export function observePortfolioReveal(
   let complete = false;
   let observer: IntersectionObserver | undefined;
   let resizeObserver: ResizeObserver | undefined;
-  const root = element.closest<HTMLElement>("[data-portfolio-scroll], [data-project-scroll]");
+  const root = element.closest<HTMLElement>("[data-portfolio-scroll], [data-project-scroll], [data-about-scroll]");
   const scrollRoot = root && getComputedStyle(root).overflowY === "auto" ? root : null;
   const finish = (animate: boolean) => {
     if (complete) return;

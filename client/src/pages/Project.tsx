@@ -7,7 +7,7 @@ import { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
 import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
-import { restoreProjectPosition } from "@/hooks/use-portfolio-route";
+import { restorePagePosition } from "@/hooks/use-portfolio-route";
 import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
 
 const caseStudies = {
@@ -120,7 +120,7 @@ export default function Project() {
   const projectId = params?.id ?? "1";
   const project = caseStudies[projectId as keyof typeof caseStudies] ?? caseStudies["1"];
   useLayoutEffect(() => {
-    restoreProjectPosition(`/project/${projectId}`);
+    restorePagePosition(`/project/${projectId}`);
   }, [projectId]);
   usePortfolioIntro(rootRef, projectId);
   usePortfolioReveals(rootRef, projectId);
@@ -140,6 +140,7 @@ export default function Project() {
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <Link href="/" className="hover:opacity-50">← BACK</Link>
+        <Link href="/about" className="uppercase hover:opacity-50">About</Link>
         <a
           href={CONTACT_HREF}
           aria-label="Contact Roque Montez by email"
@@ -150,8 +151,9 @@ export default function Project() {
       </div>
       {/* Project context stays in view while the story scrolls. */}
       <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:flex md:flex-col md:overflow-hidden bg-background">
-        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center shrink-0">
+        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center justify-between gap-4 shrink-0">
           <Link href="/" className="uppercase tracking-wide hover:opacity-50">Roque Montez</Link>
+          <Link href="/about" className="uppercase tracking-wide hover:opacity-50">About</Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
           <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>

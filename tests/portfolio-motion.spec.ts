@@ -69,7 +69,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     }
     await page.mouse.up();
     expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity" : "transform", duration: "0.1s", ease });
-    const contact = page.locator(".fixed").getByRole("link");
+    const contact = page.locator(".fixed").getByRole("link", { name: "Contact Roque Montez by email" });
     const contactBox = (await contact.boundingBox())!;
     await page.mouse.move(contactBox.x + 3, contactBox.y + 3);
     await page.mouse.down();

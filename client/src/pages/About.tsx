@@ -1,82 +1,162 @@
-import { motion } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
+import { Link } from "wouter";
 import portrait from "@/assets/images/portrait.png";
+import PortfolioFooter from "@/components/PortfolioFooter";
+import PortfolioImage from "@/components/PortfolioImage";
+import { CONTACT_HREF } from "@/components/ProfileSidebar";
+import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
+import { restorePagePosition } from "@/hooks/use-portfolio-route";
+import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
+
+const skills = ["Product design", "UX / UI", "UX writing", "Email design"];
 
 export default function About() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    restorePagePosition("/about");
+  }, []);
+  usePortfolioIntro(rootRef, "about");
+  usePortfolioReveals(rootRef, "about");
+
   return (
-    <div className="min-h-screen bg-white text-black pt-32 pb-32">
-       <div className="px-6 md:px-12 max-w-[2000px] mx-auto grid grid-cols-12 gap-x-4 md:gap-x-6">
-          
-          <div className="col-span-12 md:col-span-5 mb-16 md:mb-0">
-             <motion.div 
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               transition={{ duration: 1.2 }}
-               className="aspect-[3/4] bg-gray-100 overflow-hidden"
-             >
-                <img 
-                  src={portrait} 
-                  alt="Portrait"
-                  className="w-full h-full object-cover filter grayscale" 
-                  data-testid="img-portrait"
-                />
-             </motion.div>
-          </div>
+    <div
+      ref={rootRef}
+      id="about-top"
+      tabIndex={-1}
+      className="min-h-[100dvh] flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]"
+    >
+      <header className="md:hidden h-[60px] shrink-0 border-b border-border p-4 flex items-center uppercase tracking-wide">
+        <Link href="/" className="hover:opacity-50">Portfolio</Link>
+        <span className="text-muted">{" / ABOUT"}</span>
+      </header>
 
-          <div className="col-span-12 md:col-span-6 md:col-start-7 md:pt-[10%] flex flex-col gap-24 md:gap-32">
-             <motion.h1 
-               initial={{ opacity: 0, y: 20 }}
-               animate={{ opacity: 1, y: 0 }}
-               transition={{ duration: 1, delay: 0.2 }}
-               className="font-serif text-5xl md:text-7xl lg:text-[6vw] leading-[1] tracking-tight"
-             >
-               I believe in design<br/>
-               that gets out of<br/>
-               the way.
-             </motion.h1>
+      <nav
+        aria-label="Portfolio and contact"
+        className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden justify-between border-t border-border bg-background px-4 pt-4 text-[11px] pb-[calc(1rem+env(safe-area-inset-bottom))]"
+      >
+        <Link href="/" className="hover:opacity-50">← PORTFOLIO</Link>
+        <a href={CONTACT_HREF} aria-label="Contact Roque Montez by email" className="hover:opacity-50">
+          CONTACT
+        </a>
+      </nav>
 
-             <motion.div 
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               transition={{ duration: 1, delay: 0.4 }}
-               className="font-sans text-lg md:text-xl leading-[1.6] max-w-xl"
-             >
-               <p className="mb-6 text-black/50">
-                 With over a decade of experience, I focus on crafting digital experiences that feel intuitive, human, and perfectly aligned with their purpose.
-               </p>
-               <p>
-                 Currently working as a Lead UX Designer, I bridge the gap between complex system requirements and elegant, minimal user interfaces. My approach is rooted in typographic principles, grid systems, and a deep respect for whitespace.
-               </p>
-             </motion.div>
+      <aside data-about-scroll className="order-1 w-full md:order-none md:w-1/4 md:shrink-0 md:sticky md:top-0 md:h-[100dvh] md:overflow-y-auto md:border-r border-border bg-background">
+        <div className="hidden md:flex h-[88px] shrink-0 items-center p-4 inset-divider uppercase tracking-wide">
+          <Link href="/" className="hover:opacity-50">Roque Montez</Link>
+        </div>
 
-             <motion.div 
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               transition={{ duration: 1, delay: 0.6 }}
-               className="grid grid-cols-2 gap-12 font-sans text-[10px] uppercase tracking-[0.2em] text-black/50"
-             >
-                <div>
-                   <span className="block text-black mb-6">Capabilities</span>
-                   <ul className="flex flex-col gap-4">
-                     <li>Art Direction</li>
-                     <li>UI / UX Design</li>
-                     <li>Design Systems</li>
-                     <li>Prototyping</li>
-                     <li>Strategy</li>
-                   </ul>
+        <div className="p-4">
+          <figure>
+            <div className="relative aspect-[4/5] w-full bg-media">
+              <PortfolioImage
+                src={portrait}
+                alt="Temporary portrait image; this image has not been verified as Roque Montez."
+                className="h-full w-full object-cover grayscale"
+                priority
+              />
+            </div>
+            <figcaption className="mt-2 text-[10px] uppercase tracking-wide text-muted">
+              Temporary portrait
+            </figcaption>
+          </figure>
+
+          <div className="hidden md:block mt-8 border-t border-border pt-4">
+            <div data-scroll-text>
+              <h2 className="mb-4 uppercase tracking-wide">Profile</h2>
+              <dl>
+                <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-3 border-b border-border py-3 first:pt-0">
+                  <dt className="text-muted">Name</dt>
+                  <dd className="min-w-0">Roque Montez</dd>
                 </div>
-                <div>
-                   <span className="block text-black mb-6">Connect</span>
-                   <ul className="flex flex-col gap-4">
-                     <li><a href="#" className="hover:text-black transition-colors">LinkedIn</a></li>
-                     <li><a href="#" className="hover:text-black transition-colors">Twitter</a></li>
-                     <li><a href="#" className="hover:text-black transition-colors">Read.cv</a></li>
-                     <li><a href="mailto:hello@studio.com" className="hover:text-black transition-colors" data-testid="link-email">Email</a></li>
-                   </ul>
+                <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-3 border-b border-border py-3">
+                  <dt className="text-muted">Focus</dt>
+                  <dd className="min-w-0">Product design</dd>
                 </div>
-             </motion.div>
+                <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-3 border-b border-border py-3">
+                  <dt className="text-muted">Engagement</dt>
+                  <dd className="min-w-0">Sony Ci Media Cloud</dd>
+                </div>
+              </dl>
+              <SkillsList />
+            </div>
+            <a href={CONTACT_HREF} className="mt-8 inline-block uppercase tracking-wide hover:opacity-50">
+              Contact Roque <span aria-hidden="true">↗</span>
+            </a>
           </div>
+        </div>
+      </aside>
 
-       </div>
+      <main className="order-2 flex min-h-[calc(100dvh-60px)] min-w-0 w-full flex-col md:order-none md:w-3/4">
+        <div className="hidden md:flex h-[88px] shrink-0 items-center p-4 inset-divider sticky top-0 z-10 bg-background uppercase tracking-wide">
+          <span><Link href="/" className="hover:opacity-50">Portfolio</Link>{" / ABOUT"}</span>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-12 p-4 pb-8 md:gap-16 md:pb-12">
+          <section aria-labelledby="about-heading" className="max-w-2xl">
+            <p data-intro-step="0" className="mb-4 uppercase tracking-wide text-muted">About</p>
+            <h1 id="about-heading" data-intro-step="1" className="max-w-xl text-xl md:text-2xl leading-snug tracking-tight">
+              I design useful, considered digital products.
+            </h1>
+            <div data-scroll-text className="mt-8 max-w-xl space-y-5 text-muted">
+              <p>
+                I’m Roque Montez, a product designer working across UX, UI, and UX writing. I’m interested in making complex tools feel clear without losing the detail that makes them useful.
+              </p>
+              <p>
+                My work on Sony Ci Media Cloud brought me into intricate visual-effects production workflows. As a design consultant, I worked across the experience, interface, product language, and email design for Ci Workflow.
+              </p>
+            </div>
+          </section>
+
+          <section className="md:hidden border-t border-border pt-4" aria-labelledby="profile-heading">
+            <div data-scroll-text>
+              <h2 id="profile-heading" className="mb-4 uppercase tracking-wide">Profile</h2>
+              <dl>
+                <div className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
+                  <dt className="text-muted">Name</dt>
+                  <dd className="min-w-0">Roque Montez</dd>
+                </div>
+                <div className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3">
+                  <dt className="text-muted">Focus</dt>
+                  <dd className="min-w-0">Product design</dd>
+                </div>
+                <div className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3">
+                  <dt className="text-muted">Engagement</dt>
+                  <dd className="min-w-0">Sony Ci Media Cloud</dd>
+                </div>
+              </dl>
+              <SkillsList />
+            </div>
+          </section>
+
+          <section aria-labelledby="experience-heading" className="border-t border-border pt-4">
+            <div data-scroll-text>
+              <p className="mb-4 uppercase tracking-wide text-muted">Selected experience</p>
+              <h2 id="experience-heading" className="mb-8 text-base uppercase tracking-wide">Designing Ci Workflow</h2>
+              <div className="grid gap-3 border-t border-border py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                <p className="uppercase tracking-wide">Sony Ci Media Cloud</p>
+                <p className="text-muted">Product Designer (Consultant) · UX / UI, UX writing, email design</p>
+              </div>
+              <p className="max-w-2xl text-muted">
+                I helped shape a complex VFX workflow into a product experience for coordinating media pulls and deliveries. Ci Workflow shipped as a commercially available feature, announced at NAB 2022.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <PortfolioFooter topId="about-top" />
+      </main>
+    </div>
+  );
+}
+
+function SkillsList() {
+  return (
+    <div className="mt-8 border-t border-border pt-4">
+      <h3 className="mb-4 uppercase tracking-wide">Areas of practice</h3>
+      <ul className="flex flex-wrap gap-x-4 gap-y-2 text-muted">
+        {skills.map((skill) => <li key={skill}>{skill}</li>)}
+      </ul>
     </div>
   );
 }

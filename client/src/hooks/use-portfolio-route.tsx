@@ -6,13 +6,14 @@ import { visibleTarget } from "@/lib/portfolio-motion";
 export const routePresentation = { active: false, keyboard: false, history: false };
 const LocationContext = createContext<[string, typeof navigate]>([location.pathname, navigate]);
 export const usePortfolioRoute = () => useContext(LocationContext);
-const supported = (path: string) => path === "/" || /^\/project\/[^/]+$/.test(path);
-const projectPositions = new Map<string, { y: number; rail: number }>();
+const supported = (path: string) => path === "/" || path === "/about" || /^\/project\/[^/]+$/.test(path);
+const pagePositions = new Map<string, { y: number; rail: number }>();
+const readingRail = "[data-project-scroll], [data-about-scroll]";
 
-export function restoreProjectPosition(path: string) {
-  const position = routePresentation.history ? projectPositions.get(path) : undefined;
+export function restorePagePosition(path: string) {
+  const position = routePresentation.history ? pagePositions.get(path) : undefined;
   window.scrollTo({ top: position?.y ?? 0, behavior: "instant" });
-  const rail = document.querySelector<HTMLElement>("[data-project-scroll]");
+  const rail = document.querySelector<HTMLElement>(readingRail);
   if (rail) rail.scrollTop = position?.rail ?? 0;
 }
 
@@ -41,9 +42,9 @@ export function PortfolioRoutes({ children }: { children: ReactNode }) {
       const id = ++generation;
       transition?.skipTransition();
       window.dispatchEvent(new Event("portfolio-save-position"));
-      projectPositions.set(source, {
+      pagePositions.set(source, {
         y: scrollY,
-        rail: document.querySelector<HTMLElement>("[data-project-scroll]")?.scrollTop ?? 0,
+        rail: document.querySelector<HTMLElement>(readingRail)?.scrollTop ?? 0,
       });
       routePresentation.active = supported(source) && supported(destination);
       routePresentation.keyboard = keyboard;
@@ -59,7 +60,7 @@ export function PortfolioRoutes({ children }: { children: ReactNode }) {
         flushSync(() => setPath(destination));
         const focused = document.activeElement;
         if (keyboard && (focused === document.body || !focused?.isConnected)) {
-          document.querySelector<HTMLElement>("#project-top, #portfolio-top")?.focus({ preventScroll: true });
+          document.querySelector<HTMLElement>("#project-top, #portfolio-top, #about-top")?.focus({ preventScroll: true });
         }
       };
       const outgoing = routePresentation.active && !keyboard && !preference.matches

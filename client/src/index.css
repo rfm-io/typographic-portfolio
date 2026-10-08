@@ -376,31 +376,31 @@ html { view-transition-name: none; }
 }
 
 /* Unlayered feedback intentionally wins over decorative hover utilities. */
-:is(#portfolio-top, #project-top) button {
+:is(#portfolio-top, #project-top, #about-top) button {
   transition: transform var(--portfolio-release-duration) var(--portfolio-ease-out);
   touch-action: manipulation;
 }
-:is(#portfolio-top, #project-top) a {
+:is(#portfolio-top, #project-top, #about-top) a {
   transition: opacity var(--portfolio-release-duration) var(--portfolio-ease-out);
   touch-action: manipulation;
 }
-:is(#portfolio-top, #project-top) button:active:not(:focus-visible) {
+:is(#portfolio-top, #project-top, #about-top) button:active:not(:focus-visible) {
   transform: scale(0.98);
   transition-duration: var(--portfolio-press-duration);
 }
-:is(#portfolio-top, #project-top) a:active:not(:focus-visible) {
+:is(#portfolio-top, #project-top, #about-top) a:active:not(:focus-visible) {
   opacity: 0.68;
   transition-duration: var(--portfolio-press-duration);
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#portfolio-top, #project-top) button {
+  :is(#portfolio-top, #project-top, #about-top) button {
     transition-property: opacity;
   }
-  :is(#portfolio-top, #project-top) button:active:not(:focus-visible) {
+  :is(#portfolio-top, #project-top, #about-top) button:active:not(:focus-visible) {
     transform: none;
     opacity: 0.78;
   }
 }
-:is(#portfolio-top, #project-top) :is(a, button):focus-visible {
+:is(#portfolio-top, #project-top, #about-top) :is(a, button):focus-visible {
   transition: none;
 }

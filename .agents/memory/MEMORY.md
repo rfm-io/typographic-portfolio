@@ -1,3 +1,4 @@
 - [Portfolio reference direction](portfolio-reference-direction.md) — Cargo reference guides the dark editorial treatment, not a literal copy; keep case-study and home rails aligned.
 - [Drizzle release alignment](drizzle-release-alignment.md) — keep Kit and ORM on matching release channels; use direct Zod validation until compatible drizzle-zod support exists.
 - [Motion lifecycle coordination](motion-lifecycle-coordination.md) — native snapshot skips and immediate router commits need explicit event and promise handling.
+- [Preview browser testing](preview-browser-testing.md) — injected development scripts can fail storage-denial tests independently of the application.
