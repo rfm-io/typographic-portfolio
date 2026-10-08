@@ -7,6 +7,7 @@ import { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
 import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
+import { restoreProjectPosition } from "@/hooks/use-portfolio-route";
 
 const caseStudies = {
   "1": {
@@ -76,11 +77,11 @@ function PlaceholderCaseStudy() {
     <div className="border-t border-border pt-4">
       <div className="space-y-12">
           <div>
-            <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
-            <p>
+             <h3 data-route-step="1" className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+             <p data-route-step="2">
               <em>This case study is a placeholder for a future project.</em>
             </p>
-            <p className="mt-6">
+             <p data-route-step="2" className="mt-6">
               Add the project context, your role, the problem you addressed, and the outcome here. The page structure is ready for the full story.
             </p>
           </div>
@@ -118,7 +119,7 @@ export default function Project() {
   const projectId = params?.id ?? "1";
   const project = caseStudies[projectId as keyof typeof caseStudies] ?? caseStudies["1"];
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
+    restoreProjectPosition(`/project/${projectId}`);
   }, [projectId]);
   usePortfolioIntro(rootRef, projectId);
   const isSony = projectId === "1";
@@ -127,10 +128,10 @@ export default function Project() {
   const nextId = projectIndex >= 0 ? projectIds[projectIndex + 1] : undefined;
 
   return (
-    <div ref={rootRef} id="project-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div ref={rootRef} id="project-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
         <span className="uppercase tracking-wide">
-          <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
+          <Link href="/" className="hover:opacity-50">Portfolio</Link>
           {" / CASE STUDY: "}{project.label}
         </span>
       </div>
@@ -148,9 +149,9 @@ export default function Project() {
       {/* Project context stays in view while the story scrolls. */}
       <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:flex md:flex-col md:overflow-hidden bg-background">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center shrink-0">
-          <Link href="/" className="uppercase tracking-wide hover:opacity-50 transition-opacity">Roque Montez</Link>
+          <Link href="/" className="uppercase tracking-wide hover:opacity-50">Roque Montez</Link>
         </div>
-        <div className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
+        <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
           <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
           <h1 data-intro-step="0" className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
@@ -177,7 +178,7 @@ export default function Project() {
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">
-            <Link href="/" className="hover:opacity-50 transition-opacity">Portfolio</Link>
+            <Link href="/" className="hover:opacity-50">Portfolio</Link>
             {" / CASE STUDY: "}{project.label}
           </span>
         </div>

@@ -8,7 +8,7 @@ import PortfolioImage from "@/components/PortfolioImage";
 import { usePortfolioPosition } from "@/hooks/use-portfolio-position";
 import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
 
-const projectCardImageClassName = "portfolio-project-image w-full h-full object-cover grayscale brightness-[.7] opacity-75 group-hover:brightness-100 group-hover:opacity-100";
+const projectCardImageClassName = "portfolio-project-image w-full h-full object-cover grayscale brightness-[.7]";
 
 export default function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -16,25 +16,25 @@ export default function Home() {
   usePortfolioIntro(rootRef);
 
   return (
-    <div ref={rootRef} id="portfolio-top" className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <div ref={rootRef} id="portfolio-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <div className="flex gap-4">
           <button 
             onClick={() => selectTab('info')} 
-            className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'info' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
+            className={activeTab === 'info' ? 'underline underline-offset-4' : 'portfolio-tab'}
           >
             INFO
           </button>
           <button 
             onClick={() => selectTab('work')} 
-            className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'work' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
+            className={activeTab === 'work' ? 'underline underline-offset-4' : 'portfolio-tab'}
           >
             WORK
           </button>
           <button 
             onClick={() => selectTab('cv')} 
-            className={`transition-opacity duration-200 ease-out motion-reduce:transition-none ${activeTab === 'cv' ? 'underline underline-offset-4' : 'hover:opacity-50'}`}
+            className={activeTab === 'cv' ? 'underline underline-offset-4' : 'portfolio-tab'}
           >
             CV
           </button>
@@ -73,7 +73,7 @@ export default function Home() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div data-intro-step="3" className="mb-2 md:mb-0">
-                <Link href="/project/1" className="uppercase transition-opacity duration-200 ease-out hover:underline hover:opacity-50 motion-reduce:transition-none">1. Sony Ci Workflow</Link>
+                <Link href="/project/1" className="uppercase hover:underline hover:opacity-50">1. Sony Ci Workflow</Link>
               </div>
               <div data-intro-step="3">
                 <p className="mb-4">
@@ -102,10 +102,10 @@ export default function Home() {
             </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
-              <div className="mb-2 md:mb-0">
-                <Link href="/project/2" className="transition-opacity duration-200 ease-out hover:underline hover:opacity-50 motion-reduce:transition-none">2. Second Project</Link>
+              <div data-route-step="1" className="mb-2 md:mb-0">
+                <Link href="/project/2" className="hover:underline hover:opacity-50">2. Second Project</Link>
               </div>
-              <div>
+              <div data-route-step="2">
                 <p className="mb-4">
                   <em>Vestibulum Euismod Ultrices, Congue
                   Suspendisse Aenean Lectus (2024)
@@ -133,12 +133,12 @@ export default function Home() {
             </Link>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
-              <div className="mb-2 md:mb-0">
-                <Link href="/project/3" className="transition-opacity duration-200 ease-out hover:underline hover:opacity-50 motion-reduce:transition-none">
+              <div data-route-step="1" className="mb-2 md:mb-0">
+                <Link href="/project/3" className="hover:underline hover:opacity-50">
                   3. New Project
                 </Link>
               </div>
-              <div>
+              <div data-route-step="2">
                 <p className="mb-4">
                   <em>Case study in progress</em>
                 </p>

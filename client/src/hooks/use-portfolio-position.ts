@@ -38,11 +38,13 @@ export function usePortfolioPosition(rootRef: RefObject<HTMLDivElement | null>) 
     // Scroll events also cover touch scrolling and the independent side rails.
     const onScroll = () => remember();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("portfolio-save-position", onScroll);
     root.addEventListener("scroll", onScroll, { capture: true, passive: true });
     return () => {
       // Capture before the project page's layout effect resets the window.
       remember();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("portfolio-save-position", onScroll);
       root.removeEventListener("scroll", onScroll, true);
     };
   }, []);

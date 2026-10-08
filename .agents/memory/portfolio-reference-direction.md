@@ -31,11 +31,23 @@ Presentation reveals should feel deliberate without making controls or navigatio
 
 **How to apply (pacing):** Tune presentation timing independently of interaction feedback; preserve reveal triggers and short, movement-free reduced-motion behavior.
 
-Use a restrained blur-to-focus and grouped stagger for the first visit only, not as a recurring route or mobile-tab transition. Keep the navigation and dividers immediately clear.
+Use the biography-before-work grouped introduction for the first visit only, never replaying it on routes or mobile tabs. A separate bounded Eric Sin-inspired route fade-and-focus is approved. Keep navigation and dividers immediately clear.
 
 **Why (first-visit entrance):** The user still found independent reveals rushed and approved an overlapping sequence. The initial subtle blur/stagger also felt too fast; they supplied https://www.ericsin.com/ as the motion/interactions reference.
 
 **How to apply (first-visit entrance):** Use Eric Sin's more pronounced blur-to-focus and deliberate biography-before-work cadence as the motion reference, not as a layout or content reference. Animate only initially visible content, never wait for all images to load, and let reading or interaction end the decorative sequence. Returning to work should not replay it.
+
+Route changes may use a separate quiet departure and incoming focus, not the biography-first sequence. Mobile tabs remain incoming-only short fades.
+
+**Why (route presentation):** The user subsequently requested page transitions modeled on https://www.ericsin.com/ while preserving the existing layout and prompt controls.
+
+**How to apply (route presentation):** Treat route presentation as a separate ownership path, replacing whole-story entrance rather than stacking it. Restore browsing positions before choosing visible targets; decoding remains the sole image-opacity owner.
+
+Images encountered while scrolling should wait until most of their placeholder is visible, uncover from the bottom, and zoom out as they appear.
+
+**Why (scroll imagery):** The user explicitly requested the missing image-scroll behavior from https://www.ericsin.com/, expanding the earlier motion scope that had excluded its clipping and zoom effects.
+
+**How to apply (scroll imagery):** Match the reference's coupled bottom-up mask and restrained zoom-out. Keep this separate from first-visit/route focus, image decoding, and pointer hover; don't change the layout or replay it when restoring a browsing position. Use opacity-only feedback for reduced motion.
 
 For mobile section switching, animate only the incoming pane and hide the outgoing pane immediately.
 

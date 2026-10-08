@@ -16,7 +16,7 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
     name: "mobile-tab-panel-enter",
     duration: "0.22s",
     delay: "0s",
-    easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    easing: "cubic-bezier(0.23, 1, 0.32, 1)",
   });
 
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -54,7 +54,7 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
     name: "case-study-story-enter",
     duration: "0.26s",
     delay: "0s",
-    easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    easing: "cubic-bezier(0.23, 1, 0.32, 1)",
   });
 
   const standardPrevious = page.locator('aside nav[aria-label="Project navigation"]')

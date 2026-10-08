@@ -35,6 +35,7 @@ export default function PortfolioImage({
   const rootRef = useRef<HTMLSpanElement>(null);
   const [imageState, setImageState] = useState<ImageState>("loading");
   const [revealed, setRevealed] = useState(true);
+  const [scrollReveal, setScrollReveal] = useState(false);
 
   useEffect(() => {
     const image = imageRef.current;
@@ -82,68 +83,88 @@ export default function PortfolioImage({
     const root = rootRef.current;
     if (!root || !reveal) {
       setRevealed(true);
+      setScrollReveal(false);
       return;
     }
 
     let observer: IntersectionObserver | undefined;
+    let resizeObserver: ResizeObserver | undefined;
     let classified = false;
     let cancelled = false;
+    let complete = false;
 
     const revealNow = () => {
       if (cancelled) return;
+      complete = true;
       setRevealed(true);
       observer?.disconnect();
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", resize);
     };
 
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          if (!entry || !isVisibleInLayout(root)) return;
-
-          if (!classified) {
-            classified = true;
-            if (entry.boundingClientRect.top >= window.innerHeight) {
-              setRevealed(false);
-              if (entry.isIntersecting) revealNow();
-              return;
-            }
-            revealNow();
-          } else if (entry.isIntersecting) {
-            revealNow();
-          }
-        },
-        { threshold: 0.01 },
-      );
-    }
-
-    const classifyVisibleTarget = () => {
+    const checkVisibility = () => {
       if (cancelled || !root.isConnected || !isVisibleInLayout(root)) return;
 
       const rect = root.getBoundingClientRect();
-      classified = true;
-      if (rect.top >= window.innerHeight && observer) {
+      if (!classified) {
+        classified = true;
+        if (rect.top < window.innerHeight) {
+          // Restored positions and newly shown mobile panes are already visible:
+          // don't replay a scroll entrance or compete with route/intro focus.
+          revealNow();
+          return;
+        }
+        setScrollReveal(true);
         setRevealed(false);
-        observer?.observe(root);
-      } else {
-        // Images already on screen (or above it) should never be held back.
+      }
+      const bottomInset = matchMedia("(max-width: 767px)").matches ? 56 : 0;
+      const viewportHeight = Math.max(1, window.innerHeight - bottomInset);
+      const visibleHeight = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0));
+      // Tall images use the available viewport budget so they can't wait for
+      // an impossible 60% intersection. Fast scrolls past a target reveal it too.
+      if (rect.bottom <= 0 || visibleHeight >= Math.min(rect.height, viewportHeight) * 0.6) {
         revealNow();
       }
     };
 
-    setRevealed(true);
-    classifyVisibleTarget();
-
-    if (observer && !classified) {
+    const observe = () => {
+      if (cancelled) return;
+      observer?.disconnect();
+      const height = root.getBoundingClientRect().height;
+      const viewportHeight = Math.max(1, innerHeight - (matchMedia("(max-width: 767px)").matches ? 56 : 0));
+      const threshold = height > 0 ? 0.6 * Math.min(height, viewportHeight) / height : 0.6;
+      observer = new IntersectionObserver(checkVisibility, {
+        threshold: [0, threshold, 1],
+        rootMargin: `0px 0px -${innerHeight - viewportHeight}px 0px`,
+      });
       observer.observe(root);
-    } else if (!observer) {
+      checkVisibility();
+    };
+
+    setRevealed(true);
+    setScrollReveal(false);
+
+    if (!("IntersectionObserver" in window)) {
       // Without IntersectionObserver, keep content visible rather than hiding it.
-      setRevealed(true);
+      return;
+    }
+    // Recompute the adaptive threshold after viewport or image-box resizing,
+    // including a Work pane becoming visible. Stop once the entrance is claimed.
+    function resize() {
+      if (!complete) observe();
+    }
+    observe();
+    if (!complete) {
+      resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : undefined;
+      resizeObserver?.observe(root);
+      window.addEventListener("resize", resize);
     }
 
     return () => {
       cancelled = true;
       observer?.disconnect();
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", resize);
     };
   }, [reveal]);
 
@@ -153,21 +174,28 @@ export default function PortfolioImage({
       className="portfolio-image-root"
       data-image-state={imageState}
       data-revealed={revealed ? "true" : "false"}
+      data-scroll-reveal={scrollReveal ? "true" : "false"}
     >
       <span
         className="portfolio-image-reveal"
         data-intro-step={priority ? "2" : undefined}
         data-intro-kind={priority ? "image" : undefined}
+        data-route-step="2"
+        data-route-kind="image"
       >
-        <span className="portfolio-image-frame">
-          <img
-            ref={imageRef}
-            src={src}
-            alt={alt}
-            className={className}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-          />
+        <span className="portfolio-image-crop">
+          <span className="portfolio-image-zoom">
+            <span className="portfolio-image-frame">
+              <img
+                ref={imageRef}
+                src={src}
+                alt={alt}
+                className={className}
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : "auto"}
+              />
+            </span>
+          </span>
         </span>
       </span>
       {imageState === "error" && (

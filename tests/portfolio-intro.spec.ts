@@ -117,8 +117,9 @@ test("route navigation, returning home, and reloading do not replay the introduc
   await expect(page).toHaveURL(/\/project\/1$/);
   await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
   expect(await page.locator(".case-study-story-enter").evaluate(
-    (element) => getComputedStyle(element).animationDuration,
-  )).toBe("0.26s");
+    (element) => element.getAnimations().length,
+  )).toBe(0);
+  await expect(page.locator("[data-route-playing]").first()).toBeAttached();
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
@@ -139,8 +140,9 @@ test("a direct case-study visit uses one entrance rather than compounded story m
   await expect(page).toHaveURL(/\/project\/2$/);
   await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
   expect(await page.locator(".case-study-story-enter").evaluate(
-    (element) => getComputedStyle(element).animationName,
-  )).toBe("case-study-story-enter");
+    (element) => element.getAnimations().length,
+  )).toBe(0);
+  await expect(page.locator("[data-route-playing]").first()).toBeAttached();
 });
 
 test("mobile switching and keyboard focus finish the introduction immediately", async ({ page }) => {

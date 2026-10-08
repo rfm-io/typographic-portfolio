@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("portfolio micro-interactions are subtle and respect reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 844 });
@@ -7,9 +7,9 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
   const projectCard = page.locator('a[href="/project/1"]').first();
   const image = projectCard.locator("img");
   expect(await image.evaluate((element) => getComputedStyle(element).transitionDuration))
-    .toBe("0.22s, 0.22s, 0.22s");
+    .toBe("0.22s, 0.22s");
   expect(await projectCard.evaluate((element) => getComputedStyle(element).transitionDuration))
-    .toBe("0.12s");
+    .toBe("0.1s");
   await projectCard.hover();
   await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform))
     .not.toBe("none");
@@ -41,4 +41,283 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
   });
   expect(reducedMotionStyles.transitionDuration.split(",").every((duration) => duration.trim() === "0.12s")).toBe(true);
   expect(reducedMotionStyles.transform).toBe("none");
+});
+
+const ease = "cubic-bezier(0.23, 1, 0.32, 1)";
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`mobile press and release have independent timings (${reducedMotion})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const work = page.getByRole("button", { name: "WORK", exact: true });
+    const box = (await work.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    const style = () => work.evaluate((element) => {
+      const css = getComputedStyle(element);
+      return { property: css.transitionProperty, duration: css.transitionDuration, ease: css.transitionTimingFunction };
+    });
+    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity" : "transform", duration: "0.1s", ease });
+    await page.mouse.down();
+    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity" : "transform", duration: "0.12s", ease });
+    if (reducedMotion === "reduce") {
+      await expect.poll(() => work.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.78");
+      expect(await work.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
+    } else {
+      await expect.poll(() => work.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).a)).toBeCloseTo(0.98, 3);
+    }
+    await page.mouse.up();
+    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity" : "transform", duration: "0.1s", ease });
+    const contact = page.locator(".fixed").getByRole("link");
+    const contactBox = (await contact.boundingBox())!;
+    await page.mouse.move(contactBox.x + 3, contactBox.y + 3);
+    await page.mouse.down();
+    expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.12s");
+    await expect.poll(() => contact.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.68");
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+    expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.1s");
+  });
+}
+
+test("hover reverses from the current frame without changing filters; focus never scales", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator(".portfolio-project-card").first();
+  const image = card.locator("img");
+  const restingFilter = await image.evaluate((element) => getComputedStyle(element).filter);
+  expect(await image.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity, transform");
+  await card.hover();
+  await page.waitForTimeout(45);
+  const entering = await image.evaluate((element) => Number(getComputedStyle(element).opacity));
+  expect(entering).toBeGreaterThan(0.75);
+  await page.mouse.move(0, 0);
+  const leaving = await image.evaluate((element) => Number(getComputedStyle(element).opacity));
+  expect(Math.abs(leaving - entering)).toBeLessThan(0.15);
+  await page.waitForTimeout(35);
+  await card.hover();
+  await expect.poll(() => image.evaluate((element) => getComputedStyle(element).opacity)).toBe("1");
+  expect(await image.evaluate((element) => getComputedStyle(element).filter)).toBe(restingFilter);
+  await page.mouse.move(0, 0);
+  await page.keyboard.press("Tab");
+  await card.focus();
+  await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
+  expect(await card.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe("none");
+});
+
+async function holdPresentation(page: Page, attribute: string) {
+  await page.addInitScript((name) => {
+    new MutationObserver((records) => {
+      for (const record of records) {
+        const element = record.target as HTMLElement;
+        if (!element.hasAttribute(name)) continue;
+        for (const animation of element.getAnimations()) {
+          if (animation instanceof CSSAnimation && animation.animationName.startsWith("portfolio-intro")) {
+            animation.pause();
+            animation.currentTime = animation.effect?.getTiming().duration === 120
+              ? 60 : Number(element.dataset.introStep ?? 0) * 100 + 160;
+          }
+        }
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: [name] });
+  }, attribute);
+}
+
+for (const interruption of ["pointerdown", "scroll"] as const) {
+  test(`${interruption} settles every unfinished intro group from its painted frame only once`, async ({ page }) => {
+    await holdPresentation(page, "data-intro-playing");
+    await page.goto("/");
+    await expect(page.locator("[data-intro-playing]").first()).toBeAttached();
+    const result = await page.evaluate((type) => {
+      const elements = [...document.querySelectorAll<HTMLElement>("[data-intro-playing]")];
+      const before = elements.map((element) => {
+        const css = getComputedStyle(element);
+        return { opacity: css.opacity, filter: css.filter };
+      });
+      const root = document.querySelector("#portfolio-top")!;
+      root.dispatchEvent(new Event(type, { bubbles: true }));
+      const animations = elements.map((element) => element.getAnimations()[0]);
+      const after = elements.map((element, index) => {
+        const animation = animations[index];
+        const frames = (animation?.effect as KeyframeEffect)?.getKeyframes();
+        return {
+          first: frames && { opacity: frames[0].opacity, filter: frames[0].filter },
+          duration: animation?.effect?.getTiming().duration,
+          ease: animation?.effect?.getTiming().easing,
+        };
+      });
+      root.dispatchEvent(new Event(type, { bubbles: true }));
+      const same = elements.every((element, index) => element.getAnimations()[0] === animations[index]);
+      return { before, after, same };
+    }, interruption);
+    expect(result.same).toBe(true);
+    result.after.forEach((value, index) => {
+      expect(value.first).toEqual(result.before[index]);
+      expect(value.duration).toBe(120);
+      expect(value.ease).toBe(ease);
+    });
+    await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
+    await expect.poll(() => page.locator("[data-intro-step]").evaluateAll(
+      (elements) => elements.reduce((count, element) => count + element.getAnimations().length, 0),
+    )).toBe(0);
+  });
+}
+
+for (const native of [true, false]) {
+  test(`route decoration has one owner and latest navigation wins (native=${native})`, async ({ page }) => {
+    if (!native) await page.addInitScript(() => { (document as any).startViewTransition = undefined; });
+    await holdPresentation(page, "data-route-playing");
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("/");
+    await page.locator(".portfolio-project-card").first().click();
+    await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+    const styles = await page.locator("[data-route-playing]").evaluateAll((elements) => elements.map((element) => {
+      const css = getComputedStyle(element);
+      return {
+        duration: css.animationDuration, delay: css.animationDelay,
+        curve: css.animationTimingFunction, transform: css.transform,
+        rect: element.getBoundingClientRect().top,
+      };
+    }));
+    expect(styles.length).toBeGreaterThan(1);
+    for (const style of styles) {
+      expect(style.duration).toBe("0.7s");
+      expect(["0s", "0.05s", "0.1s"]).toContain(style.delay);
+      expect(style.curve).toBe("cubic-bezier(0.22, 1, 0.36, 1)");
+      expect(style.transform).toBe("none");
+      expect(style.rect).toBeLessThan(844);
+    }
+    expect(await page.locator(".case-study-story-enter").evaluate((element) => element.getAnimations().length)).toBe(0);
+    expect(await page.locator(".portfolio-image-reveal").first().evaluate((element) =>
+      (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes().every((frame) => !("opacity" in frame)),
+    )).toBe(true);
+    // No actionability wait between navigations. The newest history event owns
+    // the destination even if a skipped native update callback runs afterward.
+    await page.evaluate(() => {
+      history.pushState(null, "", "/project/2");
+      history.pushState(null, "", "/project/3");
+    });
+    await expect(page).toHaveURL(/\/project\/3$/);
+    await expect(page.locator("h1")).toHaveText("New Project");
+    await expect(page.locator("#project-top")).toHaveCount(1);
+    await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("[data-route-playing]")).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() =>
+      document.getAnimations().filter((animation) => (animation.effect as KeyframeEffect)?.pseudoElement).length,
+    )).toBe(0);
+    await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("Back and Forward restore project reading positions and independent rails", async ({ page }) => {
+  await page.goto("/project/1");
+  await page.evaluate(() => {
+    window.scrollTo(0, 900);
+    document.querySelector<HTMLElement>("[data-project-scroll]")!.scrollTop = 100;
+  });
+  const source = await page.evaluate(() => ({
+    y: scrollY, rail: document.querySelector<HTMLElement>("[data-project-scroll]")!.scrollTop,
+  }));
+  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("Second Project");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.goBack();
+  await expect(page.locator("h1")).toContainText("Designing a Seamless");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(source.y);
+  expect(await page.locator("[data-project-scroll]").evaluate((element) => element.scrollTop)).toBe(source.rail);
+  await page.goForward();
+  await expect(page.locator("h1")).toHaveText("Second Project");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("keyboard routes skip decoration and same-path/hash/modified clicks do not start it", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator(".portfolio-project-card").first();
+  await page.keyboard.press("Tab");
+  await card.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("[data-route-playing]")).toHaveCount(0);
+  expect(await page.locator(".case-study-story-enter").evaluate((element) => element.getAnimations().length)).toBe(0);
+  await page.evaluate(() => history.replaceState(null, "", location.pathname));
+  await page.getByRole("link", { name: "Back to top ↑", exact: true }).evaluate((element) => (element as HTMLElement).click());
+  await expect(page.locator("[data-route-playing]")).toHaveCount(0);
+  const previousPath = page.url();
+  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).dispatchEvent("click", { ctrlKey: true });
+  expect(page.url()).toBe(previousPath);
+  await expect(page.locator("[data-route-playing]")).toHaveCount(0);
+});
+
+test("route interruption and preference changes release all decorative layers", async ({ page }) => {
+  await holdPresentation(page, "data-route-playing");
+  await page.goto("/");
+  await page.locator(".portfolio-project-card").first().click();
+  await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+  await page.locator("#project-top").dispatchEvent("scroll");
+  const frames = await page.locator("h1").evaluate((element) =>
+    (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes(),
+  );
+  expect(frames[0].filter).not.toBe("none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => page.locator("h1").evaluate((element) => element.getAnimations().length)).toBe(0);
+  expect(await page.locator("h1").evaluate((element) => getComputedStyle(element).filter)).toBe("none");
+  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).click();
+  await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+  const reduced = await page.locator("[data-route-playing]").evaluateAll((elements) => elements.map((element) => {
+    const css = getComputedStyle(element);
+    return { filter: css.filter, transform: css.transform, duration: css.animationDuration, delay: css.animationDelay };
+  }));
+  for (const style of reduced) expect(style).toEqual({ filter: "none", transform: "none", duration: "0.12s", delay: "0s" });
+  await expect(page.locator('[data-route-kind="image"][data-route-playing]')).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(page.locator("[data-route-playing]")).toHaveCount(0);
+});
+
+test("natural completion adds no settlement; a mid-intro preference change clears blur immediately", async ({ page }) => {
+  await holdPresentation(page, "data-intro-playing");
+  await page.goto("/");
+  const heading = page.locator('[data-intro-step="0"]').filter({ hasText: "Portfolio" });
+  await expect(heading).toHaveAttribute("data-intro-playing", "");
+  await heading.evaluate((element) => element.getAnimations()[0].finish());
+  await expect(heading).not.toHaveAttribute("data-intro-playing");
+  expect(await heading.evaluate((element) => element.getAnimations().length)).toBe(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
+  expect(await page.locator('[data-intro-step]').evaluateAll(
+    (elements) => elements.every((element) => getComputedStyle(element).filter === "none"),
+  )).toBe(true);
+});
+
+test("reduced-motion intro interruption settles opacity only and keyboard cancels settlement", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await holdPresentation(page, "data-intro-playing");
+  await page.goto("/");
+  await expect(page.locator("[data-intro-playing]").first()).toBeAttached();
+  const heading = page.locator('[data-intro-step="0"]').filter({ hasText: "Portfolio" });
+  await page.locator("#portfolio-top").dispatchEvent("pointerdown");
+  const frames = await heading.evaluate((element) =>
+    (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes(),
+  );
+  expect(frames.every((frame) => !("filter" in frame) && !("transform" in frame))).toBe(true);
+  await page.keyboard.press("Tab");
+  expect(await heading.evaluate((element) => element.getAnimations().length)).toBe(0);
+  await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
+});
+
+test("changing motion preference stops active hover and viewport translation immediately", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator(".portfolio-project-card").first();
+  const image = card.locator("img");
+  await card.hover();
+  await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform)).not.toBe("none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await image.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
+  expect(await image.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity");
+  const zoom = page.locator(".portfolio-image-zoom").last();
+  expect(await zoom.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
+  const crop = page.locator(".portfolio-image-crop").last();
+  expect(await crop.evaluate((element) => getComputedStyle(element).clipPath)).toBe("none");
+  expect(await crop.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity");
 });
