@@ -60,3 +60,9 @@ The dedicated About page may use Eric Sin's About composition as a structural re
 **Why (About structure):** The user requested a dedicated About page inspired by that reference, without copying its identity, factual claims, or light theme. This is a scoped exception to using Eric only as a motion reference.
 
 **How to apply (About structure):** Preserve portrait/profile beside biography/experience on desktop and portrait → biography → profile → experience on mobile. Treat placeholder biography and CV claims as unverified, not as facts to reuse.
+
+Homepage thumbnail hover must preserve its resting image appearance; the pointer cursor and “View Details” follower are the intended clickability cues.
+
+**Why (thumbnail feedback):** The user explicitly removed the hover-driven image opacity change because the existing cursor and label already provide enough feedback, and requested a light label with dark text.
+
+**How to apply (thumbnail feedback):** Do not reintroduce hover changes to thumbnail opacity, brightness, filters, scale, or position. Keep image readiness, route presentation, and story-media reveals as separate behaviors.

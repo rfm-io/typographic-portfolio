@@ -7,7 +7,7 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
   const projectCard = page.locator('a[href="/project/1"]').first();
   const image = projectCard.locator("img");
   expect(await image.evaluate((element) => getComputedStyle(element).transitionDuration))
-    .toBe("0.22s");
+    .toBe("0s");
   expect(await projectCard.evaluate((element) => getComputedStyle(element).transitionDuration))
     .toBe("0.1s");
   await projectCard.hover();
@@ -40,7 +40,7 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
     const style = getComputedStyle(element);
     return { transitionDuration: style.transitionDuration, transform: style.transform };
   });
-  expect(reducedMotionStyles.transitionDuration.split(",").every((duration) => duration.trim() === "0.12s")).toBe(true);
+  expect(reducedMotionStyles.transitionDuration).toBe("0s");
   expect(reducedMotionStyles.transform).toBe("none");
 });
 
@@ -81,37 +81,59 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
-test("hover reverses from the current frame without changing filters; focus never scales", async ({ page }) => {
-  await page.goto("/");
-  const card = page.locator(".portfolio-project-card").first();
-  const image = card.locator("img");
-  const restingFilter = await image.evaluate((element) => getComputedStyle(element).filter);
-  expect(await image.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity");
-  await card.hover();
-  const entering = await image.evaluate((element) => {
-    const transition = element.getAnimations()[0];
-    transition.pause();
-    transition.currentTime = 45;
-    return Number(getComputedStyle(element).opacity);
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`all settled thumbnails stay visually unchanged on hover and keyboard focus (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
+    for (const card of await page.locator(".portfolio-project-card").all()) {
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.locator("[data-image-state]")).toHaveAttribute("data-image-state", "loaded");
+      await expect.poll(() => card.locator(".portfolio-image-frame").evaluate(
+        (element) => getComputedStyle(element).opacity,
+      )).toBe("1");
+      await page.mouse.move(0, 0);
+      const image = card.locator("img");
+      const appearance = () => image.evaluate((element) => {
+        const css = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return {
+          opacity: css.opacity, filter: css.filter, transform: css.transform,
+          transitionDuration: css.transitionDuration, animations: element.getAnimations().length,
+          x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+        };
+      });
+      const resting = await appearance();
+      expect(resting.opacity).toBe("0.75");
+      expect(resting.filter).toContain("grayscale(1)");
+      expect(resting.filter).toContain("brightness(0.7)");
+      expect(resting.transform).toBe("none");
+      expect(resting.transitionDuration).toBe("0s");
+      expect(resting.animations).toBe(0);
+      await card.hover();
+      await page.waitForTimeout(250);
+      expect(await appearance()).toEqual(resting);
+      expect(await card.evaluate((element) => getComputedStyle(element).cursor)).toBe("pointer");
+      const label = page.locator(".portfolio-pointer-label");
+      if (reducedMotion === "reduce") {
+        await expect(label).not.toHaveAttribute("data-visible");
+      } else {
+        await expect(label).toHaveAttribute("data-visible", "");
+      }
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(250);
+      expect(await appearance()).toEqual(resting);
+      await page.keyboard.press("Tab");
+      await card.focus();
+      expect(await appearance()).toMatchObject({
+        opacity: resting.opacity, filter: resting.filter, transform: "none",
+        width: resting.width, height: resting.height,
+      });
+      expect(await card.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe("none");
+      await expect(label).not.toHaveAttribute("data-visible");
+    }
   });
-  expect(entering).toBeGreaterThan(0.75);
-  await page.mouse.move(0, 0);
-  // Inspect the reversal's first keyframe, not a wall-clock sample that may
-  // arrive after the whole 220ms transition on a loaded test worker.
-  const leavingFrom = await image.evaluate((element) =>
-    Number((element.getAnimations()[0].effect as KeyframeEffect).getKeyframes()[0].opacity),
-  );
-  expect(leavingFrom).toBeCloseTo(entering, 4);
-  await page.waitForTimeout(35);
-  await card.hover();
-  await expect.poll(() => image.evaluate((element) => getComputedStyle(element).opacity)).toBe("1");
-  expect(await image.evaluate((element) => getComputedStyle(element).filter)).toBe(restingFilter);
-  await page.mouse.move(0, 0);
-  await page.keyboard.press("Tab");
-  await card.focus();
-  await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
-  expect(await card.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe("none");
-});
+}
 
 async function holdPresentation(page: Page, attribute: string) {
   await page.addInitScript((name) => {
@@ -323,7 +345,7 @@ test("changing motion preference stops active hover and viewport translation imm
   await expect(page.locator(".portfolio-pointer-label")).toHaveAttribute("data-visible", "");
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await image.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
-  expect(await image.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity");
+  expect(await image.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0s");
   const zoom = page.locator(".portfolio-image-zoom").last();
   expect(await zoom.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
   const crop = page.locator(".portfolio-image-crop").last();

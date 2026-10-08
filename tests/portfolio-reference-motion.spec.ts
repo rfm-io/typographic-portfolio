@@ -60,6 +60,12 @@ test("follower trails only image links and stops on every lifecycle exit", async
   await expect(label).toHaveAttribute("data-visible", "");
   expect(await label.getAttribute("aria-hidden")).toBe("true");
   expect(await label.evaluate((element) => getComputedStyle(element).pointerEvents)).toBe("none");
+  expect(await label.evaluate((element) => {
+    const css = getComputedStyle(element);
+    return { background: css.backgroundColor, text: css.color, border: css.borderColor };
+  })).toEqual({
+    background: "rgb(206, 206, 206)", text: "rgb(34, 34, 34)", border: "rgb(80, 80, 80)",
+  });
   const first = await label.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
   await page.mouse.move(box.x + 140, box.y + 40);
   await page.waitForTimeout(40);

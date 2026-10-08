@@ -70,8 +70,6 @@ html { view-transition-name: none; }
 
   .portfolio-project-image {
     opacity: 0.75;
-    transition:
-      opacity 220ms var(--portfolio-ease-out);
   }
 
   .portfolio-image-root {
@@ -157,8 +155,8 @@ html { view-transition-name: none; }
     z-index: 60;
     pointer-events: none;
     padding: 6px 10px;
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
     border: 1px solid var(--border);
     opacity: 0;
     transition: opacity 150ms ease;
@@ -240,7 +238,6 @@ html { view-transition-name: none; }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .portfolio-project-card:hover .portfolio-project-image { opacity: 1; }
     .portfolio-tab:hover { opacity: 0.5; }
     .group:hover .motion-arrow-left {
       transform: translateX(-2px);
@@ -301,12 +298,6 @@ html { view-transition-name: none; }
     [data-intro-playing][data-intro-kind="image"],
     [data-route-playing][data-route-kind="image"] {
       animation: none;
-    }
-
-    .portfolio-project-image {
-      transition-duration: 120ms;
-      transition-property: opacity;
-      transform: none;
     }
 
     .portfolio-image-root[data-scroll-reveal="true"] .portfolio-image-crop,
