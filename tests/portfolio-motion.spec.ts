@@ -7,24 +7,25 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
   const projectCard = page.locator('a[href="/project/1"]').first();
   const image = projectCard.locator("img");
   expect(await image.evaluate((element) => getComputedStyle(element).transitionDuration))
-    .toBe("0.22s, 0.22s");
+    .toBe("0.22s");
   expect(await projectCard.evaluate((element) => getComputedStyle(element).transitionDuration))
     .toBe("0.1s");
   await projectCard.hover();
   await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform))
-    .not.toBe("none");
+    .toBe("none");
+  await expect(page.locator(".portfolio-pointer-label")).toHaveAttribute("data-visible", "");
 
   await page.goto("/project/2");
-  const story = page.locator(".case-study-story-enter");
+  const story = page.locator(".case-study-story");
   await expect(story).toHaveCount(1);
   expect(await story.evaluate((element) => getComputedStyle(element).animationName))
-    .toBe("case-study-story-enter");
+    .toBe("none");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await story.evaluate((element) => ({
     name: getComputedStyle(element).animationName,
     duration: getComputedStyle(element).animationDuration,
-  }))).toEqual({ name: "case-study-story-reduced-enter", duration: "0.12s" });
+  }))).toEqual({ name: "none", duration: "0s" });
 
   const nextLink = page.locator("aside").getByRole("link", { name: "Next →", exact: true });
   await nextLink.hover();
@@ -85,14 +86,22 @@ test("hover reverses from the current frame without changing filters; focus neve
   const card = page.locator(".portfolio-project-card").first();
   const image = card.locator("img");
   const restingFilter = await image.evaluate((element) => getComputedStyle(element).filter);
-  expect(await image.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity, transform");
+  expect(await image.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity");
   await card.hover();
-  await page.waitForTimeout(45);
-  const entering = await image.evaluate((element) => Number(getComputedStyle(element).opacity));
+  const entering = await image.evaluate((element) => {
+    const transition = element.getAnimations()[0];
+    transition.pause();
+    transition.currentTime = 45;
+    return Number(getComputedStyle(element).opacity);
+  });
   expect(entering).toBeGreaterThan(0.75);
   await page.mouse.move(0, 0);
-  const leaving = await image.evaluate((element) => Number(getComputedStyle(element).opacity));
-  expect(Math.abs(leaving - entering)).toBeLessThan(0.15);
+  // Inspect the reversal's first keyframe, not a wall-clock sample that may
+  // arrive after the whole 220ms transition on a loaded test worker.
+  const leavingFrom = await image.evaluate((element) =>
+    Number((element.getAnimations()[0].effect as KeyframeEffect).getKeyframes()[0].opacity),
+  );
+  expect(leavingFrom).toBeCloseTo(entering, 4);
   await page.waitForTimeout(35);
   await card.hover();
   await expect.poll(() => image.evaluate((element) => getComputedStyle(element).opacity)).toBe("1");
@@ -187,7 +196,7 @@ for (const native of [true, false]) {
       expect(style.transform).toBe("none");
       expect(style.rect).toBeLessThan(844);
     }
-    expect(await page.locator(".case-study-story-enter").evaluate((element) => element.getAnimations().length)).toBe(0);
+    expect(await page.locator(".case-study-story").evaluate((element) => element.getAnimations().length)).toBe(0);
     expect(await page.locator(".portfolio-image-reveal").first().evaluate((element) =>
       (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes().every((frame) => !("opacity" in frame)),
     )).toBe(true);
@@ -240,7 +249,7 @@ test("keyboard routes skip decoration and same-path/hash/modified clicks do not 
   await page.keyboard.press("Enter");
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator("[data-route-playing]")).toHaveCount(0);
-  expect(await page.locator(".case-study-story-enter").evaluate((element) => element.getAnimations().length)).toBe(0);
+  expect(await page.locator(".case-study-story").evaluate((element) => element.getAnimations().length)).toBe(0);
   await page.evaluate(() => history.replaceState(null, "", location.pathname));
   await page.getByRole("link", { name: "Back to top ↑", exact: true }).evaluate((element) => (element as HTMLElement).click());
   await expect(page.locator("[data-route-playing]")).toHaveCount(0);
@@ -311,7 +320,7 @@ test("changing motion preference stops active hover and viewport translation imm
   const card = page.locator(".portfolio-project-card").first();
   const image = card.locator("img");
   await card.hover();
-  await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform)).not.toBe("none");
+  await expect(page.locator(".portfolio-pointer-label")).toHaveAttribute("data-visible", "");
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await image.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
   expect(await image.evaluate((element) => getComputedStyle(element).transitionProperty)).toBe("opacity");

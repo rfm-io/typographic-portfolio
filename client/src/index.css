@@ -71,8 +71,7 @@ html { view-transition-name: none; }
   .portfolio-project-image {
     opacity: 0.75;
     transition:
-      opacity 220ms var(--portfolio-ease-out),
-      transform 220ms var(--portfolio-ease-out);
+      opacity 220ms var(--portfolio-ease-out);
   }
 
   .portfolio-image-root {
@@ -124,6 +123,47 @@ html { view-transition-name: none; }
   .portfolio-image-root[data-image-state="loaded"] .portfolio-image-frame {
     opacity: 1;
   }
+
+  /* Readiness supplies opacity, while the media wrapper alone owns unmasking.
+     No second opacity entrance behind the clip/scale. Errors stay uncovered. */
+  .portfolio-image-root[data-scroll-reveal="true"] .portfolio-image-frame {
+    transition: none;
+  }
+  .portfolio-image-root[data-image-state="error"] .portfolio-image-crop {
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .portfolio-image-root[data-image-state="error"] .portfolio-image-zoom {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-scroll-text][data-reveal-pending] {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  [data-scroll-playing] {
+    animation: portfolio-scroll-enter 650ms var(--portfolio-ease-focus) both;
+  }
+  @keyframes portfolio-scroll-enter {
+    from { opacity: 0; transform: translateY(10px); filter: blur(6px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  .portfolio-pointer-label {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    padding: 6px 10px;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .portfolio-pointer-label[data-visible] { opacity: 1; }
 
   .portfolio-image-frame > img {
     display: block;
@@ -221,12 +261,6 @@ html { view-transition-name: none; }
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .case-study-story-enter {
-      animation: case-study-story-enter 260ms var(--portfolio-ease-out);
-    }
-  }
-
   @keyframes mobile-tab-panel-enter {
     from {
       opacity: 0;
@@ -237,35 +271,23 @@ html { view-transition-name: none; }
     }
   }
 
-  @keyframes case-study-story-enter {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes case-study-story-reduced-enter {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .portfolio-project-card:hover .portfolio-project-image {
-      transform: scale(1.02);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    [data-scroll-text][data-reveal-pending],
+    [data-scroll-playing] {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      animation: none;
+    }
+    .portfolio-pointer-label { display: none; }
+    .portfolio-image-crop {
+      clip-path: none;
+      transition: opacity 120ms var(--portfolio-ease-out);
+    }
+    .portfolio-image-zoom {
+      transform: none;
+      transition: none;
+    }
     [data-intro-playing],
     [data-route-playing] {
       animation: portfolio-intro-reduced-enter 120ms var(--portfolio-ease-out) both;
@@ -294,10 +316,6 @@ html { view-transition-name: none; }
       opacity: 1;
     }
 
-    .portfolio-image-root[data-scroll-reveal="true"][data-revealed="false"] .portfolio-image-crop {
-      opacity: 0;
-    }
-
     .portfolio-image-root[data-scroll-reveal="true"] .portfolio-image-zoom,
     .portfolio-image-root[data-scroll-reveal="true"]:is([data-revealed="false"], [data-image-state="loading"]) .portfolio-image-zoom {
       transform: none;
@@ -312,9 +330,6 @@ html { view-transition-name: none; }
       transition: opacity 120ms var(--portfolio-ease-out);
     }
 
-    .case-study-story-enter {
-      animation: case-study-story-reduced-enter 120ms var(--portfolio-ease-out);
-    }
   }
 
   @keyframes portfolio-intro-reduced-enter {

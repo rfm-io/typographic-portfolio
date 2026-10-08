@@ -7,6 +7,8 @@ import PortfolioFooter from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
 import { usePortfolioPosition } from "@/hooks/use-portfolio-position";
 import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
+import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
+import ProjectPointerLabel from "@/components/ProjectPointerLabel";
 
 const projectCardImageClassName = "portfolio-project-image w-full h-full object-cover grayscale brightness-[.7]";
 
@@ -14,9 +16,11 @@ export default function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
   const { activeTab, selectTab } = usePortfolioPosition(rootRef);
   usePortfolioIntro(rootRef);
+  usePortfolioReveals(rootRef);
 
   return (
     <div ref={rootRef} id="portfolio-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+      <ProjectPointerLabel rootRef={rootRef} />
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <div className="flex gap-4">
@@ -72,10 +76,10 @@ export default function Home() {
             </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
-              <div data-intro-step="3" className="mb-2 md:mb-0">
+              <div data-scroll-text data-intro-step="3" className="mb-2 md:mb-0">
                 <Link href="/project/1" className="uppercase hover:underline hover:opacity-50">1. Sony Ci Workflow</Link>
               </div>
-              <div data-intro-step="3">
+              <div data-scroll-text data-intro-step="3">
                 <p className="mb-4">
                   <em>Designing a Seamless VFX Workflow for Film Production</em>
                 </p>
@@ -97,15 +101,14 @@ export default function Home() {
                   src={project1} 
                   alt="Second Project" 
                   className={projectCardImageClassName}
-                  reveal
                 />
             </Link>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
-              <div data-route-step="1" className="mb-2 md:mb-0">
+              <div data-scroll-text data-route-step="1" className="mb-2 md:mb-0">
                 <Link href="/project/2" className="hover:underline hover:opacity-50">2. Second Project</Link>
               </div>
-              <div data-route-step="2">
+              <div data-scroll-text data-route-step="2">
                 <p className="mb-4">
                   <em>Vestibulum Euismod Ultrices, Congue
                   Suspendisse Aenean Lectus (2024)
@@ -128,17 +131,16 @@ export default function Home() {
                 src={project3}
                 alt="Third project placeholder"
                 className={projectCardImageClassName}
-                reveal
               />
             </Link>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
-              <div data-route-step="1" className="mb-2 md:mb-0">
+              <div data-scroll-text data-route-step="1" className="mb-2 md:mb-0">
                 <Link href="/project/3" className="hover:underline hover:opacity-50">
                   3. New Project
                 </Link>
               </div>
-              <div data-route-step="2">
+              <div data-scroll-text data-route-step="2">
                 <p className="mb-4">
                   <em>Case study in progress</em>
                 </p>

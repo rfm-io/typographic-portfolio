@@ -29,11 +29,11 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
 
   await page.setViewportSize({ width: 1280, height: 844 });
   await page.goto("/project/2");
-  const story = page.locator(".case-study-story-enter");
+  const story = page.locator(".case-study-story");
   expect(await story.evaluate((element) => ({
     name: getComputedStyle(element).animationName,
     duration: getComputedStyle(element).animationDuration,
-  }))).toEqual({ name: "case-study-story-reduced-enter", duration: "0.12s" });
+  }))).toEqual({ name: "none", duration: "0s" });
 
   const previous = page.locator('aside nav[aria-label="Project navigation"]')
     .getByRole("link", { name: "← Previous", exact: true });
@@ -44,17 +44,17 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/project/2");
-  const standardStory = page.locator(".case-study-story-enter");
+  const standardStory = page.locator(".case-study-story");
   expect(await standardStory.evaluate((element) => ({
     name: getComputedStyle(element).animationName,
     duration: getComputedStyle(element).animationDuration,
     delay: getComputedStyle(element).animationDelay,
     easing: getComputedStyle(element).animationTimingFunction,
   }))).toEqual({
-    name: "case-study-story-enter",
-    duration: "0.26s",
+    name: "none",
+    duration: "0s",
     delay: "0s",
-    easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+    easing: "ease",
   });
 
   const standardPrevious = page.locator('aside nav[aria-label="Project navigation"]')

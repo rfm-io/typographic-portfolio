@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { observePortfolioReveal } from "@/lib/portfolio-reveal";
 
 type PortfolioImageProps = {
   src: string;
@@ -9,20 +10,6 @@ type PortfolioImageProps = {
 };
 
 type ImageState = "loading" | "loaded" | "error";
-
-function isVisibleInLayout(element: HTMLElement): boolean {
-  if (element.getClientRects().length === 0) return false;
-
-  let current: HTMLElement | null = element;
-  while (current) {
-    const style = window.getComputedStyle(current);
-    if (style.display === "none" || style.visibility === "hidden") return false;
-    current = current.parentElement;
-  }
-
-  const rect = element.getBoundingClientRect();
-  return rect.width > 0 && rect.height > 0;
-}
 
 export default function PortfolioImage({
   src,
@@ -87,86 +74,37 @@ export default function PortfolioImage({
       return;
     }
 
-    let observer: IntersectionObserver | undefined;
-    let resizeObserver: ResizeObserver | undefined;
-    let classified = false;
-    let cancelled = false;
-    let complete = false;
-
-    const revealNow = () => {
-      if (cancelled) return;
-      complete = true;
-      setRevealed(true);
-      observer?.disconnect();
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", resize);
-    };
-
-    const checkVisibility = () => {
-      if (cancelled || !root.isConnected || !isVisibleInLayout(root)) return;
-
-      const rect = root.getBoundingClientRect();
-      if (!classified) {
-        classified = true;
-        if (rect.top < window.innerHeight) {
-          // Restored positions and newly shown mobile panes are already visible:
-          // don't replay a scroll entrance or compete with route/intro focus.
-          revealNow();
-          return;
-        }
-        setScrollReveal(true);
-        setRevealed(false);
-      }
-      const bottomInset = matchMedia("(max-width: 767px)").matches ? 56 : 0;
-      const viewportHeight = Math.max(1, window.innerHeight - bottomInset);
-      const visibleHeight = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0));
-      // Tall images use the available viewport budget so they can't wait for
-      // an impossible 60% intersection. Fast scrolls past a target reveal it too.
-      if (rect.bottom <= 0 || visibleHeight >= Math.min(rect.height, viewportHeight) * 0.6) {
-        revealNow();
-      }
-    };
-
-    const observe = () => {
-      if (cancelled) return;
-      observer?.disconnect();
-      const height = root.getBoundingClientRect().height;
-      const viewportHeight = Math.max(1, innerHeight - (matchMedia("(max-width: 767px)").matches ? 56 : 0));
-      const threshold = height > 0 ? 0.6 * Math.min(height, viewportHeight) / height : 0.6;
-      observer = new IntersectionObserver(checkVisibility, {
-        threshold: [0, threshold, 1],
-        rootMargin: `0px 0px -${innerHeight - viewportHeight}px 0px`,
-      });
-      observer.observe(root);
-      checkVisibility();
-    };
-
     setRevealed(true);
     setScrollReveal(false);
-
-    if (!("IntersectionObserver" in window)) {
-      // Without IntersectionObserver, keep content visible rather than hiding it.
-      return;
+    const cleanup = observePortfolioReveal(root, true, () => {
+      setScrollReveal(true);
+      setRevealed(true);
+    }, () => {
+      setScrollReveal(false);
+      setRevealed(true);
+    });
+    if (root.hasAttribute("data-reveal-pending")) {
+      setScrollReveal(true);
+      setRevealed(false);
     }
-    // Recompute the adaptive threshold after viewport or image-box resizing,
-    // including a Work pane becoming visible. Stop once the entrance is claimed.
-    function resize() {
-      if (!complete) observe();
-    }
-    observe();
-    if (!complete) {
-      resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : undefined;
-      resizeObserver?.observe(root);
-      window.addEventListener("resize", resize);
-    }
-
-    return () => {
-      cancelled = true;
-      observer?.disconnect();
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", resize);
+    const settle = () => {
+      setRevealed(true);
+      setScrollReveal(false);
     };
-  }, [reveal]);
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    preference.addEventListener("change", settle);
+    window.addEventListener("keydown", settle, true);
+    window.addEventListener("hashchange", settle);
+    const link = root.closest("a");
+    link?.addEventListener("focusin", settle);
+    return () => {
+      cleanup();
+      preference.removeEventListener("change", settle);
+      window.removeEventListener("keydown", settle, true);
+      window.removeEventListener("hashchange", settle);
+      link?.removeEventListener("focusin", settle);
+    };
+  }, [reveal, src]);
 
   return (
     <span
@@ -193,6 +131,7 @@ export default function PortfolioImage({
                 className={className}
                 loading={priority ? "eager" : "lazy"}
                 fetchPriority={priority ? "high" : "auto"}
+                decoding="async"
               />
             </span>
           </span>

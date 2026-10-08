@@ -43,11 +43,11 @@ Route changes may use a separate quiet departure and incoming focus, not the bio
 
 **How to apply (route presentation):** Treat route presentation as a separate ownership path, replacing whole-story entrance rather than stacking it. Restore browsing positions before choosing visible targets; decoding remains the sole image-opacity owner.
 
-Images encountered while scrolling should wait until most of their placeholder is visible, uncover from the bottom, and zoom out as they appear.
+Only real case-study body media gets the bottom-up mask and subtle zoom-out. Homepage project summaries use one-time text reveals; thumbnails keep local readiness feedback without scroll clipping.
 
-**Why (scroll imagery):** The user explicitly requested the missing image-scroll behavior from https://www.ericsin.com/, expanding the earlier motion scope that had excluded its clipping and zoom effects.
+**Why (scroll imagery):** The user approved adopting reference sections 1–7 only where actual portfolio content matches. The integration contract supersedes the earlier "most of the placeholder" trigger and limits body-media treatment to real story images, not homepage thumbnails or placeholder boxes.
 
-**How to apply (scroll imagery):** Match the reference's coupled bottom-up mask and restrained zoom-out. Keep this separate from first-visit/route focus, image decoding, and pointer hover; don't change the layout or replay it when restoring a browsing position. Use opacity-only feedback for reduced motion.
+**How to apply (scroll imagery):** Match the reference's coupled bottom-up mask and restrained zoom-out, gated by encounter and decoding. Use the story's 8% visibility with an 80px inset and the homepage's 10% text trigger, adapting the visibility budget for tall targets and short viewports. Keep presentation, image readiness and pointer feedback separate; never hide restored reading content or add absent UI merely to copy the reference. Reduced motion keeps content immediately available.
 
 For mobile section switching, animate only the incoming pane and hide the outgoing pane immediately.
 

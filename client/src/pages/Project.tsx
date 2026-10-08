@@ -8,6 +8,7 @@ import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/comp
 import PortfolioImage from "@/components/PortfolioImage";
 import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
 import { restoreProjectPosition } from "@/hooks/use-portfolio-route";
+import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
 
 const caseStudies = {
   "1": {
@@ -76,7 +77,7 @@ function PlaceholderCaseStudy() {
   return (
     <div className="border-t border-border pt-4">
       <div className="space-y-12">
-          <div>
+           <div data-scroll-text>
              <h3 data-route-step="1" className="uppercase tracking-wide mb-6">OVERVIEW</h3>
              <p data-route-step="2">
               <em>This case study is a placeholder for a future project.</em>
@@ -86,14 +87,14 @@ function PlaceholderCaseStudy() {
             </p>
           </div>
 
-          <div>
+           <div data-scroll-text>
             <h3 className="uppercase tracking-wide mb-6">THE CHALLENGE</h3>
             <p className="text-muted">
               Describe the product, business, or user challenge that shaped the work.
             </p>
           </div>
 
-          <div>
+           <div data-scroll-text>
             <h3 className="uppercase tracking-wide mb-6">APPROACH & OUTCOME</h3>
             <p className="text-muted">
               Document the process, decisions, collaboration, and measurable result when this project is ready to publish.
@@ -122,6 +123,7 @@ export default function Project() {
     restoreProjectPosition(`/project/${projectId}`);
   }, [projectId]);
   usePortfolioIntro(rootRef, projectId);
+  usePortfolioReveals(rootRef, projectId);
   const isSony = projectId === "1";
   const projectIndex = projectIds.indexOf(projectId);
   const previousId = projectIndex > 0 ? projectIds[projectIndex - 1] : undefined;
@@ -183,7 +185,7 @@ export default function Project() {
           </span>
         </div>
         
-        <div key={projectId} className="case-study-story-enter p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
+        <div key={projectId} className="case-study-story p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
           {/* Header Image */}
           <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <PortfolioImage
@@ -200,7 +202,7 @@ export default function Project() {
           <div className="border-t border-border pt-4 text-left">
               <div className="space-y-12">
                 {/* Introduction */}
-                <div>
+                <div data-scroll-text>
                   <h3 data-intro-step="3" className="uppercase tracking-wide mb-6">OVERVIEW</h3>
                   <div data-intro-step="3" className="space-y-6">
                     <p>
@@ -216,7 +218,7 @@ export default function Project() {
                 </div>
 
                 {/* The Problem */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">THE PROBLEM</h3>
                   <div className="space-y-6">
                     <p>
@@ -238,7 +240,7 @@ export default function Project() {
                 </div>
 
                 {/* My Role */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">MY ROLE & ENGAGEMENT</h3>
                   <div className="space-y-6">
                     <p>
@@ -257,7 +259,7 @@ export default function Project() {
                 </div>
 
                 {/* Design Challenges */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">DESIGN CHALLENGES</h3>
                   <div className="space-y-6">
                     <p>
@@ -276,7 +278,7 @@ export default function Project() {
                 </div>
 
                 {/* Understanding the Domain */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">UNDERSTANDING THE DOMAIN</h3>
                   <div className="space-y-6">
                     <p>
@@ -295,7 +297,7 @@ export default function Project() {
                 </div>
 
                 {/* What I Designed */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">WHAT I DESIGNED</h3>
                   <div className="space-y-6">
                     <p>
@@ -318,7 +320,7 @@ export default function Project() {
                 </div>
 
                 {/* Design Principles I Followed */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">DESIGN PRINCIPLES I FOLLOWED</h3>
                   <div className="space-y-6">
                     <ul className="list-disc pl-4 space-y-2 text-muted">
@@ -330,7 +332,7 @@ export default function Project() {
                 </div>
 
                 {/* Outcome & Impact */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">OUTCOME & IMPACT</h3>
                   <div className="space-y-6">
                     <p>
@@ -351,7 +353,7 @@ export default function Project() {
                 </div>
 
                 {/* Reflection */}
-                <div>
+                <div data-scroll-text>
                   <h3 className="uppercase tracking-wide mb-6">REFLECTION</h3>
                   <div className="space-y-6">
                     <p>

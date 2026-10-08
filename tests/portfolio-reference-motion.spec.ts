@@ -1,0 +1,178 @@
+import { expect, test } from "@playwright/test";
+
+for (const width of [1280, 390]) {
+  test(`summary and story reveals are one-time and geometry stays stable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 600 });
+    await page.goto("/");
+    const summary = page.locator("[data-scroll-text]").last();
+    await expect(summary).toHaveAttribute("data-reveal-pending", "");
+    await summary.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      window.scrollTo(0, scrollY + rect.top - innerHeight + 56 + rect.height * 0.2);
+    });
+    await expect(summary).not.toHaveAttribute("data-reveal-pending");
+    await expect.poll(() => summary.evaluate((element) => getComputedStyle(element).opacity)).toBe("1");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await summary.scrollIntoViewIfNeeded();
+    expect(await summary.evaluate((element) => element.getAnimations().length)).toBe(0);
+    await page.goto("/project/1");
+    const section = page.locator("[data-scroll-text]").filter({ has: page.getByRole("heading", { name: "DESIGN CHALLENGES", exact: true }) });
+    await expect(section).toHaveAttribute("data-reveal-pending", "");
+    // Small incremental scrolling preserves the presentation budget, unlike a
+    // fast reading jump which deliberately settles decorations.
+    await section.evaluate(async (element) => {
+      const destination = Math.ceil(scrollY + element.getBoundingClientRect().top - innerHeight + 240);
+      for (let step = 0; step < 200 && scrollY < destination; step++) {
+        window.scrollTo(0, Math.min(destination, scrollY + 120));
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      }
+    });
+    await expect(section).toHaveAttribute("data-scroll-playing", "");
+    const geometry = await section.evaluate((element) => {
+      const animation = element.getAnimations()[0];
+      animation.pause();
+      const duration = animation.effect!.getTiming().duration;
+      const frames = (animation.effect as KeyframeEffect).getKeyframes();
+      const parent = element.parentElement!.getBoundingClientRect();
+      animation.currentTime = 0;
+      const startHeight = element.getBoundingClientRect().height;
+      animation.finish();
+      return { duration, frames, startHeight, endHeight: element.getBoundingClientRect().height,
+        parentHeight: parent.height, finalParentHeight: element.parentElement!.getBoundingClientRect().height };
+    });
+    expect(geometry.duration).toBe(650);
+    expect(geometry.frames[0]).toMatchObject({ opacity: "0", transform: "translateY(10px)", filter: "blur(6px)" });
+    expect(geometry.startHeight).toBe(geometry.endHeight);
+    expect(geometry.parentHeight).toBe(geometry.finalParentHeight);
+    await expect(section).not.toHaveAttribute("data-scroll-playing");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await section.scrollIntoViewIfNeeded();
+    expect(await section.evaluate((element) => element.getAnimations().length)).toBe(0);
+  });
+}
+
+test("follower trails only image links and stops on every lifecycle exit", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator(".portfolio-project-card").first();
+  const label = page.locator(".portfolio-pointer-label");
+  const box = (await card.boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + 40);
+  await expect(label).toHaveAttribute("data-visible", "");
+  expect(await label.getAttribute("aria-hidden")).toBe("true");
+  expect(await label.evaluate((element) => getComputedStyle(element).pointerEvents)).toBe("none");
+  const first = await label.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
+  await page.mouse.move(box.x + 140, box.y + 40);
+  await page.waitForTimeout(40);
+  const second = await label.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
+  expect(second).toBeGreaterThan(first);
+  expect(second).toBeLessThan(box.x + 156);
+  await page.mouse.move(0, 0);
+  await expect(label).not.toHaveAttribute("data-visible");
+  const stopped = await label.getAttribute("style");
+  await page.waitForTimeout(180);
+  expect(await label.getAttribute("style")).toBe(stopped);
+  await card.hover();
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(label).not.toHaveAttribute("data-visible");
+  await card.hover();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(label).not.toHaveAttribute("data-visible");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.mouse.move(0, 0);
+  await card.focus();
+  await page.keyboard.press("Tab");
+  await card.focus();
+  await expect(label).not.toHaveAttribute("data-visible");
+  await page.mouse.move(0, 0);
+  await card.hover();
+  await card.click();
+  await expect(page.locator(".portfolio-pointer-label")).toHaveCount(0);
+});
+
+test("keyboard, focused fragments, and preference changes make pending reading content available", async ({ page }) => {
+  await page.goto("/project/1");
+  const section = page.locator("[data-scroll-text]").last();
+  await expect(section).toHaveAttribute("data-reveal-pending", "");
+  await section.evaluate((element) => {
+    element.id = "reflection";
+    location.hash = "reflection";
+  });
+  await expect(section).not.toHaveAttribute("data-reveal-pending");
+  expect(await section.evaluate((element) => getComputedStyle(element).filter)).toBe("none");
+  await page.goto("/project/1");
+  await expect(page.locator("[data-reveal-pending]").first()).toBeAttached();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("[data-reveal-pending], [data-scroll-playing]")).toHaveCount(0);
+  await page.reload();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("[data-reveal-pending], [data-scroll-playing]")).toHaveCount(0);
+  expect(await page.locator(".portfolio-image-crop, .portfolio-image-zoom").evaluateAll((elements) =>
+    elements.every((element) => {
+      const css = getComputedStyle(element);
+      return css.clipPath === "none" && css.transform === "none";
+    }),
+  )).toBe(true);
+});
+
+test("missing intersection and native transition APIs never hide story content", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).IntersectionObserver = undefined;
+    (document as any).startViewTransition = undefined;
+  });
+  await page.goto("/");
+  await page.locator(".portfolio-project-card").first().click();
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("[data-reveal-pending]")).toHaveCount(0);
+  await expect(page.locator('[data-scroll-reveal="true"]')).toHaveCount(0);
+  await page.locator("[data-scroll-text]").last().scrollIntoViewIfNeeded();
+  expect(await page.locator("[data-scroll-text]").last().evaluate((element) => getComputedStyle(element).opacity)).toBe("1");
+});
+
+test("failed body media stays uncovered; heroes and thumbnail surfaces have no scroll mask", async ({ page }) => {
+  await page.route("**/project-1.png", (route) => route.abort());
+  await page.goto("/project/1");
+  const body = page.locator("main [data-image-state]").nth(1);
+  await expect(body).toHaveAttribute("data-image-state", "error");
+  await expect(body.getByRole("status")).toHaveText("Image unavailable");
+  expect(await body.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).clipPath)).toBe("none");
+  const hero = page.locator("main [data-image-state]").first();
+  await expect(hero).toHaveAttribute("data-scroll-reveal", "false");
+  await expect(hero.locator("img")).toHaveAttribute("decoding", "async");
+  await expect(hero.locator("img")).toHaveAttribute("fetchpriority", "high");
+  await page.goto("/");
+  await expect(page.locator('[data-scroll-reveal="true"]')).toHaveCount(0);
+  expect(await page.locator(".portfolio-project-card img").evaluateAll((images) => images.every((image) => (image as HTMLImageElement).decoding === "async"))).toBe(true);
+});
+
+for (const rate of [1, 0.25]) {
+  for (const width of [1280, 390]) {
+    test(`record coordinated story reveal at ${rate}x and ${width}px`, async ({ browser }, testInfo) => {
+      const context = await browser.newContext({
+        viewport: { width, height: 844 },
+        baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5000",
+        recordVideo: { dir: testInfo.outputPath("recordings"), size: { width, height: 844 } },
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto("/project/1");
+        const media = page.locator("main [data-image-state]").nth(1);
+        await media.scrollIntoViewIfNeeded();
+        await expect(media).toHaveAttribute("data-image-state", "loaded");
+        await media.evaluate((element, playback) => {
+          for (const animation of element.getAnimations({ subtree: true })) {
+            animation.currentTime = 0;
+            animation.updatePlaybackRate(playback);
+          }
+        }, rate);
+        const before = await media.boundingBox();
+        await page.screenshot({ path: testInfo.outputPath("start.png") });
+        await page.waitForTimeout(450 / rate);
+        await page.screenshot({ path: testInfo.outputPath("middle.png") });
+        await page.waitForTimeout(500 / rate);
+        await page.screenshot({ path: testInfo.outputPath("end.png") });
+        expect(await media.boundingBox()).toEqual(before);
+        expect(await media.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
+      } finally { await context.close(); }
+    });
+  }
+}

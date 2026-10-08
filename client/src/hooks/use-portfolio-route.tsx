@@ -63,7 +63,7 @@ export function PortfolioRoutes({ children }: { children: ReactNode }) {
         }
       };
       const outgoing = routePresentation.active && !keyboard && !preference.matches
-        ? Array.from(document.querySelectorAll<HTMLElement>("[data-intro-step], [data-route-step]")).filter(visibleTarget)
+        ? Array.from(document.querySelectorAll<HTMLElement>("[data-intro-step], [data-route-step], [data-scroll-text]:not([data-intro-step], [data-route-step]):not(:has([data-intro-step], [data-route-step]))")).filter(visibleTarget)
         : [];
       const start = (document as Document & {
         startViewTransition?: (update: () => void) => typeof transition;

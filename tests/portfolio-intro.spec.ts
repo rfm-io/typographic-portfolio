@@ -116,7 +116,7 @@ test("route navigation, returning home, and reloading do not replay the introduc
   await page.locator('a.portfolio-project-card[href="/project/1"]').click();
   await expect(page).toHaveURL(/\/project\/1$/);
   await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
-  expect(await page.locator(".case-study-story-enter").evaluate(
+  expect(await page.locator(".case-study-story").evaluate(
     (element) => element.getAnimations().length,
   )).toBe(0);
   await expect(page.locator("[data-route-playing]").first()).toBeAttached();
@@ -132,14 +132,14 @@ test("a direct case-study visit uses one entrance rather than compounded story m
   await holdIntro(page);
   await page.goto("/project/1");
   await expect(page.locator('h1[data-intro-playing]')).toBeAttached();
-  expect(await page.locator(".case-study-story-enter").evaluate(
+  expect(await page.locator(".case-study-story").evaluate(
     (element) => element.getAnimations().length,
   )).toBe(0);
   await finishIntro(page);
   await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).click();
   await expect(page).toHaveURL(/\/project\/2$/);
   await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
-  expect(await page.locator(".case-study-story-enter").evaluate(
+  expect(await page.locator(".case-study-story").evaluate(
     (element) => element.getAnimations().length,
   )).toBe(0);
   await expect(page.locator("[data-route-playing]").first()).toBeAttached();

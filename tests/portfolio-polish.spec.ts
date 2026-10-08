@@ -38,26 +38,26 @@ test("images reserve space while loading and fade in after decoding", async ({ p
 });
 
 for (const width of [1280, 390]) {
-  test(`scroll images wait for most of the placeholder, then uncover upward while zooming out at ${width}px`, async ({ page }) => {
+  test(`story images uncover upward while zooming out once at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("/");
-    const root = page.locator('a.portfolio-project-card[href="/project/3"] [data-image-state]');
+    await page.goto("/project/1");
+    const root = page.locator("main [data-image-state]").nth(1);
     await expect(root).toHaveAttribute("data-revealed", "false");
     const moveTo = async (fraction: number) => {
       await root.evaluate((element, amount) => {
         const rect = element.getBoundingClientRect();
-        const available = innerHeight - (innerWidth < 768 ? 56 : 0);
-        window.scrollTo(0, scrollY + rect.top - available + Math.min(rect.height, available) * amount);
+        const available = innerHeight - (innerWidth < 768 ? 56 : 0) - 160;
+        window.scrollTo(0, scrollY + rect.top - innerHeight + (innerWidth < 768 ? 56 : 0) + 80 + Math.min(rect.height, available) * amount);
       }, fraction);
     };
-    await moveTo(0.4);
+    await moveTo(0.03);
     await page.waitForTimeout(150);
     await expect(root).toHaveAttribute("data-revealed", "false");
     expect(await root.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).clipPath))
       .toBe("inset(100% 0px 0px)");
     expect(await root.locator(".portfolio-image-zoom").evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).a))
       .toBeCloseTo(1.06, 3);
-    await moveTo(0.65);
+    await moveTo(0.12);
     await expect(root).toHaveAttribute("data-revealed", "true");
     await expect(root).toHaveAttribute("data-image-state", "loaded");
     const frames = await root.evaluate((element) => {
@@ -89,7 +89,7 @@ for (const width of [1280, 390]) {
     expect(frames.samples[1].scale).toBeCloseTo(1.03, 3);
     expect(frames.samples[2]).toEqual({ clip: 0, scale: 1, opacity: "1" });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await moveTo(0.4);
+    await moveTo(0.12);
     await page.waitForTimeout(100);
     expect(await root.locator(".portfolio-image-crop").evaluate((element) => element.getAnimations().length)).toBe(0);
     await expect(root).toHaveAttribute("data-revealed", "true");
@@ -99,26 +99,26 @@ for (const width of [1280, 390]) {
 test("late scroll images start the mask and zoom together after decoding, without delaying text or layout", async ({ page }) => {
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });
-  await page.route("**/project-3.png", async (route) => {
+  await page.route("**/project-1.png", async (route) => {
     await gate;
     await route.continue();
   });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  const card = page.locator('a.portfolio-project-card[href="/project/3"]');
-  const root = card.locator("[data-image-state]");
+  await page.goto("/project/1", { waitUntil: "domcontentloaded" });
+  const card = page.locator("main [data-image-state]").nth(1);
+  const root = card;
   const before = (await card.boundingBox())!;
   await card.scrollIntoViewIfNeeded();
   await expect(root).toHaveAttribute("data-revealed", "true");
   await expect(root).toHaveAttribute("data-image-state", "loading");
   expect(await root.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).clipPath))
     .toBe("inset(100% 0px 0px)");
-  await expect(page.getByText("Case study in progress", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "MY ROLE & ENGAGEMENT", exact: true })).toBeVisible();
   release();
   await expect(root).toHaveAttribute("data-image-state", "loaded");
   expect((await card.boundingBox())!.height).toBeCloseTo(before.height, 1);
   expect(await root.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.9s");
   expect(await root.locator(".portfolio-image-zoom").evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.9s");
-  expect(await root.locator(".portfolio-image-frame").evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.24s");
+  expect(await root.locator(".portfolio-image-frame").evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0s");
 });
 
 test("images taller than the viewport still reveal; changing preference removes an active mask and zoom", async ({ page }) => {
@@ -199,9 +199,9 @@ test("mobile panes remember Work and the independently scrolled CV", async ({ pa
 test("below-the-fold images reveal once and reading text is never hidden", async ({ page }) => {
   await page.goto("/");
   const lastImage = page.locator('a.portfolio-project-card[href="/project/3"] [data-image-state]');
-  await expect(lastImage).toHaveAttribute("data-revealed", "false");
+  await expect(lastImage).toHaveAttribute("data-revealed", "true");
   expect(await lastImage.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).clipPath))
-    .toBe("inset(100% 0px 0px)");
+    .toBe("inset(0px)");
   await page.locator('a.portfolio-project-card[href="/project/3"]').scrollIntoViewIfNeeded();
   await expect(lastImage).toHaveAttribute("data-revealed", "true");
   await expect(lastImage).toHaveAttribute("data-image-state", "loaded");
@@ -213,9 +213,9 @@ test("below-the-fold images reveal once and reading text is never hidden", async
       easing: style.transitionTimingFunction,
     };
   })).toEqual({
-    duration: "0.9s",
+    duration: "0s",
     delay: "0s",
-    easing: "cubic-bezier(0.76, 0, 0.24, 1)",
+    easing: "ease",
   });
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(lastImage).toHaveAttribute("data-revealed", "true");
