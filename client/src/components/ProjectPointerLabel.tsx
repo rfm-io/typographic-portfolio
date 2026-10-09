@@ -19,10 +19,15 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       delete label.dataset.visible;
     };
     const tick = () => {
+      frame = 0;
       x += (targetX - x) * 0.1;
       y += (targetY - y) * 0.1;
+      const settled = Math.abs(targetX - x) < 0.1 && Math.abs(targetY - y) < 0.1;
+      if (settled) {
+        x = targetX; y = targetY;
+      }
       label.style.transform = `translate3d(${Math.max(8, Math.min(x, maxX))}px, ${Math.max(8, Math.min(y, maxY))}px, 0)`;
-      frame = requestAnimationFrame(tick);
+      if (!settled) frame = requestAnimationFrame(tick);
     };
     const move = (event: PointerEvent) => {
       const link = event.target instanceof Element ? event.target.closest(".portfolio-project-card") : null;
@@ -31,7 +36,10 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       }
       targetX = event.clientX + 16;
       targetY = event.clientY + 16;
-      if (active === link) return;
+      if (active === link) {
+        if (!frame) frame = requestAnimationFrame(tick);
+        return;
+      }
       stop();
       active = link;
       const bounds = label.getBoundingClientRect();
