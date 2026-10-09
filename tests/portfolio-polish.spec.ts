@@ -165,7 +165,7 @@ for (const width of [1280, 390]) {
       await page.getByRole("link", { name: "← BACK", exact: true }).click();
       await expect(page.getByRole("button", { name: "WORK", exact: true })).toHaveClass(/underline/);
     } else {
-      await page.getByRole("main").getByRole("link", { name: "Portfolio", exact: true }).click();
+      await page.getByRole("main").getByRole("link", { name: "WORK", exact: true }).click();
     }
     await expect(page).toHaveURL(/\/$/);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeCloseTo(savedY, 0);
@@ -233,7 +233,8 @@ test("cached images and changing project image sources settle into a loaded stat
   const hero = page.locator("main [data-image-state]").first();
   await expect(hero).toHaveAttribute("data-image-state", "loaded");
   await expect(hero.locator("img")).toHaveAttribute("alt", "Ci Workflow project illustration");
-  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("main").getByRole("link", { name: "Next →", exact: true }).click();
   await expect(hero).toHaveAttribute("data-image-state", "loaded");
   await expect(hero.locator("img")).toHaveAttribute("alt", "Second project placeholder");
 });

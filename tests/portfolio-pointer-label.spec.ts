@@ -110,7 +110,7 @@ test("follower stays on the image instead of covering clickable project copy", a
 test("rapid movement shares one frame and follows the latest target without changing clipping", async ({ page }) => {
   await prepare(page);
   await move(page, 400, 200);
-  await page.locator(".portfolio-project-card").first().evaluate((card) => {
+  await page.locator(".portfolio-project-thumbnail").first().evaluate((card) => {
     for (const [x, y] of [[500, 220], [600, 250], [450, 300]]) {
       card.dispatchEvent(new PointerEvent("pointermove", {
         bubbles: true, pointerType: "mouse", clientX: x, clientY: y,

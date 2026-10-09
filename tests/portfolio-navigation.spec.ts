@@ -139,7 +139,7 @@ test("portfolio links and project navigation keep working", async ({ page }) => 
   await expect(page).toHaveURL(new RegExp(`${projectRoutes.first}$`));
   await expectHealthyNavigation(page);
 
-  await page.getByRole("link", { name: "Portfolio", exact: true }).click();
+  await page.getByRole("main").getByRole("link", { name: "WORK", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expectHealthyNavigation(page);
 
@@ -227,6 +227,9 @@ test("mobile portfolio tabs keep the project links accessible", async ({ page })
   ).toBeVisible();
   await expect(page.getByText("Education", { exact: true })).toBeHidden();
   await expectHealthyNavigation(page);
+
+  await page.getByText("Sony Pictures needed to transform", { exact: false }).click();
+  await expect(page).toHaveURL(new RegExp(`${projectRoutes.first}$`));
 
   expect(browserErrors, browserErrors.join("\n")).toEqual([]);
 });
