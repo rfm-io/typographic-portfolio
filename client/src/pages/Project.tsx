@@ -134,7 +134,7 @@ export default function Project() {
       <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
         <span className="uppercase tracking-wide">
           <Link href="/">Portfolio</Link>
-          {" / CASE STUDY: "}{project.label}
+          {" / "}{project.label}
         </span>
       </div>
       {/* Mobile Navigation (Sticky Bottom) */}
@@ -176,7 +176,7 @@ export default function Project() {
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">
             <Link href="/">Portfolio</Link>
-            {" / CASE STUDY: "}{project.label}
+            {" / "}{project.label}
           </span>
         </div>
         

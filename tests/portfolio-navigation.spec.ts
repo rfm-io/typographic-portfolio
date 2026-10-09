@@ -10,19 +10,19 @@ const directProjectVisits = [
   {
     name: "the first case study",
     route: projectRoutes.first,
-    breadcrumb: "CASE STUDY: SONY CI WORKFLOW",
+    breadcrumb: "Sony Ci Workflow",
     title: "Designing a Seamless VFX Workflow for Film Production",
   },
   {
     name: "the second case study",
     route: projectRoutes.second,
-    breadcrumb: "CASE STUDY: SECOND PROJECT",
+    breadcrumb: "Second Project",
     title: "Second Project",
   },
   {
     name: "the third case study",
     route: projectRoutes.third,
-    breadcrumb: "CASE STUDY: NEW PROJECT",
+    breadcrumb: "New Project",
     title: "New Project",
   },
 ] as const;
@@ -53,6 +53,11 @@ for (const { name, route, breadcrumb, title } of directProjectVisits) {
     await page.goto(route);
     await expect(page).toHaveURL(new RegExp(`${route}$`));
     await expect(page.getByRole("main").getByText(breadcrumb, { exact: false })).toBeVisible();
+    const breadcrumbs = page.locator("#project-top > div:first-child span, main > div:first-child span");
+    await expect(breadcrumbs).toHaveCount(2);
+    for (const breadcrumbElement of await breadcrumbs.all()) {
+      await expect(breadcrumbElement).not.toContainText("CASE STUDY:");
+    }
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     const colors = await page.locator("aside").evaluate((aside) => ({
       aside: getComputedStyle(aside).backgroundColor,
