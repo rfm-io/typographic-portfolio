@@ -152,7 +152,6 @@ export default function Project() {
       <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:flex md:flex-col md:overflow-hidden bg-background">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center justify-between gap-4 shrink-0">
           <Link href="/" className="uppercase tracking-wide">Roque Montez</Link>
-          <Link href="/about" className="uppercase tracking-wide">About</Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
           <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
