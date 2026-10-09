@@ -140,7 +140,6 @@ export default function Project() {
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
         <Link href="/">← BACK</Link>
-        <Link href="/about" className="uppercase">About</Link>
         <a
           href={CONTACT_HREF}
           aria-label="Contact Roque Montez by email"

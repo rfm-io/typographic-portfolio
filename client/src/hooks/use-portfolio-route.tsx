@@ -6,7 +6,7 @@ import { visibleTarget } from "@/lib/portfolio-motion";
 export const routePresentation = { active: false, keyboard: false, history: false };
 const LocationContext = createContext<[string, typeof navigate]>([location.pathname, navigate]);
 export const usePortfolioRoute = () => useContext(LocationContext);
-const supported = (path: string) => path === "/" || path === "/about" || /^\/project\/[^/]+$/.test(path);
+const supported = (path: string) => path === "/" || /^\/project\/[^/]+$/.test(path);
 const pagePositions = new Map<string, { y: number; rail: number }>();
 const readingRail = "[data-project-scroll], [data-about-scroll]";
 
@@ -60,7 +60,7 @@ export function PortfolioRoutes({ children }: { children: ReactNode }) {
         flushSync(() => setPath(destination));
         const focused = document.activeElement;
         if (keyboard && (focused === document.body || !focused?.isConnected)) {
-          document.querySelector<HTMLElement>("#project-top, #portfolio-top, #about-top")?.focus({ preventScroll: true });
+          document.querySelector<HTMLElement>("#project-top, #portfolio-top")?.focus({ preventScroll: true });
         }
       };
       const outgoing = routePresentation.active && !keyboard && !preference.matches

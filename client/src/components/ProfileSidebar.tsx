@@ -37,15 +37,9 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
             maximus id, auctor vel ex. Integer placerat massa nec tellus.
           </p>
 
-          <nav aria-label="Profile" className="flex gap-4 mb-4 uppercase tracking-wide">
-            <Link href="/about">About</Link>
-            <a
-              href={CONTACT_HREF}
-              aria-label="Contact Roque Montez by email"
-            >
-              CONTACT
-            </a>
-          </nav>
+          <a href={CONTACT_HREF} aria-label="Contact Roque Montez by email">
+            CONTACT
+          </a>
         </div>
 
         <div className="mt-auto pt-8 pb-4">

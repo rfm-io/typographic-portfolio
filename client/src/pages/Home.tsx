@@ -42,7 +42,6 @@ export default function Home() {
           >
             CV
           </button>
-          <Link href="/about" className="uppercase">About</Link>
         </div>
         <a
           href={CONTACT_HREF}

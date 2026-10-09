@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test";
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   test(`text links share a color-only hover and immediate keyboard focus (${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
-    for (const route of ["/", "/about", "/project/1"]) {
+    for (const route of ["/", "/project/1"]) {
       await page.goto(route);
       await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
-      const links = page.locator(':is(#portfolio-top, #about-top, #project-top) a:not(.portfolio-project-card)')
+      const links = page.locator(':is(#portfolio-top, #project-top) a:not(.portfolio-project-card)')
         .filter({ visible: true });
       for (const link of await links.all()) {
         await page.mouse.move(0, 0);
@@ -47,16 +47,27 @@ test("touch devices do not retain text-link hover colors and the active tab rema
   try {
     const page = await context.newPage();
     await page.goto("/");
-    const about = page.getByRole("link", { name: "About", exact: true }).filter({ visible: true });
-    await about.hover();
-    expect(await about.evaluate((element) => {
+    const work = page.getByRole("button", { name: "WORK", exact: true });
+    await work.tap();
+    await expect(work).toHaveCSS("text-decoration-line", "underline");
+    const project = page.getByRole("link", { name: "1. Sony Ci Workflow", exact: true });
+    await project.hover();
+    expect(await project.evaluate((element) => {
       const css = getComputedStyle(element);
       return { color: css.color, opacity: css.opacity, decoration: css.textDecorationLine };
     })).toEqual({ color: "rgb(206, 206, 206)", opacity: "1", decoration: "none" });
-    await expect(page.getByRole("button", { name: "WORK", exact: true })).toHaveCSS("text-decoration-line", "underline");
-    await about.tap();
-    await expect(page).toHaveURL(/\/about$/);
+    await project.tap();
+    await expect(page).toHaveURL(/\/project\/1$/);
   } finally {
     await context.close();
   }
+});
+
+test("the removed About route is not linked and returns not found", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "About", exact: true })).toHaveCount(0);
+  await page.goto("/project/1");
+  await expect(page.getByRole("link", { name: "About", exact: true })).toHaveCount(0);
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { name: "404 Page Not Found" })).toBeVisible();
 });

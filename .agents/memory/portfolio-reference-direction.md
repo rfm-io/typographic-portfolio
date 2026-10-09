@@ -55,11 +55,11 @@ For mobile section switching, animate only the incoming pane and hide the outgoi
 
 **How to apply (pane transitions):** Keep section visibility changes immediate; use a brief entry-only effect rather than delaying removal for an exit animation.
 
-The dedicated About page may use Eric Sin's About composition as a structural reference, while retaining the portfolio's dark mono treatment and 25% profile rail.
+The dedicated About page and its navigation are removed for now; do not restore them unless the user asks.
 
-**Why (About structure):** The user requested a dedicated About page inspired by that reference, without copying its identity, factual claims, or light theme. This is a scoped exception to using Eric only as a motion reference.
+**Why (page scope):** The user decided the About page is unnecessary for now.
 
-**How to apply (About structure):** Preserve portrait/profile beside biography/experience on desktop and portrait → biography → profile → experience on mobile. Treat placeholder biography and CV claims as unverified, not as facts to reuse.
+**How to apply (page scope):** Keep Home and case-study navigation free of About links. An old direct `/about` visit should fall through to the existing not-found route.
 
 Homepage thumbnail hover must preserve its resting image appearance; the pointer cursor and “View Details” follower are the intended clickability cues.
 

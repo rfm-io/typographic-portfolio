@@ -8,7 +8,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import Home from "@/pages/Home";
 import Project from "@/pages/Project";
-import About from "@/pages/About";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,7 +15,6 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/project/:id" component={Project} />
-      <Route path="/about" component={About} />
       <Route component={NotFound} />
     </Switch>
   );
