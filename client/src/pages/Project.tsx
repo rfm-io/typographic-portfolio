@@ -171,11 +171,8 @@ export default function Project() {
             </dl>
           </div>
         </div>
-        <div className="hidden md:block mt-auto shrink-0 px-4 pb-4">
-          <ProjectNavigation previousId={previousId} nextId={nextId} />
-        </div>
       </aside>
-      {/* Story, images and navigation scroll in the wider column. */}
+      {/* Story and images fill the wider column. */}
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">

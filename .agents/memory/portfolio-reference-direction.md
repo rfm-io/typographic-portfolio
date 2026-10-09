@@ -5,15 +5,15 @@ description: Design intent behind the portfolio's Cargo-inspired dark direction 
 
 Use the linked Cargo demo as inspiration for a dark, restrained editorial treatment and a balanced three-column home layout, not as content to copy. Keep the portfolio's own project stories and imagery. Inset the column header rules so they stop short of the vertical dividers rather than forming intersections. Keep horizontal inner spacing consistent across headers, content, and footers rather than mixing insets.
 
-Keep case-study Previous/Next navigation at the bottom of the details rail on desktop, but after the story on mobile. Omit unavailable directions entirely at the first and last project. Keep its type size, divider spacing, and row height aligned with the copyright footer; Previous stays left and Next stays right even when alone.
+Keep case-study Previous/Next navigation after the story on mobile only; omit it from the desktop details rail. Omit unavailable directions at the first and last project.
 
 **Why:** The user explicitly chose both the reference's dark styling and layout details after seeing that the current site already shared its basic structure. They disliked the far-left column shifting width between home and case studies, supplied a screenshot illustrating separated rules, and later called out the visual shift from mixed 16px and 32px inner spacing. Saved revisions also repeatedly reintroduced old light case-study styling while the shared palette stayed dark.
 
 **How to apply:** When changing visual styles or column proportions, preserve the dark direction and verify that the left divider aligns across home and case-study routes at the same viewport. Keep a visible gap between horizontal header rules and column edges; align header text, work imagery, details, and footer to one inner gutter. After any visual edit or saved revision, run the case-study browser checks for both desktop and mobile; a clean build alone will not catch the light-on-light regression.
 
-**Why (navigation placement):** The user asked for project navigation in the left detail column's footer and later for both footer controls to match in size and divider placement. On mobile that column stacks before the story, so keeping navigation after the story preserves reading order.
+**Why (navigation placement):** The user asked to remove the desktop details-rail controls while keeping the separate mobile controls after the story.
 
-**How to apply (navigation):** When adding projects or changing responsive layout, verify the rail control remains reachable without scrolling through a long detail list on desktop, while mobile readers encounter it only after the story.
+**How to apply (navigation):** Keep Previous on the left and Next on the right on mobile; verify neither appears in the desktop details rail.
 
 Keep motion understated and preserve the dark editorial design. Prefer scoped CSS for simple hover and entrance effects rather than changing animation dependencies just to add polish. Respect reduced-motion preferences.
 
