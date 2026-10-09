@@ -59,7 +59,7 @@ The dedicated About page and its navigation are removed for now; do not restore 
 
 **Why (page scope):** The user decided the About page is unnecessary for now.
 
-**How to apply (page scope):** Keep Home and case-study navigation free of About links. An old direct `/about` visit should fall through to the existing not-found route.
+**How to apply (page scope):** Keep Home and case-study navigation free of About links. Redirect old direct `/about` visits to Home so stale previews and bookmarks still show the portfolio.
 
 Homepage thumbnail hover must preserve its resting image appearance; the pointer cursor and “View Details” follower are the intended clickability cues.
 
