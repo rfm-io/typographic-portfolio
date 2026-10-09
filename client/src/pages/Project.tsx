@@ -153,7 +153,6 @@ export default function Project() {
           <Link href="/" className="uppercase tracking-wide">Roque Montez</Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
-          <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
           <h1 data-intro-step="0" className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
           </h1>

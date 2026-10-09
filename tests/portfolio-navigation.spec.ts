@@ -98,6 +98,7 @@ test("project navigation is mobile-only, follows the story, and omits unavailabl
   for (const [index, route] of Object.values(projectRoutes).entries()) {
     await page.setViewportSize({ width: 1280, height: 844 });
     await page.goto(route);
+    await expect(page.getByText(/^Case study \/ 0\d+$/)).toHaveCount(0);
     await expect(page.locator('aside nav[aria-label="Project navigation"]')).toHaveCount(0);
     await expect(page.locator('main nav[aria-label="Project navigation"]')).toBeHidden();
 
