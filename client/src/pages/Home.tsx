@@ -74,7 +74,7 @@ export default function Home() {
                 />
             </Link>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-[40px]">
               <div data-scroll-text data-intro-step="3" className="mb-2 md:mb-0">
                 <Link href="/project/1" className="uppercase">1. Sony Ci Workflow</Link>
               </div>
