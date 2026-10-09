@@ -8,3 +8,9 @@ Storage-denial browser tests must distinguish application session storage from t
 **Why:** The Replit development banner can throw an uncaught error when local storage is denied, even while the portfolio handles its own session-storage failures correctly. This can make a working navigation flow appear to fail.
 
 **How to apply:** Scope simulated storage failures to the storage the feature actually uses; retain page-error assertions rather than ignoring arbitrary browser errors. If testing total storage denial, inspect error stacks and distinguish injected development scripts from application code.
+
+Pointer-lifecycle checks should move the mouse to a visible thumbnail coordinate after scrolling settles, rather than relying on locator auto-scrolling.
+
+**Why:** Playwright's hover action can scroll a partially visible thumbnail and deliver the scroll event after pointer movement. A follower that correctly hides on scroll then disappears, even though the hover action succeeded.
+
+**How to apply:** Separate intentional scrolling from mouse movement in edge and resize tests. Keep coordinates clear of sticky headers and navigation; use actual rendered bounds to select visible points.

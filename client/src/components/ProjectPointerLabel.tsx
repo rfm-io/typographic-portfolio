@@ -34,8 +34,9 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       if (active === link) return;
       stop();
       active = link;
-      maxX = innerWidth - label.offsetWidth - 8;
-      maxY = innerHeight - label.offsetHeight - 8;
+      const bounds = label.getBoundingClientRect();
+      maxX = innerWidth - bounds.width - 8;
+      maxY = innerHeight - bounds.height - 8;
       x = targetX; y = targetY;
       label.dataset.visible = "";
       tick();

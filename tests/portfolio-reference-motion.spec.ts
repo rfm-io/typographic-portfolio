@@ -1,4 +1,139 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+
+async function expectPointerWithinViewport(label: Locator) {
+  await expect(label).toHaveAttribute("data-visible", "");
+  await expect(label).toHaveCSS("opacity", "1");
+  // Sample the actual rendered bounds during trailing, not just its final target.
+  const samples = await label.evaluate(async (element) => {
+    const bounds = [];
+    for (let frame = 0; frame < 20; frame++) {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      const rect = element.getBoundingClientRect();
+      bounds.push({ left: rect.left, top: rect.top,
+        rightMargin: innerWidth - rect.right, bottomMargin: innerHeight - rect.bottom });
+    }
+    return bounds;
+  });
+  for (const bounds of samples) {
+    for (const margin of Object.values(bounds)) expect(margin).toBeGreaterThanOrEqual(8);
+  }
+}
+
+for (const width of [720, 1600]) {
+  test(`mouse label stays readable at thumbnail and viewport edges at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 600 });
+    await page.goto("/");
+    const card = page.locator(".portfolio-project-card").last();
+    const label = page.locator(".portfolio-pointer-label");
+    const header = await page.locator(".inset-divider:visible").first().boundingBox();
+    const bottomEdge = width < 768
+      ? (await page.getByRole("button", { name: "WORK", exact: true }).locator("..").locator("..").boundingBox())!.y - 2
+      : 598;
+    // Keep actual input outside the sticky header and narrow-screen navigation.
+    // Scroll the final thumbnail to the top and bottom of the usable viewport.
+    for (const top of [header!.y + header!.height + 2, 440]) {
+      await page.mouse.move(0, 0);
+      await card.evaluate(async (element, top) => {
+        window.scrollTo(0, scrollY + element.getBoundingClientRect().top - top);
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      }, top);
+      const box = (await card.boundingBox())!;
+      const bottom = Math.min(box.y + box.height - 2, bottomEdge);
+      for (const point of [
+        { x: box.x + 2, y: box.y + 2 },
+        { x: box.x + box.width - 2, y: box.y + 2 },
+        { x: box.x + 2, y: bottom },
+        { x: box.x + box.width - 2, y: bottom },
+      ]) {
+        await page.mouse.move(point.x, point.y);
+        await expectPointerWithinViewport(label);
+      }
+    }
+    if (width === 720) {
+      await expect.poll(() => label.evaluate((element) =>
+        innerWidth - element.getBoundingClientRect().right)).toBeCloseTo(8, 3);
+    } else {
+      await expect.poll(() => label.evaluate((element) =>
+        innerHeight - element.getBoundingClientRect().bottom)).toBeCloseTo(8, 3);
+    }
+    expect(await label.evaluate((element) => {
+      const css = getComputedStyle(element);
+      const tokens = getComputedStyle(document.documentElement);
+      const probe = document.createElement("span");
+      probe.style.backgroundColor = tokens.getPropertyValue("--foreground");
+      probe.style.color = tokens.getPropertyValue("--background");
+      return { background: css.backgroundColor, text: css.color,
+        foregroundToken: probe.style.backgroundColor, backgroundToken: probe.style.color,
+        pointerEvents: css.pointerEvents };
+    })).toEqual({
+      background: "rgb(206, 206, 206)", text: "rgb(34, 34, 34)",
+      foregroundToken: "rgb(206, 206, 206)", backgroundToken: "rgb(34, 34, 34)",
+      pointerEvents: "none",
+    });
+    // Hit-test and click through the visible label where it overlaps the
+    // thumbnail, rather than clicking somewhere beside it.
+    const box = (await card.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, width === 720 ? bottomEdge - 50 : bottomEdge);
+    await expectPointerWithinViewport(label);
+    const click = await label.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+      return { x, y, href: document.elementFromPoint(x, y)?.closest("a")?.getAttribute("href") };
+    });
+    expect(click.href).toBe(await card.getAttribute("href"));
+    await page.mouse.click(click.x, click.y);
+    await expect(page).toHaveURL(/\/project\/3$/);
+    await expect(label).toHaveCount(0);
+  });
+
+  test(`mouse label hides on resize and scroll and resumes on re-entry at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 600 });
+    await page.goto("/");
+    const card = page.locator(".portfolio-project-card").first();
+    const label = page.locator(".portfolio-pointer-label");
+    const enterCard = async () => {
+      const box = (await card.boundingBox())!;
+      // Locator.hover() can auto-scroll a tall thumbnail and deliver a scroll
+      // event after pointermove, correctly hiding the label under test.
+      await page.mouse.move(box.x + 40, Math.max(110, box.y + 40));
+    };
+    await enterCard();
+    await expectPointerWithinViewport(label);
+    for (const nextWidth of [width === 720 ? 1600 : 720, width]) {
+      await page.setViewportSize({ width: nextWidth, height: nextWidth === 720 ? 480 : 700 });
+      await expect(label).not.toHaveAttribute("data-visible");
+      await expect(label).toHaveCSS("opacity", "0");
+      const stopped = await label.getAttribute("style");
+      await page.evaluate(() => new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      expect(await label.getAttribute("style")).toBe(stopped);
+      // Force a new move even if resizing leaves the pointer over this card.
+      await page.mouse.move(0, 0);
+      await enterCard();
+      await expectPointerWithinViewport(label);
+    }
+    const scrollBefore = await page.evaluate(() => scrollY);
+    await page.mouse.wheel(0, 120);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(scrollBefore);
+    await expect(label).not.toHaveAttribute("data-visible");
+    await expect(label).toHaveCSS("opacity", "0");
+    // With no new mouse movement, scrolling back must not resurrect the label.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(label).not.toHaveAttribute("data-visible");
+    await page.mouse.move(0, 0);
+    await enterCard();
+    await expectPointerWithinViewport(label);
+    await page.mouse.move(0, 0);
+    await expect(label).toHaveCSS("opacity", "0");
+    await enterCard();
+    await expectPointerWithinViewport(label);
+    const box = (await card.boundingBox())!;
+    await page.mouse.click(box.x + 40, box.y + 40);
+    await expect(page).toHaveURL(/\/project\/1$/);
+    await expect(label).toHaveCount(0);
+  });
+}
 
 for (const width of [1280, 390]) {
   test(`summary and story reveals are one-time and geometry stays stable at ${width}px`, async ({ page }) => {
