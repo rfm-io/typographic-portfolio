@@ -97,6 +97,16 @@ test("stationary follower settles, stops scheduling, and restarts on the same th
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(0);
 });
 
+test("follower stays on the image instead of covering clickable project copy", async ({ page }) => {
+  await prepare(page);
+  const label = page.locator(".portfolio-pointer-label");
+  await move(page, 400, 200);
+  await expect(label).toHaveAttribute("data-visible", "");
+
+  await page.getByText("Sony Pictures needed to transform", { exact: false }).hover();
+  await expect(label).not.toHaveAttribute("data-visible", "");
+});
+
 test("rapid movement shares one frame and follows the latest target without changing clipping", async ({ page }) => {
   await prepare(page);
   await move(page, 400, 200);

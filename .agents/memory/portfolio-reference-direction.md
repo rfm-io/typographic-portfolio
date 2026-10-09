@@ -73,6 +73,12 @@ Homepage thumbnail hover must preserve its resting image appearance; the pointer
 
 **How to apply (thumbnail feedback):** Do not reintroduce hover changes to thumbnail opacity, brightness, filters, scale, or position. Keep image readiness, route presentation, and story-media reveals as separate behaviors.
 
+Each homepage project teaser is one link spanning its thumbnail, title, and summary. Keep the link's accessible name concise, expose the summary as its description, and keep the custom pointer follower on the thumbnail only.
+
+**Why:** The user chose to make the entire project teaser clickable after reviewing the interaction trade-offs.
+
+**How to apply:** Avoid nested links, preserve the no-underline color hover and visible keyboard focus, and do not let the pointer follower obscure the summary text.
+
 Text links should share a color-only hover, without hover underlines, and a slightly slower but brief transition.
 
 **Why (link consistency):** The user preferred no underline and asked to make the color transition more considered without taking too long.

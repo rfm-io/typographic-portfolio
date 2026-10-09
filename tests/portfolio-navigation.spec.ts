@@ -135,7 +135,7 @@ test("portfolio links and project navigation keep working", async ({ page }) => 
   await page.goto("/");
   await expectHealthyNavigation(page);
 
-  await page.locator(`a[href="${projectRoutes.first}"]`).first().click();
+  await page.getByText("Sony Pictures needed to transform", { exact: false }).click();
   await expect(page).toHaveURL(new RegExp(`${projectRoutes.first}$`));
   await expectHealthyNavigation(page);
 

@@ -60,25 +60,30 @@ export default function Home() {
         
         <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
           {/* Project 1 */}
-          <div>
-            <Link href="/project/1" className="portfolio-project-card block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground">
+          <Link
+            href="/project/1"
+            aria-labelledby="project-1-title"
+            aria-describedby="project-1-description"
+            className="portfolio-project-card block group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            <div className="portfolio-project-thumbnail bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden">
                 {/* Binder Holes */}
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
                 <PortfolioImage
                   src={project1} 
-                  alt="Sony Ci Workflow" 
+                  alt="" 
                   className={projectCardImageClassName}
                   priority
                 />
-            </Link>
+            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-[40px]">
               <div data-scroll-text data-intro-step="3" className="mb-2 md:mb-0">
-                <Link href="/project/1" className="uppercase">1. Sony Ci Workflow</Link>
+                <span id="project-1-title" className="uppercase">1. Sony Ci Workflow</span>
               </div>
-              <div data-scroll-text data-intro-step="3">
+              <div id="project-1-description" data-scroll-text data-intro-step="3">
                 <p className="mb-4">
                   <em>Designing a Seamless VFX Workflow for Film Production</em>
                 </p>
@@ -87,27 +92,32 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </div>
+          </Link>
           
           {/* Project 2 */}
-          <div>
-            <Link href="/project/2" className="portfolio-project-card block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground">
+          <Link
+            href="/project/2"
+            aria-labelledby="project-2-title"
+            aria-describedby="project-2-description"
+            className="portfolio-project-card block group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            <div className="portfolio-project-thumbnail bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden">
                 {/* Binder Holes */}
                 <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
                 
                 <PortfolioImage
                   src={project1} 
-                  alt="Second Project" 
+                  alt="" 
                   className={projectCardImageClassName}
                 />
-            </Link>
+            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div data-scroll-text data-route-step="1" className="mb-2 md:mb-0">
-                <Link href="/project/2">2. Second Project</Link>
+                <span id="project-2-title">2. Second Project</span>
               </div>
-              <div data-scroll-text data-route-step="2">
+              <div id="project-2-description" data-scroll-text data-route-step="2">
                 <p className="mb-4">
                   <em>Vestibulum Euismod Ultrices, Congue
                   Suspendisse Aenean Lectus (2024)
@@ -118,28 +128,31 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </div>
+          </Link>
 
           {/* Project 3 */}
-          <div>
-            <Link href="/project/3" className="portfolio-project-card block bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground">
+          <Link
+            href="/project/3"
+            aria-labelledby="project-3-title"
+            aria-describedby="project-3-description"
+            className="portfolio-project-card block group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            <div className="portfolio-project-thumbnail bg-media w-full aspect-[3/2] mb-4 relative overflow-hidden">
               <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
               <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
 
               <PortfolioImage
                 src={project3}
-                alt="Third project placeholder"
+                alt=""
                 className={projectCardImageClassName}
               />
-            </Link>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
               <div data-scroll-text data-route-step="1" className="mb-2 md:mb-0">
-                <Link href="/project/3">
-                  3. New Project
-                </Link>
+                <span id="project-3-title">3. New Project</span>
               </div>
-              <div data-scroll-text data-route-step="2">
+              <div id="project-3-description" data-scroll-text data-route-step="2">
                 <p className="mb-4">
                   <em>Case study in progress</em>
                 </p>
@@ -148,7 +161,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </div>
+          </Link>
         </div>
         <PortfolioFooter topId="portfolio-top" />
       </div>

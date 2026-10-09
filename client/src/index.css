@@ -376,13 +376,13 @@ html { view-transition-name: none; }
   transition: opacity var(--portfolio-release-duration) var(--portfolio-ease-out);
   touch-action: manipulation;
 }
-:is(#portfolio-top, #project-top) a:not(.portfolio-project-card) {
+:is(#portfolio-top, #project-top) a {
   text-decoration-line: none;
   transition: opacity var(--portfolio-release-duration) var(--portfolio-ease-out),
     color var(--portfolio-hover-duration) ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(#portfolio-top, #project-top) :is(a:not(.portfolio-project-card), .portfolio-tab):hover {
+  :is(#portfolio-top, #project-top) :is(a, .portfolio-tab):hover {
     color: var(--muted);
   }
 }

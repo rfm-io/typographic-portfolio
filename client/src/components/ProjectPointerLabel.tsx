@@ -30,8 +30,10 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       if (!settled) frame = requestAnimationFrame(tick);
     };
     const move = (event: PointerEvent) => {
-      const link = event.target instanceof Element ? event.target.closest(".portfolio-project-card") : null;
-      if (!fine.matches || reduced.matches || event.pointerType !== "mouse" || !link || link.matches(":focus-visible")) {
+      const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest(".portfolio-project-card") ?? null;
+      const thumbnail = target?.closest(".portfolio-project-thumbnail");
+      if (!fine.matches || reduced.matches || event.pointerType !== "mouse" || !link || !thumbnail || link.matches(":focus-visible")) {
         stop(); return;
       }
       targetX = event.clientX + 16;
