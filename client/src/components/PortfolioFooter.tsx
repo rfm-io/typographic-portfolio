@@ -10,7 +10,7 @@ export default function PortfolioFooter({ topId }: PortfolioFooterProps) {
     <footer className={`mt-auto px-4 pb-24 md:pb-4 ${footerTypeClassName}`}>
       <div className={footerRowClassName}>
         <span>© {new Date().getFullYear()} Roque Montez. All rights reserved.</span>
-        <a href={`#${topId}`} className="group inline-flex items-center justify-self-end text-foreground hover:underline">
+        <a href={`#${topId}`} className="group inline-flex items-center justify-self-end text-foreground">
           {"Back to top "}<span className="motion-arrow motion-arrow-up">↑</span>
         </a>
       </div>

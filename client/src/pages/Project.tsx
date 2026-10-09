@@ -60,12 +60,12 @@ function ProjectNavigation({ previousId, nextId }: { previousId?: string; nextId
   return (
     <nav aria-label="Project navigation" className={`${footerRowClassName} ${footerTypeClassName}`}>
       {previousId && (
-        <Link href={`/project/${previousId}`} className="group inline-flex items-center justify-self-start text-foreground hover:opacity-50">
+        <Link href={`/project/${previousId}`} className="group inline-flex items-center justify-self-start text-foreground">
           <span className="motion-arrow motion-arrow-left">←</span>{" Previous"}
         </Link>
       )}
       {nextId && (
-        <Link href={`/project/${nextId}`} className="group inline-flex items-center col-start-2 justify-self-end text-foreground hover:opacity-50">
+        <Link href={`/project/${nextId}`} className="group inline-flex items-center col-start-2 justify-self-end text-foreground">
           {"Next "}<span className="motion-arrow motion-arrow-right">→</span>
         </Link>
       )}
@@ -133,18 +133,17 @@ export default function Project() {
     <div ref={rootRef} id="project-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
       <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
         <span className="uppercase tracking-wide">
-          <Link href="/" className="hover:opacity-50">Portfolio</Link>
+          <Link href="/">Portfolio</Link>
           {" / CASE STUDY: "}{project.label}
         </span>
       </div>
       {/* Mobile Navigation (Sticky Bottom) */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
-        <Link href="/" className="hover:opacity-50">← BACK</Link>
-        <Link href="/about" className="uppercase hover:opacity-50">About</Link>
+        <Link href="/">← BACK</Link>
+        <Link href="/about" className="uppercase">About</Link>
         <a
           href={CONTACT_HREF}
           aria-label="Contact Roque Montez by email"
-          className="hover:opacity-50"
         >
           CONTACT
         </a>
@@ -152,8 +151,8 @@ export default function Project() {
       {/* Project context stays in view while the story scrolls. */}
       <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:flex md:flex-col md:overflow-hidden bg-background">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center justify-between gap-4 shrink-0">
-          <Link href="/" className="uppercase tracking-wide hover:opacity-50">Roque Montez</Link>
-          <Link href="/about" className="uppercase tracking-wide hover:opacity-50">About</Link>
+          <Link href="/" className="uppercase tracking-wide">Roque Montez</Link>
+          <Link href="/about" className="uppercase tracking-wide">About</Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
           <p className="uppercase tracking-wide text-muted mb-4">Case study / 0{projectId}</p>
@@ -182,7 +181,7 @@ export default function Project() {
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">
-            <Link href="/" className="hover:opacity-50">Portfolio</Link>
+            <Link href="/">Portfolio</Link>
             {" / CASE STUDY: "}{project.label}
           </span>
         </div>
@@ -201,7 +200,7 @@ export default function Project() {
           {isSony ? (
           <>
           {/* Content */}
-          <div className="border-t border-border pt-4 text-left">
+          <div className="border-border text-left border-t-[0px] pt-[0px]">
               <div className="space-y-12">
                 {/* Introduction */}
                 <div data-scroll-text>

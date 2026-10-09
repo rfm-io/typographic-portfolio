@@ -38,11 +38,10 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
           </p>
 
           <nav aria-label="Profile" className="flex gap-4 mb-4 uppercase tracking-wide">
-            <Link href="/about" className="hover:opacity-50">About</Link>
+            <Link href="/about">About</Link>
             <a
               href={CONTACT_HREF}
               aria-label="Contact Roque Montez by email"
-              className="hover:opacity-50"
             >
               CONTACT
             </a>

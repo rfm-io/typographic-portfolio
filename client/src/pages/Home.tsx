@@ -42,12 +42,11 @@ export default function Home() {
           >
             CV
           </button>
-          <Link href="/about" className="uppercase hover:opacity-50">About</Link>
+          <Link href="/about" className="uppercase">About</Link>
         </div>
         <a
           href={CONTACT_HREF}
           aria-label="Contact Roque Montez by email"
-          className="hover:opacity-50"
         >
           CONTACT
         </a>
@@ -78,7 +77,7 @@ export default function Home() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div data-scroll-text data-intro-step="3" className="mb-2 md:mb-0">
-                <Link href="/project/1" className="uppercase hover:underline hover:opacity-50">1. Sony Ci Workflow</Link>
+                <Link href="/project/1" className="uppercase">1. Sony Ci Workflow</Link>
               </div>
               <div data-scroll-text data-intro-step="3">
                 <p className="mb-4">
@@ -107,7 +106,7 @@ export default function Home() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
               <div data-scroll-text data-route-step="1" className="mb-2 md:mb-0">
-                <Link href="/project/2" className="hover:underline hover:opacity-50">2. Second Project</Link>
+                <Link href="/project/2">2. Second Project</Link>
               </div>
               <div data-scroll-text data-route-step="2">
                 <p className="mb-4">
@@ -137,7 +136,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
               <div data-scroll-text data-route-step="1" className="mb-2 md:mb-0">
-                <Link href="/project/3" className="hover:underline hover:opacity-50">
+                <Link href="/project/3">
                   3. New Project
                 </Link>
               </div>

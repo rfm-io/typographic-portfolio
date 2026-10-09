@@ -58,9 +58,9 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       const css = getComputedStyle(element);
       return { property: css.transitionProperty, duration: css.transitionDuration, ease: css.transitionTimingFunction };
     });
-    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity" : "transform", duration: "0.1s", ease });
+    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity, color" : "transform, color", duration: "0.1s, 0.2s", ease: `${ease}, ease` });
     await page.mouse.down();
-    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity" : "transform", duration: "0.12s", ease });
+    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity, color" : "transform, color", duration: "0.12s, 0.2s", ease: `${ease}, ease` });
     if (reducedMotion === "reduce") {
       await expect.poll(() => work.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.78");
       expect(await work.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
@@ -68,16 +68,16 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       await expect.poll(() => work.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).a)).toBeCloseTo(0.98, 3);
     }
     await page.mouse.up();
-    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity" : "transform", duration: "0.1s", ease });
+    expect(await style()).toEqual({ property: reducedMotion === "reduce" ? "opacity, color" : "transform, color", duration: "0.1s, 0.2s", ease: `${ease}, ease` });
     const contact = page.locator(".fixed").getByRole("link", { name: "Contact Roque Montez by email" });
     const contactBox = (await contact.boundingBox())!;
     await page.mouse.move(contactBox.x + 3, contactBox.y + 3);
     await page.mouse.down();
-    expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.12s");
+    expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.12s, 0.2s");
     await expect.poll(() => contact.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.68");
     await page.mouse.move(0, 0);
     await page.mouse.up();
-    expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.1s");
+    expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.1s, 0.2s");
   });
 }
 

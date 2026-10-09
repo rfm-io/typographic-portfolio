@@ -24,6 +24,7 @@
   --portfolio-focus-duration: 700ms;
   --portfolio-press-duration: 120ms;
   --portfolio-release-duration: 100ms;
+  --portfolio-hover-duration: 200ms;
   --portfolio-image-reveal-duration: 900ms;
   --portfolio-ease-image-reveal: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -238,7 +239,6 @@ html { view-transition-name: none; }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .portfolio-tab:hover { opacity: 0.5; }
     .group:hover .motion-arrow-left {
       transform: translateX(-2px);
     }
@@ -368,24 +368,38 @@ html { view-transition-name: none; }
 
 /* Unlayered feedback intentionally wins over decorative hover utilities. */
 :is(#portfolio-top, #project-top, #about-top) button {
-  transition: transform var(--portfolio-release-duration) var(--portfolio-ease-out);
+  transition: transform var(--portfolio-release-duration) var(--portfolio-ease-out),
+    color var(--portfolio-hover-duration) ease;
   touch-action: manipulation;
 }
 :is(#portfolio-top, #project-top, #about-top) a {
   transition: opacity var(--portfolio-release-duration) var(--portfolio-ease-out);
   touch-action: manipulation;
 }
+:is(#portfolio-top, #project-top, #about-top) a:not(.portfolio-project-card) {
+  text-decoration-line: none;
+  transition: opacity var(--portfolio-release-duration) var(--portfolio-ease-out),
+    color var(--portfolio-hover-duration) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(#portfolio-top, #project-top, #about-top) :is(a:not(.portfolio-project-card), .portfolio-tab):hover {
+    color: var(--muted);
+  }
+}
 :is(#portfolio-top, #project-top, #about-top) button:active:not(:focus-visible) {
   transform: scale(0.98);
-  transition-duration: var(--portfolio-press-duration);
+  transition-duration: var(--portfolio-press-duration), var(--portfolio-hover-duration);
 }
 :is(#portfolio-top, #project-top, #about-top) a:active:not(:focus-visible) {
   opacity: 0.68;
   transition-duration: var(--portfolio-press-duration);
 }
+:is(#portfolio-top, #project-top, #about-top) a:not(.portfolio-project-card):active:not(:focus-visible) {
+  transition-duration: var(--portfolio-press-duration), var(--portfolio-hover-duration);
+}
 @media (prefers-reduced-motion: reduce) {
   :is(#portfolio-top, #project-top, #about-top) button {
-    transition-property: opacity;
+    transition-property: opacity, color;
   }
   :is(#portfolio-top, #project-top, #about-top) button:active:not(:focus-visible) {
     transform: none;

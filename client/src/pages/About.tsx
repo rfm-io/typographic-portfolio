@@ -27,7 +27,7 @@ export default function About() {
       className="min-h-[100dvh] flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]"
     >
       <header className="md:hidden h-[60px] shrink-0 border-b border-border p-4 flex items-center uppercase tracking-wide">
-        <Link href="/" className="hover:opacity-50">Portfolio</Link>
+        <Link href="/">Portfolio</Link>
         <span className="text-muted">{" / ABOUT"}</span>
       </header>
 
@@ -35,15 +35,15 @@ export default function About() {
         aria-label="Portfolio and contact"
         className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden justify-between border-t border-border bg-background px-4 pt-4 text-[11px] pb-[calc(1rem+env(safe-area-inset-bottom))]"
       >
-        <Link href="/" className="hover:opacity-50">← PORTFOLIO</Link>
-        <a href={CONTACT_HREF} aria-label="Contact Roque Montez by email" className="hover:opacity-50">
+        <Link href="/">← PORTFOLIO</Link>
+        <a href={CONTACT_HREF} aria-label="Contact Roque Montez by email">
           CONTACT
         </a>
       </nav>
 
       <aside data-about-scroll className="order-1 w-full md:order-none md:w-1/4 md:shrink-0 md:sticky md:top-0 md:h-[100dvh] md:overflow-y-auto md:border-r border-border bg-background">
         <div className="hidden md:flex h-[88px] shrink-0 items-center p-4 inset-divider uppercase tracking-wide">
-          <Link href="/" className="hover:opacity-50">Roque Montez</Link>
+          <Link href="/">Roque Montez</Link>
         </div>
 
         <div className="p-4">
@@ -80,7 +80,7 @@ export default function About() {
               </dl>
               <SkillsList />
             </div>
-            <a href={CONTACT_HREF} className="mt-8 inline-block uppercase tracking-wide hover:opacity-50">
+            <a href={CONTACT_HREF} className="mt-8 inline-block uppercase tracking-wide">
               Contact Roque <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -89,7 +89,7 @@ export default function About() {
 
       <main className="order-2 flex min-h-[calc(100dvh-60px)] min-w-0 w-full flex-col md:order-none md:w-3/4">
         <div className="hidden md:flex h-[88px] shrink-0 items-center p-4 inset-divider sticky top-0 z-10 bg-background uppercase tracking-wide">
-          <span><Link href="/" className="hover:opacity-50">Portfolio</Link>{" / ABOUT"}</span>
+          <span><Link href="/">Portfolio</Link>{" / ABOUT"}</span>
         </div>
 
         <div className="flex flex-1 flex-col gap-12 p-4 pb-8 md:gap-16 md:pb-12">

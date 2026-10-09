@@ -66,3 +66,9 @@ Homepage thumbnail hover must preserve its resting image appearance; the pointer
 **Why (thumbnail feedback):** The user explicitly removed the hover-driven image opacity change because the existing cursor and label already provide enough feedback, and requested a light label with dark text.
 
 **How to apply (thumbnail feedback):** Do not reintroduce hover changes to thumbnail opacity, brightness, filters, scale, or position. Keep image readiness, route presentation, and story-media reveals as separate behaviors.
+
+Text links should share a color-only hover, without hover underlines, and a slightly slower but brief transition.
+
+**Why (link consistency):** The user preferred no underline and asked to make the color transition more considered without taking too long.
+
+**How to apply (link consistency):** Keep this consistent across home, About, case-study navigation, and footer links. Preserve visible keyboard focus, prompt press feedback, unchanged image thumbnails, and the active mobile section indicator.
