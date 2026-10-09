@@ -175,7 +175,7 @@ export default function Project() {
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">
-            <Link href="/">Portfolio</Link>
+            <Link href="/">WORK</Link>
             {" / "}{project.label}
           </span>
         </div>
