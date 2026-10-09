@@ -63,11 +63,12 @@ test("touch devices do not retain text-link hover colors and the active tab rema
   }
 });
 
-test("the removed About route is not linked and returns not found", async ({ page }) => {
+test("the removed About route is not linked and redirects to the portfolio", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: "About", exact: true })).toHaveCount(0);
   await page.goto("/project/1");
   await expect(page.getByRole("link", { name: "About", exact: true })).toHaveCount(0);
   await page.goto("/about");
-  await expect(page.getByRole("heading", { name: "404 Page Not Found" })).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("#portfolio-top")).toBeVisible();
 });

@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { PortfolioRoutes, usePortfolioRoute } from "@/hooks/use-portfolio-route";
 import { queryClient } from "./lib/queryClient";
@@ -10,11 +10,19 @@ import Home from "@/pages/Home";
 import Project from "@/pages/Project";
 import NotFound from "@/pages/not-found";
 
+function RetiredAboutRoute() {
+  useEffect(() => {
+    window.location.replace("/");
+  }, []);
+  return null;
+}
+
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/project/:id" component={Project} />
+      <Route path="/about" component={RetiredAboutRoute} />
       <Route component={NotFound} />
     </Switch>
   );
