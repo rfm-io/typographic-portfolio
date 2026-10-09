@@ -55,7 +55,7 @@ export default function Home() {
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'mobile-tab-active flex' : 'hidden'} md:flex`}>
         <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
-          <span data-intro-step="0" className="uppercase tracking-wide">Portfolio </span>
+          <span data-intro-step="0" className="uppercase tracking-wide">Work</span>
         </div>
         
         <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
