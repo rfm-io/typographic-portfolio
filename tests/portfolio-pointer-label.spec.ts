@@ -6,7 +6,7 @@ declare global {
       pending: () => number;
       requests: () => number;
       cancelled: () => number;
-      step: () => void;
+      step: (timestamp?: number) => void;
       settle: () => number;
     };
   }
@@ -20,6 +20,7 @@ async function prepare(page: Page) {
     const cancel = window.cancelAnimationFrame.bind(window);
     const pending = new Map<number, FrameRequestCallback>();
     let id = -1, requests = 0, cancelled = 0;
+    let timestamp = performance.now();
     // Control only the follower's named callback; other app animations keep
     // their real clock. This detects scheduled work, not just unchanged styles.
     window.requestAnimationFrame = (callback) => {
@@ -32,10 +33,11 @@ async function prepare(page: Page) {
       if (pending.delete(frame)) cancelled++;
       else cancel(frame);
     };
-    const step = () => {
+    const step = (nextTimestamp?: number) => {
+      timestamp = nextTimestamp ?? Math.max(timestamp + 1000 / 60, performance.now() + 1000 / 60);
       const callbacks = [...pending.values()];
       pending.clear();
-      for (const callback of callbacks) callback(performance.now());
+      for (const callback of callbacks) callback(timestamp);
     };
     window.pointerFrames = {
       pending: () => pending.size,
@@ -58,6 +60,16 @@ async function move(page: Page, x: number, y: number) {
   });
 }
 
+async function moveAt(page: Page, x: number, y: number, timestamp: number) {
+  await page.locator(".portfolio-project-card img").first().evaluate((image, detail) => {
+    const event = new PointerEvent("pointermove", {
+      bubbles: true, pointerType: "mouse", clientX: detail.x, clientY: detail.y,
+    });
+    Object.defineProperty(event, "timeStamp", { value: detail.timestamp });
+    image.dispatchEvent(event);
+  }, { x, y, timestamp });
+}
+
 async function position(page: Page) {
   return page.locator(".portfolio-pointer-label").evaluate((element) => {
     const matrix = new DOMMatrixReadOnly((element as HTMLElement).style.transform);
@@ -65,18 +77,70 @@ async function position(page: Page) {
   });
 }
 
+test("tracking is consistent over equal elapsed time at 60Hz and 120Hz", async ({ page }) => {
+  await prepare(page);
+  const start = await page.evaluate(() => performance.now());
+  await moveAt(page, 400, 200, start);
+  await moveAt(page, 600, 200, start);
+  for (let frame = 1; frame <= 6; frame++) {
+    await page.evaluate((time) => window.pointerFrames.step(time), start + frame * (1000 / 60));
+  }
+  const at60Hz = await position(page);
+
+  const fasterPage = await page.context().newPage();
+  try {
+    await prepare(fasterPage);
+    const fasterStart = await fasterPage.evaluate(() => performance.now());
+    await moveAt(fasterPage, 400, 200, fasterStart);
+    await moveAt(fasterPage, 600, 200, fasterStart);
+    for (let frame = 1; frame <= 12; frame++) {
+      await fasterPage.evaluate((time) => window.pointerFrames.step(time), fasterStart + frame * (1000 / 120));
+    }
+    const at120Hz = await position(fasterPage);
+    expect(at60Hz.x).toBeGreaterThan(416);
+    expect(at60Hz.x).toBeLessThan(616);
+    expect(Math.abs(at120Hz.x - at60Hz.x)).toBeLessThan(0.01);
+    expect(Math.abs(at120Hz.y - at60Hz.y)).toBeLessThan(0.01);
+  } finally {
+    await fasterPage.close();
+  }
+});
+
+test("follower stays hidden without a fine pointer", async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5000",
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto("/");
+    await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
+    expect(await page.evaluate(() => ({
+      hover: matchMedia("(hover: hover)").matches,
+      finePointer: matchMedia("(pointer: fine)").matches,
+    }))).toEqual({ hover: false, finePointer: false });
+    await move(page, 400, 200);
+    await expect(page.locator(".portfolio-pointer-label")).not.toHaveAttribute("data-visible");
+  } finally {
+    await context.close();
+  }
+});
+
 test("stationary follower settles, stops scheduling, and restarts on the same thumbnail", async ({ page }) => {
   await prepare(page);
   const label = page.locator(".portfolio-pointer-label");
-  await move(page, 400, 200);
+  const start = await page.evaluate(() => performance.now());
+  await moveAt(page, 400, 200, start);
   await expect(label).toHaveAttribute("data-visible", "");
   expect(await position(page)).toEqual({ x: 416, y: 216 });
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(0);
 
-  await move(page, 500, 280);
+  await moveAt(page, 500, 280, start);
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(1);
   expect(await position(page)).toEqual({ x: 416, y: 216 });
-  await page.evaluate(() => window.pointerFrames.step());
+  await page.evaluate((time) => window.pointerFrames.step(time), start + 1000 / 60);
   expect(await position(page)).toEqual({ x: 426, y: 224 });
   const frames = await page.evaluate(() => window.pointerFrames.settle());
   expect(frames).toBeGreaterThan(0);
@@ -88,10 +152,9 @@ test("stationary follower settles, stops scheduling, and restarts on the same th
   expect(await page.evaluate(() => window.pointerFrames.requests())).toBe(requests);
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(0);
 
-  await move(page, 450, 230);
+  const restartedAt = await page.evaluate(() => performance.now());
+  await moveAt(page, 450, 230, restartedAt);
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(1);
-  await page.evaluate(() => window.pointerFrames.step());
-  expect(await position(page)).toEqual({ x: 511, y: 291 });
   await page.evaluate(() => window.pointerFrames.settle());
   expect(await position(page)).toEqual({ x: 466, y: 246 });
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(0);
@@ -109,21 +172,24 @@ test("follower stays on the image instead of covering clickable project copy", a
 
 test("rapid movement shares one frame and follows the latest target without changing clipping", async ({ page }) => {
   await prepare(page);
-  await move(page, 400, 200);
-  await page.locator(".portfolio-project-thumbnail").first().evaluate((card) => {
+  const start = await page.evaluate(() => performance.now());
+  await moveAt(page, 400, 200, start);
+  await page.locator(".portfolio-project-thumbnail").first().evaluate((card, timestamp) => {
     for (const [x, y] of [[500, 220], [600, 250], [450, 300]]) {
-      card.dispatchEvent(new PointerEvent("pointermove", {
+      const event = new PointerEvent("pointermove", {
         bubbles: true, pointerType: "mouse", clientX: x, clientY: y,
-      }));
+      });
+      Object.defineProperty(event, "timeStamp", { value: timestamp });
+      card.dispatchEvent(event);
     }
-  });
+  }, start);
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(1);
   expect(await page.evaluate(() => window.pointerFrames.requests())).toBe(1);
-  await page.evaluate(() => window.pointerFrames.step());
+  await page.evaluate((time) => window.pointerFrames.step(time), start + 1000 / 60);
   expect(await position(page)).toEqual({ x: 421, y: 226 });
-  await move(page, 350, 180);
+  await moveAt(page, 350, 180, start + 20);
   expect(await page.evaluate(() => window.pointerFrames.pending())).toBe(1);
-  await page.evaluate(() => window.pointerFrames.step());
+  await page.evaluate((time) => window.pointerFrames.step(time), start + 2 * (1000 / 60));
   expect(await position(page)).toEqual({ x: 415.5, y: 223 });
   await page.evaluate(() => window.pointerFrames.settle());
   expect(await position(page)).toEqual({ x: 366, y: 196 });

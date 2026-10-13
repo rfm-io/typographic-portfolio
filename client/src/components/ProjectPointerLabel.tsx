@@ -12,16 +12,21 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
     let active: Element | null = null;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     let maxX = 0, maxY = 0;
+    let lastFrameTime = 0;
     const stop = () => {
       active = null;
       cancelAnimationFrame(frame);
       frame = 0;
+      lastFrameTime = 0;
       delete label.dataset.visible;
     };
-    const tick = () => {
+    const tick = (timestamp = performance.now()) => {
       frame = 0;
-      x += (targetX - x) * 0.1;
-      y += (targetY - y) * 0.1;
+      const elapsed = Math.max(0, timestamp - lastFrameTime);
+      const progress = 1 - Math.pow(0.9, elapsed / (1000 / 60));
+      lastFrameTime = timestamp;
+      x += (targetX - x) * progress;
+      y += (targetY - y) * progress;
       const settled = Math.abs(targetX - x) < 0.1 && Math.abs(targetY - y) < 0.1;
       if (settled) {
         x = targetX; y = targetY;
@@ -48,8 +53,9 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       maxX = innerWidth - bounds.width - 8;
       maxY = innerHeight - bounds.height - 8;
       x = targetX; y = targetY;
+      lastFrameTime = event.timeStamp;
       label.dataset.visible = "";
-      tick();
+      tick(event.timeStamp);
     };
     const leave = (event: PointerEvent) => {
       if (!(event.relatedTarget instanceof Node) || !active?.contains(event.relatedTarget)) stop();

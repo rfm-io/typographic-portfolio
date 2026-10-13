@@ -24,6 +24,7 @@ for (const width of [720, 1600]) {
     await page.setViewportSize({ width, height: 600 });
     await page.goto("/");
     const card = page.locator(".portfolio-project-card").last();
+    const thumbnail = card.locator(".portfolio-project-thumbnail");
     const label = page.locator(".portfolio-pointer-label");
     const header = await page.locator(".inset-divider:visible").first().boundingBox();
     const bottomEdge = width < 768
@@ -33,11 +34,11 @@ for (const width of [720, 1600]) {
     // Scroll the final thumbnail to the top and bottom of the usable viewport.
     for (const top of [header!.y + header!.height + 2, 440]) {
       await page.mouse.move(0, 0);
-      await card.evaluate(async (element, top) => {
+      await thumbnail.evaluate(async (element, top) => {
         window.scrollTo(0, scrollY + element.getBoundingClientRect().top - top);
         await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       }, top);
-      const box = (await card.boundingBox())!;
+      const box = (await thumbnail.boundingBox())!;
       const bottom = Math.min(box.y + box.height - 2, bottomEdge);
       for (const point of [
         { x: box.x + 2, y: box.y + 2 },
@@ -200,6 +201,27 @@ test("follower trails only image links and stops on every lifecycle exit", async
     return { background: css.backgroundColor, text: css.color, border: css.borderColor };
   })).toEqual({
     background: "rgb(206, 206, 206)", text: "rgb(34, 34, 34)", border: "rgb(80, 80, 80)",
+  });
+  await expect.poll(() => card.evaluate((element) => getComputedStyle(element).color))
+    .toBe("rgb(166, 166, 166)");
+  expect(await card.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const image = getComputedStyle(element.querySelector(".portfolio-project-image")!);
+    return {
+      transitionProperty: style.transitionProperty.split(",").map((property) => property.trim()),
+      hoverDuration: getComputedStyle(document.documentElement).getPropertyValue("--portfolio-hover-duration").trim(),
+      hoverColor: style.color,
+      imageOpacity: image.opacity,
+      imageFilter: image.filter,
+      imageTransform: image.transform,
+    };
+  })).toEqual({
+    transitionProperty: ["opacity", "color"],
+    hoverDuration: "200ms",
+    hoverColor: "rgb(166, 166, 166)",
+    imageOpacity: "0.75",
+      imageFilter: "brightness(0.7) grayscale(1)",
+    imageTransform: "none",
   });
   const first = await label.evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
   await page.mouse.move(box.x + 140, box.y + 40);

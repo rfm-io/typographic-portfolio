@@ -3,3 +3,4 @@
 - [Motion lifecycle coordination](motion-lifecycle-coordination.md) — incoming-only routes avoid overlapping source snapshots; guard initiating clicks and reused-animation lifecycle.
 - [Preview browser testing](preview-browser-testing.md) — distinguish injected-script failures and hover auto-scrolling from application regressions.
 - [Browser motion verification](browser-motion-verification.md) — browser launch is not rendering; emulated pointer checks cannot sign off physical-device smoothness.
+- [Pointer follower timing](pointer-follower-timing.md) — use one high-resolution clock for pointer events and animation-frame timestamps, including deterministic rate tests.
