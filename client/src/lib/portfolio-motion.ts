@@ -1,3 +1,7 @@
+// Step zero is page identity/wayfinding: it stays clear during route changes,
+// while the first-visit introduction can still present it.
+export const routeTargetSelector = '[data-intro-step]:not([data-intro-step="0"]), [data-route-step], [data-scroll-text]:not([data-intro-step], [data-route-step]):not(:has([data-intro-step], [data-route-step]))';
+
 export function visibleTarget(element: HTMLElement) {
   const rect = element.getBoundingClientRect();
   return element.isConnected && rect.width > 0 && rect.height > 0
@@ -20,7 +24,6 @@ export function decorate(
     pending.delete(element);
     element.removeEventListener("animationend", onEnd);
     element.removeAttribute(attribute);
-    if (attribute === "data-route-playing") delete element.dataset.routeGroup;
   };
   const onEnd = (event: AnimationEvent) => {
     if (event.target !== event.currentTarget) return;

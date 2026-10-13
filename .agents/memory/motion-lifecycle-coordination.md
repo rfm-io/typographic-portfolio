@@ -1,13 +1,13 @@
 ---
 name: Motion lifecycle coordination
-description: Browser lifecycle pitfalls when decorating immediate Wouter navigation with native snapshots
+description: Why route transitions are incoming-only, and lifecycle pitfalls for immediate Wouter decoration
 ---
 
-Handle a native view transition's ready rejection as well as its finished promise, separately from genuine destination-update failures.
+Keep route presentation incoming-only rather than snapshotting independently positioned outgoing content.
 
-**Why:** Skipping a transition or resizing during it can reject ready even when navigation succeeds. An unhandled rejection triggers the development error overlay and blocks otherwise working controls.
+**Why:** Slow-motion review revealed old sidebar text, CV text, and thumbnail snapshots overlaid on unrelated destination headings and imagery. A fully opaque new title still looked broken because source snapshots painted above it. Native capture also deferred the otherwise synchronous route commit.
 
-**How to apply:** When changing native transition coordination, exercise rapid navigation and viewport changes and assert no browser errors.
+**How to apply:** Do not restore per-element outgoing snapshots for ordinary route polish. Keep the live destination legible immediately and focus only its content; verify rapid navigation and resizing without leftover overlays.
 
 Decoration mounted synchronously during a link click must not interpret that same bubbling click as a new interruption.
 

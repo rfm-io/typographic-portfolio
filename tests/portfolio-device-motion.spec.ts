@@ -74,7 +74,10 @@ test("unsupported routes use incoming-only decoration and clear it on a live pre
   const card = page.locator(".portfolio-project-card").first();
   if (isMobile) await card.tap();
   else await card.click();
-  await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+  await expect(page.locator("aside p[data-route-playing]").first()).toBeAttached();
+  expect(await page.locator("h1").evaluate((element) => ({
+    opacity: getComputedStyle(element).opacity, filter: getComputedStyle(element).filter,
+  }))).toEqual({ opacity: "1", filter: "none" });
   await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.getAnimations().some(
     (animation) => !!(animation.effect as KeyframeEffect)?.pseudoElement,
@@ -91,48 +94,27 @@ test("unsupported routes use incoming-only decoration and clear it on a live pre
   expect(errors).toEqual([]);
 });
 
-test("a live preference change skips a real native outgoing snapshot and releases source names", async ({ page, isMobile }) => {
+test("available native transitions never overlay the destination during preference changes", async ({ page, isMobile }) => {
   await page.addInitScript(() => {
     const start = document.startViewTransition?.bind(document);
-    if (!start) return;
-    (window as any).__snapshot = { supported: true, ready: false, finished: false, sources: [] };
-    document.startViewTransition = ((update: () => void) => {
-      const state = (window as any).__snapshot;
-      state.sources = [...document.querySelectorAll<HTMLElement>('[style*="view-transition-name"]')];
-      const transition = start(update);
-      transition.ready.then(() => {
-        for (const animation of document.getAnimations()) {
-          if ((animation.effect as KeyframeEffect)?.pseudoElement?.startsWith("::view-transition-old")) {
-            animation.pause();
-            animation.currentTime = 100;
-          }
-        }
-        state.ready = true;
-      }).catch(() => {});
-      transition.finished.then(() => { state.finished = true; }).catch(() => {});
-      return transition;
+    (window as any).__snapshotCalls = 0;
+    if (start) document.startViewTransition = ((update: () => void) => {
+      (window as any).__snapshotCalls++;
+      return start(update);
     }) as typeof document.startViewTransition;
   });
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  test.skip(!await page.evaluate(() => !!document.startViewTransition), "Engine has no native view transitions; fallback is covered separately.");
   const card = page.locator(".portfolio-project-card").first();
   if (isMobile) await card.tap();
   else await card.click();
-  await expect.poll(() => page.evaluate(() => (window as any).__snapshot.ready)).toBe(true);
-  expect(await page.evaluate(() => (window as any).__snapshot.sources.length)).toBeGreaterThan(0);
-  expect(await page.evaluate(() => document.getAnimations().some(
-    (animation) => (animation.effect as KeyframeEffect)?.pseudoElement?.startsWith("::view-transition-old"),
-  ))).toBe(true);
+  await expect(page.locator("h1")).toBeVisible();
+  expect(await page.evaluate(() => (window as any).__snapshotCalls)).toBe(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => page.evaluate(() => (window as any).__snapshot.finished)).toBe(true);
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter(
     (animation) => !!(animation.effect as KeyframeEffect)?.pseudoElement,
   ).length)).toBe(0);
-  expect(await page.evaluate(() => (window as any).__snapshot.sources.every(
-    (element: HTMLElement) => !element.style.getPropertyValue("view-transition-name"),
-  ))).toBe(true);
   await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
   await expect(page.locator("[data-route-playing]")).toHaveCount(0);
   expect(errors).toEqual([]);

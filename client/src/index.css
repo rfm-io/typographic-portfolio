@@ -22,24 +22,13 @@
   --portfolio-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --portfolio-ease-focus: cubic-bezier(0.22, 1, 0.36, 1);
   --portfolio-focus-duration: 700ms;
+  --portfolio-route-duration: 250ms;
   --portfolio-press-duration: 120ms;
   --portfolio-release-duration: 100ms;
   --portfolio-hover-duration: 200ms;
   --portfolio-image-reveal-duration: 900ms;
   --portfolio-ease-image-reveal: cubic-bezier(0.76, 0, 0.24, 1);
 }
-
-/* Only outgoing content gets a snapshot. The live shell and destination stay
-   operable; no default whole-root crossfade or duplicated fixed navigation. */
-html { view-transition-name: none; }
-::view-transition { pointer-events: none; }
-::view-transition-group(*) { animation: none; }
-::view-transition-old(*) {
-  animation: portfolio-route-exit 280ms var(--portfolio-ease-out) both;
-  mix-blend-mode: normal;
-}
-::view-transition-new(*) { animation: none; }
-@keyframes portfolio-route-exit { to { opacity: 0; } }
 
 @layer base {
   * {
@@ -195,12 +184,22 @@ html { view-transition-name: none; }
     animation-name: portfolio-intro-focus;
   }
 
+  /* Route content is legible on its first frame; only first visits start hidden.
+     Headers are excluded by the shared route selector. No stagger/loading gap. */
   [data-route-playing] {
-    animation: portfolio-intro-enter var(--portfolio-focus-duration) var(--portfolio-ease-focus) both;
+    animation: portfolio-intro-route-enter var(--portfolio-route-duration) var(--portfolio-ease-focus) both;
   }
-  [data-route-playing][data-route-group="1"] { animation-delay: 50ms; }
-  [data-route-playing][data-route-group="2"] { animation-delay: 100ms; }
-  [data-route-playing][data-route-kind="image"] { animation-name: portfolio-intro-focus; }
+  [data-route-playing][data-route-kind="image"] { animation-name: portfolio-intro-route-focus; }
+
+  @keyframes portfolio-intro-route-enter {
+    from { opacity: 0.85; filter: blur(2px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+
+  @keyframes portfolio-intro-route-focus {
+    from { filter: blur(2px); }
+    to { filter: blur(0); }
+  }
 
   @keyframes portfolio-intro-enter {
     from {
@@ -285,13 +284,15 @@ html { view-transition-name: none; }
       transform: none;
       transition: none;
     }
-    [data-intro-playing],
-    [data-route-playing] {
+    [data-intro-playing] {
       animation: portfolio-intro-reduced-enter 120ms var(--portfolio-ease-out) both;
     }
 
-    [data-intro-playing][data-intro-step],
-    [data-route-playing][data-route-group] {
+    [data-route-playing] {
+      animation: portfolio-intro-route-reduced-enter 120ms var(--portfolio-ease-out) both;
+    }
+
+    [data-intro-playing][data-intro-step] {
       animation-delay: 0ms;
     }
 
@@ -330,6 +331,11 @@ html { view-transition-name: none; }
     to {
       opacity: 1;
     }
+  }
+
+  @keyframes portfolio-intro-route-reduced-enter {
+    from { opacity: 0.85; }
+    to { opacity: 1; }
   }
 
   @media (max-width: 767px) and (prefers-reduced-motion: reduce) {

@@ -37,7 +37,11 @@ Presentation reveals should feel deliberate without making controls or navigatio
 
 **How to apply (pacing):** Tune presentation timing independently of interaction feedback; preserve reveal triggers and short, movement-free reduced-motion behavior.
 
-Use the biography-before-work grouped introduction for the first visit only, never replaying it on routes or mobile tabs. A separate bounded Eric Sin-inspired route fade-and-focus is approved. Keep navigation and dividers immediately clear.
+Use the biography-before-work grouped introduction for the first visit only, never replaying it on routes or mobile tabs. A separate bounded Eric Sin-inspired route fade-and-focus is approved. Keep identity, wayfinding, and dividers immediately clear; destination content must be legible from its first frame rather than starting fully hidden.
+
+**Why (route continuity):** The user reported that the header disappeared before the rest of the destination looked ready. The slower first-visit presentation should not make ordinary navigation resemble a reload.
+
+**How to apply (route continuity):** Keep page identity out of route decoration and use incoming-only focus, not outgoing snapshots over the destination. Coordinate route-only focus separately from the first-visit introduction and local image readiness.
 
 **Why (first-visit entrance):** The user still found independent reveals rushed and approved an overlapping sequence. The initial subtle blur/stagger also felt too fast; they supplied https://www.ericsin.com/ as the motion/interactions reference.
 

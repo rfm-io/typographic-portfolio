@@ -9,7 +9,7 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
   expect(await image.evaluate((element) => getComputedStyle(element).transitionDuration))
     .toBe("0s");
   expect(await projectCard.evaluate((element) => getComputedStyle(element).transitionDuration))
-    .toBe("0.1s");
+    .toBe("0.1s, 0.2s");
   await projectCard.hover();
   await expect.poll(() => image.evaluate((element) => getComputedStyle(element).transform))
     .toBe("none");
@@ -27,10 +27,10 @@ test("portfolio micro-interactions are subtle and respect reduced motion", async
     duration: getComputedStyle(element).animationDuration,
   }))).toEqual({ name: "none", duration: "0s" });
 
-  const nextLink = page.locator("aside").getByRole("link", { name: "Next →", exact: true });
+  const nextLink = page.getByRole("link", { name: "Back to top ↑", exact: true });
   await nextLink.hover();
   await expect.poll(() => nextLink.locator(".motion-arrow").evaluate(
-    (element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41,
+    (element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m42,
   )).toBeCloseTo(0, 1);
 
   await page.goto("/");
@@ -144,8 +144,9 @@ async function holdPresentation(page: Page, attribute: string) {
         for (const animation of element.getAnimations()) {
           if (animation instanceof CSSAnimation && animation.animationName.startsWith("portfolio-intro")) {
             animation.pause();
-            animation.currentTime = animation.effect?.getTiming().duration === 120
-              ? 60 : Number(element.dataset.introStep ?? 0) * 100 + 160;
+            const duration = animation.effect?.getTiming().duration;
+            animation.currentTime = duration === 120 ? 60
+              : duration === 250 ? 80 : Number(element.dataset.introStep ?? 0) * 100 + 160;
           }
         }
       }
@@ -201,7 +202,11 @@ for (const native of [true, false]) {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("/");
     await page.locator(".portfolio-project-card").first().click();
-    await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+    await expect(page.locator("aside p[data-route-playing]").first()).toBeAttached();
+    await expect(page.locator("h1")).not.toHaveAttribute("data-route-playing");
+    expect(await page.locator("h1").evaluate((element) => ({
+      opacity: getComputedStyle(element).opacity, filter: getComputedStyle(element).filter,
+    }))).toEqual({ opacity: "1", filter: "none" });
     const styles = await page.locator("[data-route-playing]").evaluateAll((elements) => elements.map((element) => {
       const css = getComputedStyle(element);
       return {
@@ -212,8 +217,8 @@ for (const native of [true, false]) {
     }));
     expect(styles.length).toBeGreaterThan(1);
     for (const style of styles) {
-      expect(style.duration).toBe("0.7s");
-      expect(["0s", "0.05s", "0.1s"]).toContain(style.delay);
+      expect(style.duration).toBe("0.25s");
+      expect(style.delay).toBe("0s");
       expect(style.curve).toBe("cubic-bezier(0.22, 1, 0.36, 1)");
       expect(style.transform).toBe("none");
       expect(style.rect).toBeLessThan(844);
@@ -223,7 +228,7 @@ for (const native of [true, false]) {
       (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes().every((frame) => !("opacity" in frame)),
     )).toBe(true);
     // No actionability wait between navigations. The newest history event owns
-    // the destination even if a skipped native update callback runs afterward.
+    // the destination and its decoration, even when React reuses the root.
     await page.evaluate(() => {
       history.pushState(null, "", "/project/2");
       history.pushState(null, "", "/project/3");
@@ -231,7 +236,7 @@ for (const native of [true, false]) {
     await expect(page).toHaveURL(/\/project\/3$/);
     await expect(page.locator("h1")).toHaveText("New Project");
     await expect(page.locator("#project-top")).toHaveCount(1);
-    await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+    await expect(page.locator("aside p[data-route-playing]").first()).toBeAttached();
     await page.keyboard.press("Tab");
     await expect(page.locator("[data-route-playing]")).toHaveCount(0);
     await expect.poll(() => page.evaluate(() =>
@@ -251,7 +256,7 @@ test("Back and Forward restore project reading positions and independent rails",
   const source = await page.evaluate(() => ({
     y: scrollY, rail: document.querySelector<HTMLElement>("[data-project-scroll]")!.scrollTop,
   }));
-  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).click();
+  await page.evaluate(() => history.pushState(null, "", "/project/2"));
   await expect(page.locator("h1")).toHaveText("Second Project");
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();
@@ -276,7 +281,7 @@ test("keyboard routes skip decoration and same-path/hash/modified clicks do not 
   await page.getByRole("link", { name: "Back to top ↑", exact: true }).evaluate((element) => (element as HTMLElement).click());
   await expect(page.locator("[data-route-playing]")).toHaveCount(0);
   const previousPath = page.url();
-  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).dispatchEvent("click", { ctrlKey: true });
+  await page.locator("aside").getByRole("link", { name: "Roque Montez", exact: true }).dispatchEvent("click", { ctrlKey: true });
   expect(page.url()).toBe(previousPath);
   await expect(page.locator("[data-route-playing]")).toHaveCount(0);
 });
@@ -285,17 +290,18 @@ test("route interruption and preference changes release all decorative layers", 
   await holdPresentation(page, "data-route-playing");
   await page.goto("/");
   await page.locator(".portfolio-project-card").first().click();
-  await expect(page.locator("h1[data-route-playing]")).toBeAttached();
-  await page.locator("#project-top").dispatchEvent("scroll");
-  const frames = await page.locator("h1").evaluate((element) =>
-    (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes(),
-  );
+  const subtitle = page.locator("aside p").first();
+  await expect(subtitle).toHaveAttribute("data-route-playing", "");
+  const frames = await subtitle.evaluate((element) => {
+    document.querySelector("#project-top")!.dispatchEvent(new Event("scroll"));
+    return (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes();
+  });
   expect(frames[0].filter).not.toBe("none");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => page.locator("h1").evaluate((element) => element.getAnimations().length)).toBe(0);
-  expect(await page.locator("h1").evaluate((element) => getComputedStyle(element).filter)).toBe("none");
-  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).click();
-  await expect(page.locator("h1[data-route-playing]")).toBeAttached();
+  await expect.poll(() => subtitle.evaluate((element) => element.getAnimations().length)).toBe(0);
+  expect(await subtitle.evaluate((element) => getComputedStyle(element).filter)).toBe("none");
+  await page.evaluate(() => history.pushState(null, "", "/project/2"));
+  await expect(subtitle).toHaveAttribute("data-route-playing", "");
   const reduced = await page.locator("[data-route-playing]").evaluateAll((elements) => elements.map((element) => {
     const css = getComputedStyle(element);
     return { filter: css.filter, transform: css.transform, duration: css.animationDuration, delay: css.animationDelay };
@@ -309,7 +315,7 @@ test("route interruption and preference changes release all decorative layers", 
 test("natural completion adds no settlement; a mid-intro preference change clears blur immediately", async ({ page }) => {
   await holdPresentation(page, "data-intro-playing");
   await page.goto("/");
-  const heading = page.locator('[data-intro-step="0"]').filter({ hasText: "Portfolio" });
+  const heading = page.locator('[data-intro-step="0"]').filter({ hasText: "Work" });
   await expect(heading).toHaveAttribute("data-intro-playing", "");
   await heading.evaluate((element) => element.getAnimations()[0].finish());
   await expect(heading).not.toHaveAttribute("data-intro-playing");
@@ -326,11 +332,11 @@ test("reduced-motion intro interruption settles opacity only and keyboard cancel
   await holdPresentation(page, "data-intro-playing");
   await page.goto("/");
   await expect(page.locator("[data-intro-playing]").first()).toBeAttached();
-  const heading = page.locator('[data-intro-step="0"]').filter({ hasText: "Portfolio" });
-  await page.locator("#portfolio-top").dispatchEvent("pointerdown");
-  const frames = await heading.evaluate((element) =>
-    (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes(),
-  );
+  const heading = page.locator('[data-intro-step="0"]').filter({ hasText: "Work" });
+  const frames = await heading.evaluate((element) => {
+    document.querySelector("#portfolio-top")!.dispatchEvent(new Event("pointerdown"));
+    return (element.getAnimations()[0].effect as KeyframeEffect).getKeyframes();
+  });
   expect(frames.every((frame) => !("filter" in frame) && !("transform" in frame))).toBe(true);
   await page.keyboard.press("Tab");
   expect(await heading.evaluate((element) => element.getAnimations().length)).toBe(0);

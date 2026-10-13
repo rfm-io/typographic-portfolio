@@ -1,5 +1,5 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { decorate, visibleTarget } from "@/lib/portfolio-motion";
+import { decorate, routeTargetSelector, visibleTarget } from "@/lib/portfolio-motion";
 import { routePresentation } from "@/hooks/use-portfolio-route";
 
 const sessionKey = "portfolio-intro-seen";
@@ -31,20 +31,11 @@ export function usePortfolioIntro(rootRef: RefObject<HTMLDivElement | null>, vis
     if (routed && routePresentation.keyboard) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const selector = routed
-      ? "[data-intro-step], [data-route-step], [data-scroll-text]:not(:has([data-intro-step], [data-route-step]))"
+      ? routeTargetSelector
       : "[data-intro-step]";
     const targets = Array.from(root.querySelectorAll<HTMLElement>(selector))
       .filter((element) => visibleTarget(element)
         && !(reduced && (element.dataset.introKind === "image" || element.dataset.routeKind === "image")));
-    if (routed) {
-      for (const element of targets) {
-        element.dataset.routeGroup = String(Math.min(2, Number(element.dataset.routeStep ?? element.dataset.introStep ?? 2)));
-      }
-    }
-    const cleanup = decorate(root, targets, routed ? "data-route-playing" : "data-intro-playing");
-    return () => {
-      cleanup();
-      for (const element of targets) delete element.dataset.routeGroup;
-    };
+    return decorate(root, targets, routed ? "data-route-playing" : "data-intro-playing");
   }, [rootRef, visitKey]);
 }
