@@ -8,9 +8,10 @@ test("hover feedback follows the primary pointer, including after a tap", async 
   }))).toEqual({ fine: !isMobile, coarse: isMobile });
   const card = page.locator(".portfolio-project-card").first();
   const image = card.locator("img");
+  const initialOpacity = await image.evaluate((element) => getComputedStyle(element).opacity);
   await card.hover();
   await expect.poll(() => image.evaluate((element) => getComputedStyle(element).opacity))
-    .toBe(isMobile ? "0.75" : "1");
+    .toBe(initialOpacity);
   if (isMobile) {
     await expect(page.locator(".portfolio-pointer-label[data-visible]")).toHaveCount(0);
     await page.getByRole("button", { name: "INFO", exact: true }).tap();
@@ -22,6 +23,7 @@ test("hover feedback follows the primary pointer, including after a tap", async 
     await card.click();
   }
   await expect(page.locator("h1")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
   const next = page.locator('nav[aria-label="Project navigation"]:visible')
     .getByRole("link", { name: "Next →", exact: true }).first();
   await next.hover();
@@ -35,22 +37,52 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion });
     await page.goto("/");
-    const button = page.getByRole("button", { name: "WORK", exact: true });
+    const button = page.getByRole("button", { name: "INFO", exact: true });
     const box = (await button.boundingBox())!;
+    const initialColor = await button.evaluate((element) => getComputedStyle(element).color);
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     const style = () => button.evaluate((element) => {
       const css = getComputedStyle(element);
-      return { duration: css.transitionDuration, property: css.transitionProperty };
+      return {
+        duration: css.transitionDuration,
+        property: css.transitionProperty,
+        transform: css.transform,
+        transformScale: new DOMMatrixReadOnly(css.transform).a,
+        opacity: css.opacity,
+      };
     });
-    const property = reducedMotion === "reduce" ? "opacity" : "transform";
-    expect(await style()).toEqual({ duration: "0.1s", property });
+    const properties = reducedMotion === "reduce" ? "opacity, color" : "transform, color";
+    expect(await style()).toMatchObject({
+      duration: "0.1s, 0.2s",
+      property: properties,
+    });
+    if (!await page.evaluate(() => matchMedia("(pointer: coarse)").matches)) {
+      await expect.poll(() => button.evaluate((element) => getComputedStyle(element).color))
+        .toBe("rgb(166, 166, 166)");
+    } else {
+      expect(initialColor).toBe("rgb(206, 206, 206)");
+    }
     // Mouse input deliberately holds :active for inspection; coarse-pointer
     // media queries remain in effect. This is not a physical finger measurement.
     await page.mouse.down();
     expect(await button.evaluate((element) => element.matches(":active"))).toBe(true);
-    expect(await style()).toEqual({ duration: "0.12s", property });
+    const pressedStyle = await style();
+    expect(pressedStyle).toMatchObject({
+      duration: "0.12s, 0.2s",
+      property: properties,
+    });
+    if (reducedMotion === "reduce") {
+      await expect.poll(async () => Number((await style()).opacity)).toBeCloseTo(0.78, 2);
+      expect(pressedStyle.transform).toBe("none");
+    } else {
+      await expect.poll(async () => (await style()).transformScale).toBeCloseTo(0.98, 2);
+      expect(pressedStyle.opacity).toBe("1");
+    }
     await page.mouse.up();
-    expect(await style()).toEqual({ duration: "0.1s", property });
+    expect(await style()).toMatchObject({
+      duration: "0.1s, 0.2s",
+      property: properties,
+    });
   });
 }
 

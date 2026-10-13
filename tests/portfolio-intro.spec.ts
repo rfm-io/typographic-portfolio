@@ -36,7 +36,7 @@ for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await holdIntro(page);
     await page.goto("/");
-    const heading = page.locator('[data-intro-step="0"][data-intro-playing]').filter({ hasText: "Portfolio" });
+    const heading = page.locator('[data-intro-step="0"][data-intro-playing]').filter({ hasText: "Work" });
     await expect(heading).toHaveCount(1);
     const before = await heading.boundingBox();
     const groups = await page.locator("[data-intro-playing]").evaluateAll((elements) => elements.map((element) => {
@@ -102,7 +102,7 @@ for (const width of [1280, 390]) {
     });
     await finishIntro(page);
     expect(await heading.count()).toBe(0);
-    const settledHeading = page.getByText("Portfolio", { exact: true });
+    const settledHeading = page.getByText("Work", { exact: true });
     const after = await settledHeading.boundingBox();
     expect(after).toEqual(before);
     expect(await settledHeading.evaluate((element) => getComputedStyle(element).filter)).toBe("none");
@@ -129,6 +129,7 @@ test("route navigation, returning home, and reloading do not replay the introduc
 });
 
 test("a direct case-study visit uses one entrance rather than compounded story motion", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await holdIntro(page);
   await page.goto("/project/1");
   await expect(page.locator('h1[data-intro-playing]')).toBeAttached();
@@ -136,7 +137,8 @@ test("a direct case-study visit uses one entrance rather than compounded story m
     (element) => element.getAnimations().length,
   )).toBe(0);
   await finishIntro(page);
-  await page.locator("aside").getByRole("link", { name: "Next →", exact: true }).click();
+  await page.locator('nav[aria-label="Project navigation"]:visible')
+    .getByRole("link", { name: "Next →", exact: true }).click();
   await expect(page).toHaveURL(/\/project\/2$/);
   await expect(page.locator("[data-intro-playing]")).toHaveCount(0);
   expect(await page.locator(".case-study-story").evaluate(

@@ -27,7 +27,7 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
     duration: getComputedStyle(element).animationDuration,
   }))).toEqual({ name: "mobile-tab-panel-enter", duration: "0.12s" });
 
-  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/project/2");
   const story = page.locator(".case-study-story");
   expect(await story.evaluate((element) => ({
@@ -35,7 +35,7 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
     duration: getComputedStyle(element).animationDuration,
   }))).toEqual({ name: "none", duration: "0s" });
 
-  const previous = page.locator('aside nav[aria-label="Project navigation"]')
+  const previous = page.locator('nav[aria-label="Project navigation"]:visible')
     .getByRole("link", { name: "← Previous", exact: true });
   await previous.hover();
   await expect.poll(() => previous.locator(".motion-arrow").evaluate(
@@ -57,7 +57,7 @@ test("mobile panels, case studies, and project arrows animate accessibly", async
     easing: "ease",
   });
 
-  const standardPrevious = page.locator('aside nav[aria-label="Project navigation"]')
+  const standardPrevious = page.locator('nav[aria-label="Project navigation"]:visible')
     .getByRole("link", { name: "← Previous", exact: true });
   expect(await standardPrevious.locator(".motion-arrow").evaluate(
     (element) => getComputedStyle(element).transitionDuration,
