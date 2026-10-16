@@ -1,15 +1,56 @@
 import { useRef } from "react";
 import { Link } from "wouter";
-import project1 from "@/assets/images/project-1.png";
-import project3 from "@/assets/images/project-3.png";
 import ProfileSidebar, { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
+import { portfolioProjects } from "@/data/portfolio-projects";
 import { usePortfolioPosition } from "@/hooks/use-portfolio-position";
 import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
 import ProjectPointerLabel from "@/components/ProjectPointerLabel";
 
 const projectCardImageClassName = "portfolio-project-image w-full h-full object-cover grayscale brightness-[.7]";
+
+function ProjectCard({ project, index }: {
+  project: (typeof portfolioProjects)[number];
+  index: number;
+}) {
+  const titleId = `project-${project.id}-title`;
+  const descriptionId = `project-${project.id}-description`;
+
+  return (
+    <Link
+      href={`/project/${project.id}`}
+      aria-labelledby={titleId}
+      aria-describedby={descriptionId}
+      className="portfolio-project-card block group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+    >
+      <div className="portfolio-project-thumbnail w-full aspect-[3/2] mb-4 relative overflow-hidden">
+        <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
+        <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
+
+        <PortfolioImage
+          src={project.card.image}
+          alt=""
+          className={projectCardImageClassName}
+          priority={project.card.priority}
+          reveal
+        />
+      </div>
+
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${project.card.hasDivider ? "border-b border-border" : ""} ${project.card.roomyDivider ? "pb-[40px]" : "pb-12"}`}>
+        <div data-scroll-text className="mb-2 md:mb-0">
+          <span id={titleId} className={project.card.uppercaseTitle ? "uppercase" : undefined}>
+            {index + 1}. {project.label}
+          </span>
+        </div>
+        <div id={descriptionId} data-scroll-text>
+          <p className="mb-4"><em>{project.card.lead}</em></p>
+          <p>{project.card.summary}</p>
+        </div>
+      </div>
+    </Link>
+  );
+}
 
 export default function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -57,112 +98,9 @@ export default function Home() {
         </div>
         
         <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
-          {/* Project 1 */}
-          <Link
-            href="/project/1"
-            aria-labelledby="project-1-title"
-            aria-describedby="project-1-description"
-            className="portfolio-project-card block group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          >
-            <div className="portfolio-project-thumbnail w-full aspect-[3/2] mb-4 relative overflow-hidden">
-                {/* Binder Holes */}
-                <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-                
-                <PortfolioImage
-                  src={project1} 
-                  alt="" 
-                  className={projectCardImageClassName}
-                  priority
-                  reveal
-                />
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-[40px]">
-              <div data-scroll-text className="mb-2 md:mb-0">
-                <span id="project-1-title" className="uppercase">1. Sony Ci Workflow</span>
-              </div>
-              <div id="project-1-description" data-scroll-text>
-                <p className="mb-4">
-                  <em>Designing a Seamless VFX Workflow for Film Production</em>
-                </p>
-                <p>
-                  Sony Pictures needed to transform a successful but rough internal proof-of-concept into a production-ready feature within their existing SaaS platform, Ci Media Cloud.
-                </p>
-              </div>
-            </div>
-          </Link>
-          
-          {/* Project 2 */}
-          <Link
-            href="/project/2"
-            aria-labelledby="project-2-title"
-            aria-describedby="project-2-description"
-            className="portfolio-project-card block group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          >
-            <div className="portfolio-project-thumbnail w-full aspect-[3/2] mb-4 relative overflow-hidden">
-                {/* Binder Holes */}
-                <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-                <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-                
-                <PortfolioImage
-                  src={project1} 
-                  alt="" 
-                  className={projectCardImageClassName}
-                  reveal
-                />
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-border pb-12">
-              <div data-scroll-text className="mb-2 md:mb-0">
-                <span id="project-2-title">2. Second Project</span>
-              </div>
-              <div id="project-2-description" data-scroll-text>
-                <p className="mb-4">
-                  <em>Vestibulum Euismod Ultrices, Congue
-                  Suspendisse Aenean Lectus (2024)
-                  Aliquam Faucibus</em>
-                </p>
-                <p>
-                  Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nunc euismod faucibus, porta libero. Curabitur fringilla ornare, duis quis.
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          {/* Project 3 */}
-          <Link
-            href="/project/3"
-            aria-labelledby="project-3-title"
-            aria-describedby="project-3-description"
-            className="portfolio-project-card block group cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          >
-            <div className="portfolio-project-thumbnail w-full aspect-[3/2] mb-4 relative overflow-hidden">
-              <div className="absolute left-4 top-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-              <div className="absolute left-4 bottom-1/3 w-3 h-3 bg-background rounded-full z-10 shadow-inner"></div>
-
-              <PortfolioImage
-                src={project3}
-                alt=""
-                className={projectCardImageClassName}
-                reveal
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-12">
-              <div data-scroll-text className="mb-2 md:mb-0">
-                <span id="project-3-title">3. New Project</span>
-              </div>
-              <div id="project-3-description" data-scroll-text>
-                <p className="mb-4">
-                  <em>Case study in progress</em>
-                </p>
-                <p>
-                  A new project will be added here soon. The placeholder page is ready for the story, process, and outcomes.
-                </p>
-              </div>
-            </div>
-          </Link>
+          {portfolioProjects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
         </div>
         <PortfolioFooter topId="portfolio-top" />
       </div>

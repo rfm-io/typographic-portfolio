@@ -1,57 +1,14 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
-import project2 from "@/assets/images/project-2.png";
-import project3 from "@/assets/images/project-3.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
+import { portfolioProjects } from "@/data/portfolio-projects";
 import { restorePagePosition } from "@/hooks/use-portfolio-route";
 import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
 
-const caseStudies = {
-  "1": {
-    label: "Sony Ci Workflow",
-    title: "Designing a Seamless VFX Workflow for Film Production",
-    subtitle: "Sony Ci Media Cloud",
-    image: project1,
-    imageAlt: "Ci Workflow project illustration",
-    details: [
-      { label: "Client", value: "Sony Pictures" },
-      { label: "Role", value: "Product Designer (Consultant)" },
-      { label: "Scope", value: "UX/UI, UX Writing, Email Design" },
-      { label: "Outcome", value: "Shipped as a commercially available feature announced at NAB 2022; deployed across multiple Screen Gems productions." },
-    ],
-  },
-  "2": {
-    label: "Second Project",
-    title: "Second Project",
-    subtitle: "Case study in progress",
-    image: project2,
-    imageAlt: "Second project placeholder",
-    details: [
-      { label: "Client", value: "To be added" },
-      { label: "Role", value: "To be added" },
-      { label: "Year", value: "—" },
-      { label: "Status", value: "Draft" },
-    ],
-  },
-  "3": {
-    label: "New Project",
-    title: "New Project",
-    subtitle: "Case study in progress",
-    image: project3,
-    imageAlt: "New project placeholder",
-    details: [
-      { label: "Client", value: "To be added" },
-      { label: "Role", value: "Product Designer" },
-      { label: "Year", value: "—" },
-      { label: "Status", value: "Draft" },
-    ],
-  },
-};
-
-const projectIds = Object.keys(caseStudies);
+const projectIds = portfolioProjects.map(({ id }) => id);
 
 function ProjectNavigation({ previousId, nextId }: { previousId?: string; nextId?: string }) {
   if (!previousId && !nextId) return null;
@@ -117,12 +74,12 @@ export default function Project() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [, params] = useRoute("/project/:id");
   const projectId = params?.id ?? "1";
-  const project = caseStudies[projectId as keyof typeof caseStudies] ?? caseStudies["1"];
+  const project = portfolioProjects.find(({ id }) => id === projectId) ?? portfolioProjects[0];
   useLayoutEffect(() => {
     restorePagePosition(`/project/${projectId}`);
   }, [projectId]);
   usePortfolioReveals(rootRef, projectId);
-  const isSony = projectId === "1";
+  const isSony = project.id === "1";
   const projectIndex = projectIds.indexOf(projectId);
   const previousId = projectIndex > 0 ? projectIds[projectIndex - 1] : undefined;
   const nextId = projectIndex >= 0 ? projectIds[projectIndex + 1] : undefined;
