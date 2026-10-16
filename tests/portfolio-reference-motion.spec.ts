@@ -296,7 +296,7 @@ test("failed body media stays uncovered; visible thumbnails skip their offscreen
   await page.goto("/project/1");
   const body = page.locator("main [data-image-state]").nth(1);
   await expect(body).toHaveAttribute("data-image-state", "error");
-  await expect(body.getByRole("status")).toHaveText("Image unavailable");
+  await expect(body.getByRole("status")).toHaveText("Image unavailable. Reload to try again.");
   expect(await body.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).clipPath)).toBe("none");
   const hero = page.locator("main [data-image-state]").first();
   await expect(hero).toHaveAttribute("data-scroll-reveal", "false");

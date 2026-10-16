@@ -14,3 +14,9 @@ Pointer-lifecycle checks should move the mouse to a visible thumbnail coordinate
 **Why:** Playwright's hover action can scroll a partially visible thumbnail and deliver the scroll event after pointer movement. A follower that correctly hides on scroll then disappears, even though the hover action succeeded.
 
 **How to apply:** Separate intentional scrolling from mouse movement in edge and resize tests. Keep coordinates clear of sticky headers and navigation; use actual rendered bounds to select visible points.
+
+Do not infer the visibility or contrast of a native `outline: auto` focus ring from computed outline color alone.
+
+**Why:** Chromium reported a near-black computed outline on this dark portfolio but painted a clearly visible light native ring. Treating the computed value as the rendered ring would invent an accessibility failure.
+
+**How to apply:** Inspect keyboard-focused browser screenshots before replacing native focus indicators. Measure explicit custom rings separately.

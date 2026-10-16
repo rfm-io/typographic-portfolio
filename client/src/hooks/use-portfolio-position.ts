@@ -8,7 +8,7 @@ const position = {
   panels: { info: 0, cv: 0 },
 };
 
-export function usePortfolioPosition(rootRef: RefObject<HTMLDivElement | null>) {
+export function usePortfolioPosition(rootRef: RefObject<HTMLElement | null>) {
   const [activeTab, setActiveTab] = useState<PortfolioTab>("work");
   const currentTab = useRef<PortfolioTab>("work");
 

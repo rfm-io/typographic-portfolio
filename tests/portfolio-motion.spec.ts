@@ -74,7 +74,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.mouse.move(contactBox.x + 3, contactBox.y + 3);
     await page.mouse.down();
     expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.12s, 0.2s");
-    await expect.poll(() => contact.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.68");
+    await expect.poll(() => contact.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.82");
     await page.mouse.move(0, 0);
     await page.mouse.up();
     expect(await contact.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0.1s, 0.2s");

@@ -9,6 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import Project from "@/pages/Project";
 import NotFound from "@/pages/not-found";
+import { portfolioProjects } from "@/data/portfolio-projects";
 
 function RetiredAboutRoute() {
   useEffect(() => {
@@ -18,6 +19,14 @@ function RetiredAboutRoute() {
 }
 
 function Router() {
+  const [path] = usePortfolioRoute();
+  useLayoutEffect(() => {
+    const project = portfolioProjects.find(({ id }) => path === `/project/${id}`);
+    document.title = project
+      ? `${project.label} — Roque Montez`
+      : "Roque Montez — Portfolio";
+  }, [path]);
+
   return (
     <Switch>
       <Route path="/" component={Home} />

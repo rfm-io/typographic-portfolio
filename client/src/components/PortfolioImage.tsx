@@ -148,11 +148,9 @@ export default function PortfolioImage({
           </span>
         </span>
       </span>
-      {imageState === "error" && (
-        <span className="portfolio-image-error" role="status" aria-live="polite">
-          Image unavailable
-        </span>
-      )}
+      <span className="portfolio-image-error" role="status">
+        {imageState === "error" ? "Image unavailable. Reload to try again." : ""}
+      </span>
     </span>
   );
 }

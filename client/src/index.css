@@ -159,6 +159,20 @@
     line-height: 1.25;
     pointer-events: none;
   }
+  .portfolio-image-error:not(:empty) {
+    left: 0.5rem;
+    width: fit-content;
+    padding: 0.25rem 0.5rem;
+    background: var(--background);
+  }
+
+  .case-study-story :is(p, ul) {
+    max-width: 75ch;
+  }
+
+  :is(#portfolio-top, #project-top) {
+    overflow-wrap: anywhere;
+  }
 
   .motion-arrow {
     display: inline-block;
@@ -268,7 +282,7 @@
   transition-duration: var(--portfolio-press-duration), var(--portfolio-hover-duration);
 }
 :is(#portfolio-top, #project-top) a:active:not(:focus-visible) {
-  opacity: 0.68;
+  opacity: 0.82;
   transition-duration: var(--portfolio-press-duration);
 }
 :is(#portfolio-top, #project-top) a:not(.portfolio-project-card):active:not(:focus-visible) {

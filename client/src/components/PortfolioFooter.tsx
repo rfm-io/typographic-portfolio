@@ -3,7 +3,7 @@ type PortfolioFooterProps = {
 };
 
 export const footerRowClassName = "border-t border-border grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 min-h-[69px] md:min-h-0 pb-[16px] pt-[20px]";
-export const footerTypeClassName = "text-[10px] uppercase tracking-wide text-muted";
+export const footerTypeClassName = "text-[0.625rem] uppercase tracking-wide text-muted";
 
 export default function PortfolioFooter({ topId }: PortfolioFooterProps) {
   return (

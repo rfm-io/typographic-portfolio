@@ -85,15 +85,15 @@ export default function Project() {
   const nextId = projectIndex >= 0 ? projectIds[projectIndex + 1] : undefined;
 
   return (
-    <div ref={rootRef} id="project-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
-      <div className="md:hidden p-4 border-b border-border h-[60px] flex items-center bg-background">
+    <div ref={rootRef} id="project-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[0.6875rem] md:text-[0.75rem] leading-[1.6]">
+      <div className="md:hidden p-4 border-b border-border min-h-[60px] flex items-center bg-background">
         <span className="uppercase tracking-wide">
           <Link href="/">Portfolio</Link>
           {" / "}{project.label}
         </span>
       </div>
       {/* Mobile Navigation (Sticky Bottom) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex flex-wrap gap-4 md:hidden justify-between p-4 px-4 text-[0.6875rem]">
         <Link href="/">← BACK</Link>
         <a
           href={CONTACT_HREF}
@@ -104,7 +104,7 @@ export default function Project() {
       </div>
       {/* Project context stays in view while the story scrolls. */}
       <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:flex md:flex-col md:overflow-hidden bg-background">
-        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center justify-between gap-4 shrink-0">
+        <div className="hidden md:flex p-4 inset-divider min-h-[88px] items-center justify-between gap-4 shrink-0">
           <Link href="/" className="uppercase tracking-wide">Roque Montez</Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
@@ -128,7 +128,7 @@ export default function Project() {
       </aside>
       {/* Story and images fill the wider column. */}
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
-        <div className="hidden md:flex p-4 inset-divider h-[88px] items-center sticky top-0 bg-background z-10">
+        <div className="hidden md:flex p-4 inset-divider min-h-[88px] items-center sticky top-0 bg-background z-10">
           <span className="uppercase tracking-wide">
             <Link href="/">WORK</Link>
             {" / "}{project.label}

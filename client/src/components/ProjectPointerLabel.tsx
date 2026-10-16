@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 
-export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HTMLDivElement | null> }) {
+export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HTMLElement | null> }) {
   const labelRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const root = rootRef.current;

@@ -1,7 +1,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 import { observePortfolioReveal } from "@/lib/portfolio-reveal";
 
-export function usePortfolioReveals(rootRef: RefObject<HTMLDivElement | null>, visit = "home") {
+export function usePortfolioReveals(rootRef: RefObject<HTMLElement | null>, visit = "home") {
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;

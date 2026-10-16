@@ -53,15 +53,15 @@ function ProjectCard({ project, index }: {
 }
 
 export default function Home() {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const { activeTab, selectTab } = usePortfolioPosition(rootRef);
   usePortfolioReveals(rootRef);
 
   return (
-    <div ref={rootRef} id="portfolio-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[11px] md:text-[12px] leading-[1.6]">
+    <main ref={rootRef} id="portfolio-top" aria-label="Portfolio" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[0.6875rem] md:text-[0.75rem] leading-[1.6]">
       <ProjectPointerLabel rootRef={rootRef} />
       {/* Mobile Navigation (Sticky Bottom) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex md:hidden justify-between p-4 px-4 text-[11px]">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex flex-wrap gap-x-4 gap-y-2 md:hidden justify-between p-4 px-4 text-[0.6875rem]">
         <div className="flex gap-4">
           <button 
             onClick={() => selectTab('info')} 
@@ -85,6 +85,7 @@ export default function Home() {
         <a
           href={CONTACT_HREF}
           aria-label="Contact Roque Montez by email"
+          className="ml-auto"
         >
           CONTACT
         </a>
@@ -93,8 +94,8 @@ export default function Home() {
       <ProfileSidebar className={`${activeTab === 'info' ? 'flex' : 'hidden'} md:flex`} />
       {/* Middle Column: Material (Projects) */}
       <div className={`w-full md:w-[50%] md:border-r border-border flex-col min-h-screen ${activeTab === 'work' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center sticky top-0 bg-background z-10">
-          <span className="uppercase tracking-wide">Work</span>
+        <div className="p-4 inset-divider min-h-[60px] md:min-h-[88px] flex items-center sticky top-0 bg-background z-10">
+          <h2 className="uppercase tracking-wide">Work</h2>
         </div>
         
         <div className="p-4 flex flex-col gap-12 md:gap-16 pb-8 md:pb-12">
@@ -105,16 +106,16 @@ export default function Home() {
         <PortfolioFooter topId="portfolio-top" />
       </div>
       {/* Right Column: CV */}
-      <div className={`w-full md:w-[25%] flex-col h-screen sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
-        <div className="p-4 inset-divider h-[60px] md:h-[88px] flex items-center shrink-0">
-          <span className="uppercase tracking-wide">CV</span>
+      <div className={`w-full md:w-[25%] min-w-0 flex-col h-dvh sticky top-0 bg-background z-10 ${activeTab === 'cv' ? 'flex' : 'hidden'} md:flex`}>
+        <div className="p-4 inset-divider min-h-[60px] md:min-h-[88px] flex items-center shrink-0">
+          <h2 className="uppercase tracking-wide">CV</h2>
         </div>
         
-        <div data-portfolio-scroll="cv" className="p-4 overflow-y-auto flex-grow pb-20 md:pb-8">
+        <div data-portfolio-scroll="cv" role="region" aria-label="CV" tabIndex={0} className="@container min-h-0 p-4 overflow-y-auto flex-grow pb-20 md:pb-8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground">
           {/* Education */}
-          <div data-scroll-text className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
-            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Education</div>
-            <div className="col-span-2 flex flex-col gap-6">
+          <div data-scroll-text className="grid grid-cols-1 md:@min-[18rem]:grid-cols-3 gap-4 border-b border-border pb-8 mb-8">
+            <h3 className="col-span-1 mb-2 md:@min-[18rem]:mb-0 uppercase md:normal-case">Education</h3>
+            <div className="col-span-1 md:@min-[18rem]:col-span-2 min-w-0 flex flex-col gap-6">
               <div>
                 Vestibulum Euismod Ultrices<br/>
                 (Congue)<br/>
@@ -133,9 +134,9 @@ export default function Home() {
           </div>
           
           {/* Employment */}
-          <div data-scroll-text className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8">
-            <div className="col-span-1 mb-2 md:mb-0 uppercase md:normal-case">Employment</div>
-            <div className="col-span-2 flex flex-col gap-6">
+          <div data-scroll-text className="grid grid-cols-1 md:@min-[18rem]:grid-cols-3 gap-4 pb-8">
+            <h3 className="col-span-1 mb-2 md:@min-[18rem]:mb-0 uppercase md:normal-case">Employment</h3>
+            <div className="col-span-1 md:@min-[18rem]:col-span-2 min-w-0 flex flex-col gap-6">
               <div>
                 Vestibulum Ultricies<br/>
                 Suspendisse Aenean<br/>
@@ -181,6 +182,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
