@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { observePortfolioReveal } from "@/lib/portfolio-reveal";
 
 type PortfolioImageProps = {
@@ -10,6 +10,9 @@ type PortfolioImageProps = {
 };
 
 type ImageState = "loading" | "loaded" | "error";
+
+// Remember decoded assets for this document, not failed or pending requests.
+const decodedSources = new Set<string>();
 
 export default function PortfolioImage({
   src,
@@ -24,7 +27,7 @@ export default function PortfolioImage({
   const [revealed, setRevealed] = useState(true);
   const [scrollReveal, setScrollReveal] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const image = imageRef.current;
     if (!image) return;
 
@@ -33,10 +36,18 @@ export default function PortfolioImage({
 
     const markLoaded = () => {
       if (cancelled) return;
+      // Reuse decoded pixels before the destination's first paint.
+      if (decodedSources.has(src) && image.naturalWidth > 0) {
+        setImageState("loaded");
+        return;
+      }
       if (typeof image.decode === "function") {
         image.decode().then(
           () => {
-            if (!cancelled) setImageState("loaded");
+            if (!cancelled) {
+              decodedSources.add(src);
+              setImageState("loaded");
+            }
           },
           () => {
             if (!cancelled) {
@@ -45,11 +56,15 @@ export default function PortfolioImage({
           },
         );
       } else {
+        if (image.naturalWidth > 0) decodedSources.add(src);
         setImageState(image.naturalWidth > 0 ? "loaded" : "error");
       }
     };
     const markError = () => {
-      if (!cancelled) setImageState("error");
+      if (!cancelled) {
+        decodedSources.delete(src);
+        setImageState("error");
+      }
     };
 
     image.addEventListener("load", markLoaded);
@@ -66,7 +81,7 @@ export default function PortfolioImage({
     };
   }, [src]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root || !reveal) {
       setRevealed(true);
@@ -116,10 +131,6 @@ export default function PortfolioImage({
     >
       <span
         className="portfolio-image-reveal"
-        data-intro-step={priority ? "2" : undefined}
-        data-intro-kind={priority ? "image" : undefined}
-        data-route-step="2"
-        data-route-kind="image"
       >
         <span className="portfolio-image-crop">
           <span className="portfolio-image-zoom">

@@ -1,6 +1,6 @@
 - [Portfolio reference direction](portfolio-reference-direction.md) — Cargo reference guides the dark editorial treatment, not a literal copy; keep case-study and home rails aligned.
 - [Drizzle release alignment](drizzle-release-alignment.md) — keep Kit and ORM on matching release channels; use direct Zod validation until compatible drizzle-zod support exists.
-- [Motion lifecycle coordination](motion-lifecycle-coordination.md) — incoming-only routes avoid overlapping source snapshots; guard initiating clicks and reused-animation lifecycle.
+- [Motion lifecycle coordination](motion-lifecycle-coordination.md) — outgoing snapshots previously overlapped unrelated destination content; preserve one live route and reading positions.
 - [Preview browser testing](preview-browser-testing.md) — distinguish injected-script failures and hover auto-scrolling from application regressions.
 - [Browser motion verification](browser-motion-verification.md) — browser launch is not rendering; emulated pointer checks cannot sign off physical-device smoothness.
 - [Pointer follower timing](pointer-follower-timing.md) — use one high-resolution clock for pointer events and animation-frame timestamps, including deterministic rate tests.

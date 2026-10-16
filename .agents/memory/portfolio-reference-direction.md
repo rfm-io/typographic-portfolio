@@ -31,39 +31,23 @@ Interaction polish should preserve the existing layout rather than redesigning i
 
 **How to apply (motion):** Use the installed Motion guidance for animation work; reserve a library change for interactions that actually need it.
 
-Presentation reveals should feel deliberate without making controls or navigation slower.
+Portfolio motion is viewport-led, not route-entry-led. Content already visible on first load, route arrival, or mobile-tab selection should appear in place; reserve entrance motion for content below the viewport until it is approached.
 
-**Why (pacing):** The user found the existing content reveals too quick and requested a modest pacing adjustment, not a new animation system.
+**Why:** The user said visible content should appear immediately while below-fold content should have motion, then rejected blur and text-settle page transitions.
 
-**How to apply (pacing):** Tune presentation timing independently of interaction feedback; preserve reveal triggers and short, movement-free reduced-motion behavior.
+**How to apply:** Keep route and tab changes immediate. Reuse the existing viewport-triggered text and image reveals only for offscreen content; preserve keyboard access, reduced-motion behavior, and restored reading positions.
 
-Use the biography-before-work grouped introduction for the first visit only, never replaying it on routes or mobile tabs. A separate bounded Eric Sin-inspired route fade-and-focus is approved. Keep identity, wayfinding, and dividers immediately clear; destination content must be legible from its first frame rather than starting fully hidden.
+Below-fold text and images may use the existing scroll reveal; image reveal is a crop and slight scale settle, never a separate opacity fade.
 
-**Why (route continuity):** The user reported that the header disappeared before the rest of the destination looked ready. The slower first-visit presentation should not make ordinary navigation resemble a reload.
+**Why:** The user wants offscreen content to have motion but found image loading and transition flashes jarring.
 
-**How to apply (route continuity):** Keep page identity out of route decoration and use incoming-only focus, not outgoing snapshots over the destination. Coordinate route-only focus separately from the first-visit introduction and local image readiness.
+**How to apply:** Classify targets after layout and position restoration. Visible content skips the reveal; offscreen content reveals on approach. Keep loading containers transparent and never hide already-decoded pixels.
 
-**Why (first-visit entrance):** The user still found independent reveals rushed and approved an overlapping sequence. The initial subtle blur/stagger also felt too fast; they supplied https://www.ericsin.com/ as the motion/interactions reference.
+Mobile section changes are immediate. When a selected pane becomes visible, only content within it that remains below the viewport may animate later as it enters view.
 
-**How to apply (first-visit entrance):** Use Eric Sin's more pronounced blur-to-focus and deliberate biography-before-work cadence as the motion reference, not as a layout or content reference. Animate only initially visible content, never wait for all images to load, and let reading or interaction end the decorative sequence. Returning to work should not replay it.
+**Why:** The user wants in-view content to load directly and offscreen content to reveal as it is encountered.
 
-Route changes may use a separate quiet departure and incoming focus, not the biography-first sequence. Mobile tabs remain incoming-only short fades.
-
-**Why (route presentation):** The user subsequently requested page transitions modeled on https://www.ericsin.com/ while preserving the existing layout and prompt controls.
-
-**How to apply (route presentation):** Treat route presentation as a separate ownership path, replacing whole-story entrance rather than stacking it. Restore browsing positions before choosing visible targets; decoding remains the sole image-opacity owner.
-
-Only real case-study body media gets the bottom-up mask and subtle zoom-out. Homepage project summaries use one-time text reveals; thumbnails keep local readiness feedback without scroll clipping.
-
-**Why (scroll imagery):** The user approved adopting reference sections 1–7 only where actual portfolio content matches. The integration contract supersedes the earlier "most of the placeholder" trigger and limits body-media treatment to real story images, not homepage thumbnails or placeholder boxes.
-
-**How to apply (scroll imagery):** Match the reference's coupled bottom-up mask and restrained zoom-out, gated by encounter and decoding. Use the story's 8% visibility with an 80px inset and the homepage's 10% text trigger, adapting the visibility budget for tall targets and short viewports. Keep presentation, image readiness and pointer feedback separate; never hide restored reading content or add absent UI merely to copy the reference. Reduced motion keeps content immediately available.
-
-For mobile section switching, animate only the incoming pane and hide the outgoing pane immediately.
-
-**Why (pane transitions):** Crossfading two full-height panes while both remain in the page layout can temporarily stack screens and shift the scroll position.
-
-**How to apply (pane transitions):** Keep section visibility changes immediate; use a brief entry-only effect rather than delaying removal for an exit animation.
+**How to apply:** Do not add a pane entrance or exit fade. Preserve the active section indicator and its scroll position.
 
 The dedicated About page and its navigation are removed for now; do not restore them unless the user asks.
 
@@ -76,6 +60,12 @@ Homepage thumbnail hover must preserve its resting image appearance; the pointer
 **Why (thumbnail feedback):** The user explicitly removed the hover-driven image opacity change because the existing cursor and label already provide enough feedback, and requested a light label with dark text.
 
 **How to apply (thumbnail feedback):** Do not reintroduce hover changes to thumbnail opacity, brightness, filters, scale, or position. Keep image readiness, route presentation, and story-media reveals as separate behaviors.
+
+Loading image containers should stay transparent, without an opacity fade when decoding completes.
+
+**Why (loading backgrounds):** The user found colored blocks and late image fades jarring, especially during route changes.
+
+**How to apply (loading backgrounds):** Reserve space without a contrasting background. Show decoded pixels as soon as available; offscreen media may still use its viewport-triggered crop and scale reveal.
 
 Each homepage project teaser is one link spanning its thumbnail, title, and summary. Keep the link's accessible name concise, expose the summary as its description, and keep the custom pointer follower on the thumbnail only.
 

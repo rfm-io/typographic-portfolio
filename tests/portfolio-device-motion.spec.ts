@@ -86,19 +86,9 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
-test("unsupported routes use incoming-only decoration and clear it on a live preference change", async ({ page, isMobile }) => {
+test("pointer and touch route arrivals show visible content immediately", async ({ page, isMobile }) => {
   await page.addInitScript(() => {
     Object.defineProperty(document, "startViewTransition", { value: undefined, configurable: true });
-    new MutationObserver((records) => {
-      for (const { target } of records) {
-        const element = target as HTMLElement;
-        if (!element.hasAttribute("data-route-playing")) continue;
-        for (const animation of element.getAnimations()) {
-          animation.pause();
-          animation.currentTime = 160;
-        }
-      }
-    }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-route-playing"] });
   });
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -106,23 +96,29 @@ test("unsupported routes use incoming-only decoration and clear it on a live pre
   const card = page.locator(".portfolio-project-card").first();
   if (isMobile) await card.tap();
   else await card.click();
-  await expect(page.locator("aside p[data-route-playing]").first()).toBeAttached();
+  await expect(page.locator("#project-top")).toHaveCount(1);
+  await expect(page.locator(".portfolio-page-focus, [data-page-focus]")).toHaveCount(0);
+  await expect(page.locator("[data-route-playing], [data-intro-playing]")).toHaveCount(0);
   expect(await page.locator("h1").evaluate((element) => ({
-    opacity: getComputedStyle(element).opacity, filter: getComputedStyle(element).filter,
-  }))).toEqual({ opacity: "1", filter: "none" });
+    opacity: getComputedStyle(element).opacity,
+    filter: getComputedStyle(element).filter,
+    transform: getComputedStyle(element).transform,
+    animation: getComputedStyle(element).animationName,
+  }))).toEqual({ opacity: "1", filter: "none", transform: "none", animation: "none" });
+  expect(await page.locator(".case-study-story").evaluate((element) => element.getAnimations().length)).toBe(0);
   await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.getAnimations().some(
     (animation) => !!(animation.effect as KeyframeEffect)?.pseudoElement,
   ))).toBe(false);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator("[data-route-playing]")).toHaveCount(0);
+  await expect(page.locator("[data-page-focus]")).toHaveCount(0);
   await expect.poll(() => page.locator("h1").evaluate((element) => ({
     animations: element.getAnimations().length,
     filter: getComputedStyle(element).filter,
     transform: getComputedStyle(element).transform,
   }))).toEqual({ animations: 0, filter: "none", transform: "none" });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(page.locator("[data-route-playing]")).toHaveCount(0);
+  await expect(page.locator("[data-page-focus], [data-intro-playing], [data-route-playing]")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

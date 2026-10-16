@@ -137,10 +137,10 @@ for (const width of [720, 1600]) {
 }
 
 for (const width of [1280, 390]) {
-  test(`summary and story reveals are one-time and geometry stays stable at ${width}px`, async ({ page }) => {
+  test(`offscreen summary and story reveals are one-time and geometry stays stable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 600 });
     await page.goto("/");
-    const summary = page.locator("[data-scroll-text]").last();
+    const summary = page.locator("#project-3-description");
     await expect(summary).toHaveAttribute("data-reveal-pending", "");
     await summary.evaluate((element) => {
       const rect = element.getBoundingClientRect();
@@ -291,7 +291,7 @@ test("missing intersection and native transition APIs never hide story content",
   expect(await page.locator("[data-scroll-text]").last().evaluate((element) => getComputedStyle(element).opacity)).toBe("1");
 });
 
-test("failed body media stays uncovered; heroes and thumbnail surfaces have no scroll mask", async ({ page }) => {
+test("failed body media stays uncovered; visible thumbnails skip their offscreen reveal", async ({ page }) => {
   await page.route("**/project-1.png", (route) => route.abort());
   await page.goto("/project/1");
   const body = page.locator("main [data-image-state]").nth(1);
@@ -303,7 +303,8 @@ test("failed body media stays uncovered; heroes and thumbnail surfaces have no s
   await expect(hero.locator("img")).toHaveAttribute("decoding", "async");
   await expect(hero.locator("img")).toHaveAttribute("fetchpriority", "high");
   await page.goto("/");
-  await expect(page.locator('[data-scroll-reveal="true"]')).toHaveCount(0);
+  await expect(page.locator('a.portfolio-project-card[href="/project/1"] [data-scroll-reveal="true"]')).toHaveCount(0);
+  await expect(page.locator('a.portfolio-project-card[href="/project/3"] [data-scroll-reveal="true"]')).toHaveCount(1);
   expect(await page.locator(".portfolio-project-card img").evaluateAll((images) => images.every((image) => (image as HTMLImageElement).decoding === "async"))).toBe(true);
 });
 

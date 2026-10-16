@@ -2,10 +2,9 @@ import { createContext, useContext, useLayoutEffect, useState, type ReactNode } 
 import { flushSync } from "react-dom";
 import { navigate } from "wouter/use-browser-location";
 
-export const routePresentation = { active: false, keyboard: false, history: false };
+export const routePresentation = { history: false };
 const LocationContext = createContext<[string, typeof navigate]>([location.pathname, navigate]);
 export const usePortfolioRoute = () => useContext(LocationContext);
-const supported = (path: string) => path === "/" || /^\/project\/[^/]+$/.test(path);
 const pagePositions = new Map<string, { y: number; rail: number }>();
 const readingRail = "[data-project-scroll], [data-about-scroll]";
 
@@ -27,18 +26,14 @@ export function PortfolioRoutes({ children }: { children: ReactNode }) {
     const change = (event: Event) => {
       const destination = location.pathname;
       if (destination === currentPath) return;
-      const source = currentPath;
-      currentPath = destination;
       window.dispatchEvent(new Event("portfolio-save-position"));
-      pagePositions.set(source, {
+      pagePositions.set(currentPath, {
         y: scrollY,
         rail: document.querySelector<HTMLElement>(readingRail)?.scrollTop ?? 0,
       });
-      routePresentation.active = supported(source) && supported(destination);
-      routePresentation.keyboard = keyboard;
       routePresentation.history = event.type === "popstate";
-      // Incoming-only presentation: source snapshots overlap unrelated columns
-      // and delay the commit. Keep the handoff immediate and the header clear.
+      currentPath = destination;
+      // Route changes are immediate; scroll reveals animate below-fold content.
       flushSync(() => setPath(destination));
       const focused = document.activeElement;
       if (keyboard && (focused === document.body || !focused?.isConnected)) {

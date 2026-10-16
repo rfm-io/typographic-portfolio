@@ -6,7 +6,6 @@ import project3 from "@/assets/images/project-3.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
-import { usePortfolioIntro } from "@/hooks/use-portfolio-intro";
 import { restorePagePosition } from "@/hooks/use-portfolio-route";
 import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
 
@@ -78,11 +77,11 @@ function PlaceholderCaseStudy() {
     <div className="border-t border-border pt-4">
       <div className="space-y-12">
            <div data-scroll-text>
-             <h3 data-route-step="1" className="uppercase tracking-wide mb-6">OVERVIEW</h3>
-             <p data-route-step="2">
+             <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+             <p>
               <em>This case study is a placeholder for a future project.</em>
             </p>
-             <p data-route-step="2" className="mt-6">
+             <p className="mt-6">
               Add the project context, your role, the problem you addressed, and the outcome here. The page structure is ready for the full story.
             </p>
           </div>
@@ -122,7 +121,6 @@ export default function Project() {
   useLayoutEffect(() => {
     restorePagePosition(`/project/${projectId}`);
   }, [projectId]);
-  usePortfolioIntro(rootRef, projectId);
   usePortfolioReveals(rootRef, projectId);
   const isSony = projectId === "1";
   const projectIndex = projectIds.indexOf(projectId);
@@ -153,18 +151,18 @@ export default function Project() {
           <Link href="/" className="uppercase tracking-wide">Roque Montez</Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
-          <h1 data-intro-step="0" className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
+          <h1 data-scroll-text className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
           </h1>
-          <p data-intro-step="1" className="mt-3 text-muted">{project.subtitle}</p>
+          <p data-scroll-text className="mt-3 text-muted">{project.subtitle}</p>
 
           <div className="border-t border-border mt-8 pt-4">
-            <h2 data-intro-step="1" className="uppercase tracking-wide mb-4">Project details</h2>
+            <h2 data-scroll-text className="uppercase tracking-wide mb-4">Project details</h2>
             <dl>
               {project.details.map(({ label, value }) => (
-                <div key={label} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
-                  <dt data-intro-step="1" className="text-muted">{label}</dt>
-                  <dd data-intro-step="1" className="min-w-0">{value}</dd>
+                <div key={label} data-scroll-text className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
+                  <dt className="text-muted">{label}</dt>
+                  <dd className="min-w-0">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -182,7 +180,7 @@ export default function Project() {
         
         <div key={projectId} className="case-study-story p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
           {/* Header Image */}
-          <div className="bg-media w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
+          <div className="w-full aspect-[4/3] md:aspect-[16/9] relative overflow-hidden">
             <PortfolioImage
               src={project.image}
               alt={project.imageAlt}
@@ -198,8 +196,8 @@ export default function Project() {
               <div className="space-y-12">
                 {/* Introduction */}
                 <div data-scroll-text>
-                  <h3 data-intro-step="3" className="uppercase tracking-wide mb-6">OVERVIEW</h3>
-                  <div data-intro-step="3" className="space-y-6">
+                  <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+                  <div className="space-y-6">
                     <p>
                       <em>Sony Pictures needed to transform a successful but rough internal proof-of-concept — a system for automating VFX "pulls" and "pushes" — into a production-ready feature within their existing SaaS platform, Ci Media Cloud.</em>
                     </p>
@@ -230,7 +228,7 @@ export default function Project() {
                 </div>
 
                 {/* Full Width Image Mid-case study */}
-                <div className="bg-media w-full aspect-[21/9] relative overflow-hidden my-8">
+                <div className="w-full aspect-[21/9] relative overflow-hidden my-8">
                   <PortfolioImage src={project1} alt="Ci Workflow visual study" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" reveal />
                 </div>
 
@@ -367,10 +365,10 @@ export default function Project() {
           
           {/* Additional Images Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-             <div className="bg-media w-full aspect-square relative overflow-hidden">
+             <div className="w-full aspect-square relative overflow-hidden">
                <PortfolioImage src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" reveal />
              </div>
-             <div className="bg-media w-full aspect-[4/3] md:aspect-square relative overflow-hidden">
+             <div className="w-full aspect-[4/3] md:aspect-square relative overflow-hidden">
                <PortfolioImage src={project1} alt="Ci Workflow additional visual" className="w-full h-full object-cover brightness-[.75] opacity-80 grayscale" reveal />
              </div>
           </div>

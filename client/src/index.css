@@ -21,8 +21,6 @@
   --media: #343434;
   --portfolio-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --portfolio-ease-focus: cubic-bezier(0.22, 1, 0.36, 1);
-  --portfolio-focus-duration: 700ms;
-  --portfolio-route-duration: 250ms;
   --portfolio-press-duration: 120ms;
   --portfolio-release-duration: 100ms;
   --portfolio-hover-duration: 200ms;
@@ -80,6 +78,10 @@
     height: 100%;
   }
 
+  .portfolio-image-frame {
+    transition: none;
+  }
+
   .portfolio-image-crop {
     overflow: hidden;
     clip-path: inset(0);
@@ -103,20 +105,8 @@
     transition: none;
   }
 
-  .portfolio-image-frame {
-    opacity: 0;
-    transition: opacity 240ms var(--portfolio-ease-out);
-  }
-
-  .portfolio-image-root[data-image-state="loaded"] .portfolio-image-frame {
-    opacity: 1;
-  }
-
-  /* Readiness supplies opacity, while the media wrapper alone owns unmasking.
-     No second opacity entrance behind the clip/scale. Errors stay uncovered. */
-  .portfolio-image-root[data-scroll-reveal="true"] .portfolio-image-frame {
-    transition: none;
-  }
+  /* Decoding makes visible images available immediately; offscreen media
+     animates only through its viewport-triggered crop and scale reveal. */
   .portfolio-image-root[data-image-state="error"] .portfolio-image-crop {
     clip-path: none !important;
     transition: none !important;
@@ -159,68 +149,6 @@
     height: 100%;
   }
 
-  /* First-visit presentation follows the reference's 700ms blurIn cadence.
-     A brief identity/bio lead-in precedes the work, rather than slowing controls.
-     Removing the attribute restores ordinary styles and releases blur layers. */
-  [data-intro-playing] {
-    animation: portfolio-intro-enter var(--portfolio-focus-duration) var(--portfolio-ease-focus) 50ms both;
-  }
-
-  [data-intro-playing][data-intro-step="1"] {
-    animation-delay: 100ms;
-  }
-
-  [data-intro-playing][data-intro-step="2"] {
-    animation-delay: 250ms;
-  }
-
-  [data-intro-playing][data-intro-step="3"] {
-    animation-delay: 310ms;
-  }
-
-  [data-intro-playing][data-intro-kind="image"] {
-    /* Decoding owns the sole image-opacity fade. Focus runs alongside it,
-       so cached or late images never wait through two sequential fades. */
-    animation-name: portfolio-intro-focus;
-  }
-
-  /* Route content is legible on its first frame; only first visits start hidden.
-     Headers are excluded by the shared route selector. No stagger/loading gap. */
-  [data-route-playing] {
-    animation: portfolio-intro-route-enter var(--portfolio-route-duration) var(--portfolio-ease-focus) both;
-  }
-  [data-route-playing][data-route-kind="image"] { animation-name: portfolio-intro-route-focus; }
-
-  @keyframes portfolio-intro-route-enter {
-    from { opacity: 0.85; filter: blur(2px); }
-    to { opacity: 1; filter: blur(0); }
-  }
-
-  @keyframes portfolio-intro-route-focus {
-    from { filter: blur(2px); }
-    to { filter: blur(0); }
-  }
-
-  @keyframes portfolio-intro-enter {
-    from {
-      opacity: 0;
-      filter: blur(8px);
-    }
-    to {
-      opacity: 1;
-      filter: blur(0);
-    }
-  }
-
-  @keyframes portfolio-intro-focus {
-    from {
-      filter: blur(8px);
-    }
-    to {
-      filter: blur(0);
-    }
-  }
-
   .portfolio-image-error {
     position: absolute;
     right: 0.5rem;
@@ -251,22 +179,6 @@
     }
   }
 
-  @media (max-width: 767px) {
-    .mobile-tab-active {
-      animation: mobile-tab-panel-enter 220ms var(--portfolio-ease-out);
-    }
-  }
-
-  @keyframes mobile-tab-panel-enter {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     [data-scroll-text][data-reveal-pending],
     [data-scroll-playing] {
@@ -284,23 +196,6 @@
       transform: none;
       transition: none;
     }
-    [data-intro-playing] {
-      animation: portfolio-intro-reduced-enter 120ms var(--portfolio-ease-out) both;
-    }
-
-    [data-route-playing] {
-      animation: portfolio-intro-route-reduced-enter 120ms var(--portfolio-ease-out) both;
-    }
-
-    [data-intro-playing][data-intro-step] {
-      animation-delay: 0ms;
-    }
-
-    [data-intro-playing][data-intro-kind="image"],
-    [data-route-playing][data-route-kind="image"] {
-      animation: none;
-    }
-
     .portfolio-image-root[data-scroll-reveal="true"] .portfolio-image-crop,
     .portfolio-image-root[data-scroll-reveal="true"]:is([data-revealed="false"], [data-image-state="loading"]) .portfolio-image-crop {
       clip-path: none;
@@ -314,34 +209,10 @@
       transition: none;
     }
 
-    .portfolio-image-frame {
-      transition-duration: 120ms;
-    }
-
     .motion-arrow {
       transition: opacity 120ms var(--portfolio-ease-out);
     }
 
-  }
-
-  @keyframes portfolio-intro-reduced-enter {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes portfolio-intro-route-reduced-enter {
-    from { opacity: 0.85; }
-    to { opacity: 1; }
-  }
-
-  @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-    .mobile-tab-active {
-      animation-duration: 120ms;
-    }
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {

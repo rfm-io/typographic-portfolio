@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("images reserve space while loading and fade in after decoding", async ({ page }) => {
+test("images reserve space and appear without a second fade after decoding", async ({ page }) => {
   let release!: () => void;
   const responseGate = new Promise<void>((resolve) => { release = resolve; });
   await page.route("**/project-1.png", async (route) => {
@@ -11,19 +11,13 @@ test("images reserve space while loading and fade in after decoding", async ({ p
   const card = page.locator('a.portfolio-project-card[href="/project/1"]');
   const image = card.locator("[data-image-state]");
   await expect(image).toHaveAttribute("data-image-state", "loading");
+  expect(await image.evaluate((element) => getComputedStyle(element.parentElement!).backgroundColor))
+    .toBe("rgba(0, 0, 0, 0)");
   await expect(image).toHaveAttribute("data-revealed", "true");
   expect(await image.locator(".portfolio-image-frame").evaluate((element) => {
     const style = getComputedStyle(element);
-    return {
-      duration: style.transitionDuration,
-      delay: style.transitionDelay,
-      easing: style.transitionTimingFunction,
-    };
-  })).toEqual({
-    duration: "0.24s",
-    delay: "0s",
-    easing: "cubic-bezier(0.23, 1, 0.32, 1)",
-  });
+    return { opacity: style.opacity, transition: style.transitionProperty, duration: style.transitionDuration };
+  })).toEqual({ opacity: "1", transition: "none", duration: "0s" });
   const before = await card.boundingBox();
   expect(before!.height).toBeGreaterThan(200);
   await expect(card.locator("img")).toHaveAttribute("loading", "eager");
@@ -38,6 +32,63 @@ test("images reserve space while loading and fade in after decoding", async ({ p
 });
 
 for (const width of [1280, 390]) {
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    test(`decoded images never reblank or replay a fade during navigation (${width}px, ${reducedMotion})`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.emulateMedia({ reducedMotion });
+      await page.goto("/");
+      const card = page.locator(".portfolio-project-card").first();
+      await expect(card.locator("[data-image-state]")).toHaveAttribute("data-image-state", "loaded");
+      await expect.poll(() => card.locator(".portfolio-image-frame").evaluate(
+        (element) => getComputedStyle(element).opacity,
+      )).toBe("1");
+      const arrival = await card.evaluate((element) => {
+        const decode = HTMLImageElement.prototype.decode;
+        (window as any).repeatDecodes = 0;
+        HTMLImageElement.prototype.decode = function () {
+          if (this.src.includes("project-1.png")) {
+            (window as any).repeatDecodes++;
+            // An unnecessary decode must not hide already-visible pixels.
+            return new Promise<void>(() => {});
+          }
+          return decode.call(this);
+        };
+        (element as HTMLAnchorElement).click();
+        const root = document.querySelector("#project-top [data-image-state]")!;
+        const frame = root.querySelector(".portfolio-image-frame")!;
+        return {
+          state: root.getAttribute("data-image-state"),
+          entry: root.getAttribute("data-image-entry"),
+          opacity: getComputedStyle(frame).opacity,
+          transition: getComputedStyle(frame).transitionProperty,
+          animations: frame.getAnimations().length,
+        };
+      });
+      expect(arrival).toEqual({
+        state: "loaded", entry: null, opacity: "1", transition: "none", animations: 0,
+      });
+      await page.goBack();
+      await expect(page.locator("#portfolio-top")).toHaveCount(1);
+      const frames = await card.evaluate(async (element) => {
+        const samples = [];
+        for (let frame = 0; frame < 6; frame++) {
+          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+          const root = element.querySelector("[data-image-state]")!;
+          const image = root.querySelector(".portfolio-image-frame")!;
+          samples.push({
+            state: root.getAttribute("data-image-state"),
+            opacity: getComputedStyle(image).opacity,
+            animations: image.getAnimations().length,
+          });
+        }
+        return samples;
+      });
+      expect(frames.every((frame) => frame.state === "loaded" && frame.opacity === "1"
+        && frame.animations === 0)).toBe(true);
+      expect(await page.evaluate(() => (window as any).repeatDecodes)).toBe(0);
+    });
+  }
+
   test(`story images uncover upward while zooming out once at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/project/1");
@@ -199,9 +250,9 @@ test("mobile panes remember Work and the independently scrolled CV", async ({ pa
 test("below-the-fold images reveal once and reading text is never hidden", async ({ page }) => {
   await page.goto("/");
   const lastImage = page.locator('a.portfolio-project-card[href="/project/3"] [data-image-state]');
-  await expect(lastImage).toHaveAttribute("data-revealed", "true");
+  await expect(lastImage).toHaveAttribute("data-revealed", "false");
   expect(await lastImage.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).clipPath))
-    .toBe("inset(0px)");
+    .toBe("inset(100% 0px 0px)");
   await page.locator('a.portfolio-project-card[href="/project/3"]').scrollIntoViewIfNeeded();
   await expect(lastImage).toHaveAttribute("data-revealed", "true");
   await expect(lastImage).toHaveAttribute("data-image-state", "loaded");
@@ -213,9 +264,9 @@ test("below-the-fold images reveal once and reading text is never hidden", async
       easing: style.transitionTimingFunction,
     };
   })).toEqual({
-    duration: "0s",
+    duration: "0.9s",
     delay: "0s",
-    easing: "ease",
+    easing: "cubic-bezier(0.76, 0, 0.24, 1)",
   });
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(lastImage).toHaveAttribute("data-revealed", "true");
@@ -294,7 +345,7 @@ test("touch presses give feedback without sticky image zoom, and reduced motion 
     )).toBe("0.12s");
     expect(await lastImage.locator(".portfolio-image-frame").evaluate(
       (element) => getComputedStyle(element).transitionDuration,
-    )).toBe("0.12s");
+    )).toBe("0s");
   } finally {
     await context.close();
   }
