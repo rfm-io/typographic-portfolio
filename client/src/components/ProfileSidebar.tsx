@@ -8,19 +8,12 @@ type ProfileSidebarProps = {
 export const CONTACT_HREF = "mailto:hello@studio.com";
 
 export default function ProfileSidebar({ className = "", showContent = true }: ProfileSidebarProps) {
-  const [time, setTime] = useState("");
-  const [clockPaused, setClockPaused] = useState(false);
+  const [time, setTime] = useState(() => new Date());
 
   useEffect(() => {
-    if (clockPaused) return;
-    const updateTime = () => {
-      setTime(new Date().toLocaleTimeString("en-US", { hour12: false }));
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(interval);
-  }, [clockPaused]);
+  }, []);
 
   return (
     <aside
@@ -43,11 +36,17 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
           </a>
         </div>
 
-        <div className="mt-auto pt-8 pb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-muted">
-          <span className="tabular-nums">{time}</span>
-          <button type="button" onClick={() => setClockPaused((paused) => !paused)} className="min-h-6">
-            {clockPaused ? "Resume clock" : "Pause clock"}
-          </button>
+        <div className="mt-auto pt-8 pb-4 flex flex-col gap-2 text-muted">
+          <span className="text-[10px] uppercase tracking-wide">Local time · Los Angeles</span>
+          <time className="tabular-nums" dateTime={time.toISOString()}>
+            {new Intl.DateTimeFormat("en-US", {
+              timeZone: "America/Los_Angeles",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hour12: false,
+            }).format(time)}
+          </time>
         </div>
       </div>}
     </aside>
