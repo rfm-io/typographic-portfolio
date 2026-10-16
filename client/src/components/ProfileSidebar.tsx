@@ -36,15 +36,14 @@ export default function ProfileSidebar({ className = "", showContent = true }: P
           </a>
         </div>
 
-        <div className="mt-auto pt-8 pb-4 flex flex-col gap-2 text-muted">
-          <span className="text-[10px] uppercase tracking-wide">Local time · Los Angeles</span>
+        <div className="mt-auto pt-8 pb-4 text-muted">
           <time className="tabular-nums" dateTime={time.toISOString()}>
+            Los Angeles •{" "}
             {new Intl.DateTimeFormat("en-US", {
               timeZone: "America/Los_Angeles",
-              hour: "2-digit",
+              hour: "numeric",
               minute: "2-digit",
-              second: "2-digit",
-              hour12: false,
+              hour12: true,
             }).format(time)}
           </time>
         </div>
