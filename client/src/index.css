@@ -40,12 +40,6 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-normal;
   }
-
-  #portfolio-top :is(h2, h3),
-  #project-top :is(h2, .case-study-story h3) {
-    font-size: 1.125em;
-    line-height: 1.3;
-  }
 }
 
 @layer components {
@@ -175,18 +169,6 @@
 
   .case-study-story :is(p, ul) {
     max-width: 75ch;
-    font-family: var(--font-brand);
-    text-align: start;
-    line-height: 1.65;
-    text-wrap: pretty;
-  }
-
-  #portfolio-top :is(.portfolio-project-card p, [data-portfolio-scroll="info"] p) {
-    max-width: 75ch;
-    font-family: var(--font-brand);
-    text-align: start;
-    line-height: 1.65;
-    text-wrap: pretty;
   }
 
   :is(#portfolio-top, #project-top) {
