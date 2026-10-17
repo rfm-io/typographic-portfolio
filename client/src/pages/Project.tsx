@@ -113,7 +113,7 @@ export default function Project() {
           </h1>
           <p data-scroll-text className="mt-3 text-muted">{project.subtitle}</p>
 
-          <div className="border-t border-border mt-8 pt-4">
+          <div className="border-border mt-8 pt-4 border-t-[0px]">
             <dl>
               {project.details.map(({ label, value }) => (
                 <div key={label} data-scroll-text className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
