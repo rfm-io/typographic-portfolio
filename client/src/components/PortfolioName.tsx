@@ -1,6 +1,6 @@
 export default function PortfolioName() {
   return (
-    <span className="font-brand font-bold uppercase tracking-wide">
+    <span className="font-mono font-normal uppercase tracking-wide">
       Roque Montez
     </span>
   );
