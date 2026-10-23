@@ -108,12 +108,12 @@ export default function Project() {
           <Link href="/" className="font-brand uppercase tracking-wide">Roque Montez</Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
-          <p data-scroll-text className="mb-3 text-muted">{project.subtitle}</p>
           <h1 data-scroll-text className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
             {project.title}
           </h1>
+          <p data-scroll-text className="mt-3 text-muted">{project.subtitle}</p>
 
-          <div className="border-border mt-8 pt-4 border-t-[0px]">
+          <div className="border-t border-border mt-8 pt-4">
             <dl>
               {project.details.map(({ label, value }) => (
                 <div key={label} data-scroll-text className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
