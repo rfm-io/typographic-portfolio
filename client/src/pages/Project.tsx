@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
+import PortfolioName from "@/components/PortfolioName";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
 import { portfolioProjects } from "@/data/portfolio-projects";
@@ -105,7 +106,7 @@ export default function Project() {
       {/* Project context stays in view while the story scrolls. */}
       <aside className="w-full md:w-[25%] md:shrink-0 md:border-r border-border md:sticky md:top-0 md:h-screen md:flex md:flex-col md:overflow-hidden bg-background">
         <div className="hidden md:flex p-4 inset-divider min-h-[88px] items-center justify-between gap-4 shrink-0">
-          <Link href="/" className="font-brand uppercase tracking-wide">Roque Montez</Link>
+          <Link href="/"><PortfolioName /></Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
           <h1 data-scroll-text className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
