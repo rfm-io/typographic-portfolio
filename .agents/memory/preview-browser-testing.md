@@ -20,3 +20,9 @@ Do not infer the visibility or contrast of a native `outline: auto` focus ring f
 **Why:** Chromium reported a near-black computed outline on this dark portfolio but painted a clearly visible light native ring. Treating the computed value as the rendered ring would invent an accessibility failure.
 
 **How to apply:** Inspect keyboard-focused browser screenshots before replacing native focus indicators. Measure explicit custom rings separately.
+
+The workspace may have Playwright installed without its matching downloaded browser, even when a managed Chromium is available.
+
+**Why:** The default Playwright cache was empty while `/repl/tools/bin/chromium` worked for browser checks.
+
+**How to apply:** Before installing browsers, check for an existing system-managed Chromium and pass its path as `executablePath` for one-off verification.
