@@ -1,21 +1,19 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import PortfolioName from "@/components/PortfolioName";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <main id="portfolio-top" tabIndex={-1} className="min-h-screen flex flex-col">
+      <div className="p-4 inset-divider min-h-[60px] md:min-h-[88px] flex items-center">
+        <Link href="/"><PortfolioName /></Link>
+      </div>
+      <div className="p-4 flex-1 flex flex-col justify-center gap-4 max-w-[48ch]">
+        <h1 className="type-display">Page not found</h1>
+        <p className="text-muted">There's nothing at this address. It may have moved, or the link may be mistyped.</p>
+        <Link href="/" className="group inline-flex items-center gap-1 type-label self-start">
+          <span className="motion-arrow motion-arrow-left">←</span>Back to work
+        </Link>
+      </div>
+    </main>
   );
 }

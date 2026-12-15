@@ -13,6 +13,46 @@
   --color-media: var(--media);
 }
 
+/* ---------- Type system ----------
+   Four styles, one family (DM Mono). Sizes are rem so browser zoom scales them.
+   body     11px mobile / 12px desktop, 1.6       — everything by default
+   label    body size, uppercase, +0.025em        — headings, nav, chrome
+   meta     10px, uppercase, +0.025em             — footer, small print
+   display  18px / 20px from lg, uppercase, 1.35  — case-study title       */
+:root {
+  --type-body: 0.6875rem;
+  --type-body-md: 0.75rem;
+  --type-meta: 0.625rem;
+  --type-display: 1.125rem;
+  --type-display-lg: 1.25rem;
+  --type-leading: 1.6;
+  --type-leading-display: 1.35;
+  --type-tracking-label: 0.025em;
+}
+
+@utility type-label {
+  text-transform: uppercase;
+  letter-spacing: var(--type-tracking-label);
+}
+
+@utility type-meta {
+  font-size: var(--type-meta);
+  line-height: var(--type-leading);
+  text-transform: uppercase;
+  letter-spacing: var(--type-tracking-label);
+}
+
+@utility type-display {
+  font-size: var(--type-display);
+  line-height: var(--type-leading-display);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    font-size: var(--type-display-lg);
+  }
+}
+
 :root {
   --background: #222222;
   --foreground: #cecece;
@@ -33,11 +73,29 @@
     @apply border-border;
   }
   body {
-    @apply font-mono antialiased bg-background text-foreground text-xs leading-normal;
+    @apply font-mono antialiased bg-background text-foreground;
+    font-size: var(--type-body);
+    line-height: var(--type-leading);
   }
-  
+
+  @media (width >= 48rem) {
+    body {
+      font-size: var(--type-body-md);
+    }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-normal;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
+
+  /* One emphasis everywhere: medium weight in full foreground, even inside muted text. */
+  strong, b {
+    font-weight: 500;
+    color: var(--foreground);
   }
 }
 
@@ -170,7 +228,7 @@
     max-width: 75ch;
   }
 
-  :is(#portfolio-top, #project-top) {
+  :is(#portfolio-top, #project-top, #ui-top) {
     overflow-wrap: anywhere;
   }
 
@@ -258,45 +316,45 @@
 }
 
 /* Unlayered feedback intentionally wins over decorative hover utilities. */
-:is(#portfolio-top, #project-top) button {
+:is(#portfolio-top, #project-top, #ui-top) button {
   transition: transform var(--portfolio-release-duration) var(--portfolio-ease-out),
     color var(--portfolio-hover-duration) ease;
   touch-action: manipulation;
 }
-:is(#portfolio-top, #project-top) a {
+:is(#portfolio-top, #project-top, #ui-top) a {
   transition: opacity var(--portfolio-release-duration) var(--portfolio-ease-out);
   touch-action: manipulation;
 }
-:is(#portfolio-top, #project-top) a {
+:is(#portfolio-top, #project-top, #ui-top) a {
   text-decoration-line: none;
   transition: opacity var(--portfolio-release-duration) var(--portfolio-ease-out),
     color var(--portfolio-hover-duration) ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(#portfolio-top, #project-top) :is(a, .portfolio-tab):hover {
+  :is(#portfolio-top, #project-top, #ui-top) :is(a, .portfolio-tab):hover {
     color: var(--muted);
   }
 }
-:is(#portfolio-top, #project-top) button:active:not(:focus-visible) {
+:is(#portfolio-top, #project-top, #ui-top) button:active:not(:focus-visible) {
   transform: scale(0.98);
   transition-duration: var(--portfolio-press-duration), var(--portfolio-hover-duration);
 }
-:is(#portfolio-top, #project-top) a:active:not(:focus-visible) {
+:is(#portfolio-top, #project-top, #ui-top) a:active:not(:focus-visible) {
   opacity: 0.82;
   transition-duration: var(--portfolio-press-duration);
 }
-:is(#portfolio-top, #project-top) a:not(.portfolio-project-card):active:not(:focus-visible) {
+:is(#portfolio-top, #project-top, #ui-top) a:not(.portfolio-project-card):active:not(:focus-visible) {
   transition-duration: var(--portfolio-press-duration), var(--portfolio-hover-duration);
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(#portfolio-top, #project-top) button {
+  :is(#portfolio-top, #project-top, #ui-top) button {
     transition-property: opacity, color;
   }
-  :is(#portfolio-top, #project-top) button:active:not(:focus-visible) {
+  :is(#portfolio-top, #project-top, #ui-top) button:active:not(:focus-visible) {
     transform: none;
     opacity: 0.78;
   }
 }
-:is(#portfolio-top, #project-top) :is(a, button):focus-visible {
+:is(#portfolio-top, #project-top, #ui-top) :is(a, button):focus-visible {
   transition: none;
 }

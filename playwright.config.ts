@@ -14,7 +14,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         launchOptions: {
-          executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH ?? "/repl/tools/bin/chromium",
+          executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH,
           args: ["--no-sandbox"],
         },
       },
@@ -45,7 +45,7 @@ export default defineConfig({
       use: {
         ...devices["Pixel 7"],
         launchOptions: {
-          executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH ?? "/repl/tools/bin/chromium",
+          executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH,
           args: ["--no-sandbox"],
         },
       },

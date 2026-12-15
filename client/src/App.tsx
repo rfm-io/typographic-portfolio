@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { PortfolioRoutes, usePortfolioRoute } from "@/hooks/use-portfolio-route";
 import { queryClient } from "./lib/queryClient";
@@ -10,6 +10,9 @@ import Home from "@/pages/Home";
 import Project from "@/pages/Project";
 import NotFound from "@/pages/not-found";
 import { portfolioProjects } from "@/data/portfolio-projects";
+
+// Dev-only UI inventory; dropped from production builds.
+const UiKit = import.meta.env.DEV ? lazy(() => import("@/pages/UiKit")) : null;
 
 function RetiredAboutRoute() {
   useEffect(() => {
@@ -32,6 +35,11 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/project/:id" component={Project} />
       <Route path="/about" component={RetiredAboutRoute} />
+      {UiKit && (
+        <Route path="/ui">
+          <Suspense fallback={null}><UiKit /></Suspense>
+        </Route>
+      )}
       <Route component={NotFound} />
     </Switch>
   );

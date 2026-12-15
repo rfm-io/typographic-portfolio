@@ -55,7 +55,7 @@ for (const width of [1280, 768, 390, 320]) {
 test("native browser 200% zoom preserves every home state and project", async () => {
   const extension = path.resolve("tests/fixtures/zoom-extension");
   const context = await chromium.launchPersistentContext("", {
-    executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH ?? "/repl/tools/bin/chromium",
+    executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH,
     headless: true,
     viewport: { width: 1280, height: 844 },
     args: ["--no-sandbox", `--disable-extensions-except=${extension}`, `--load-extension=${extension}`],

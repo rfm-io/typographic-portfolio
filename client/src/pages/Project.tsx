@@ -3,7 +3,9 @@ import { Link, useRoute } from "wouter";
 import project1 from "@/assets/images/project-1.png";
 import { CONTACT_HREF } from "@/components/ProfileSidebar";
 import PortfolioName from "@/components/PortfolioName";
-import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
+import PortfolioFooter from "@/components/PortfolioFooter";
+import ProjectNavigation from "@/components/ProjectNavigation";
+import ProjectDetails from "@/components/ProjectDetails";
 import PortfolioImage from "@/components/PortfolioImage";
 import { portfolioProjects } from "@/data/portfolio-projects";
 import { restorePagePosition } from "@/hooks/use-portfolio-route";
@@ -11,31 +13,12 @@ import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
 
 const projectIds = portfolioProjects.map(({ id }) => id);
 
-function ProjectNavigation({ previousId, nextId }: { previousId?: string; nextId?: string }) {
-  if (!previousId && !nextId) return null;
-
-  return (
-    <nav aria-label="Project navigation" className={`${footerRowClassName} ${footerTypeClassName}`}>
-      {previousId && (
-        <Link href={`/project/${previousId}`} className="group inline-flex items-center justify-self-start text-foreground">
-          <span className="motion-arrow motion-arrow-left">←</span>{" Previous"}
-        </Link>
-      )}
-      {nextId && (
-        <Link href={`/project/${nextId}`} className="group inline-flex items-center col-start-2 justify-self-end text-foreground">
-          {"Next "}<span className="motion-arrow motion-arrow-right">→</span>
-        </Link>
-      )}
-    </nav>
-  );
-}
-
 function PlaceholderCaseStudy() {
   return (
     <div className="border-t border-border pt-4">
       <div className="space-y-12">
            <div data-scroll-text>
-             <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+             <h3 className="type-label mb-6">OVERVIEW</h3>
              <p>
               <em>This case study is a placeholder for a future project.</em>
             </p>
@@ -45,24 +28,24 @@ function PlaceholderCaseStudy() {
           </div>
 
            <div data-scroll-text>
-            <h3 className="uppercase tracking-wide mb-6">THE CHALLENGE</h3>
+            <h3 className="type-label mb-6">THE CHALLENGE</h3>
             <p className="text-muted">
               Describe the product, business, or user challenge that shaped the work.
             </p>
           </div>
 
            <div data-scroll-text>
-            <h3 className="uppercase tracking-wide mb-6">APPROACH & OUTCOME</h3>
+            <h3 className="type-label mb-6">APPROACH & OUTCOME</h3>
             <p className="text-muted">
               Document the process, decisions, collaboration, and measurable result when this project is ready to publish.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-media aspect-square flex items-center justify-center text-muted uppercase">
+            <div className="bg-media aspect-square flex items-center justify-center text-muted type-label">
               Image placeholder
             </div>
-            <div className="bg-media aspect-square flex items-center justify-center text-muted uppercase">
+            <div className="bg-media aspect-square flex items-center justify-center text-muted type-label">
               Image placeholder
             </div>
           </div>
@@ -86,15 +69,15 @@ export default function Project() {
   const nextId = projectIndex >= 0 ? projectIds[projectIndex + 1] : undefined;
 
   return (
-    <div ref={rootRef} id="project-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row text-[0.6875rem] md:text-[0.75rem] leading-[1.6]">
+    <div ref={rootRef} id="project-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row">
       <div className="md:hidden p-4 border-b border-border min-h-[60px] flex items-center bg-background">
-        <span className="uppercase tracking-wide">
-          <Link href="/">Portfolio</Link>
+        <span className="type-label">
+          <Link href="/">Work</Link>
           {" / "}{project.label}
         </span>
       </div>
       {/* Mobile Navigation (Sticky Bottom) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex flex-wrap gap-4 md:hidden justify-between p-4 px-4 text-[0.6875rem]">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 flex flex-wrap gap-4 md:hidden justify-between p-4 px-4">
         <Link href="/">← BACK</Link>
         <a
           href={CONTACT_HREF}
@@ -109,27 +92,20 @@ export default function Project() {
           <Link href="/"><PortfolioName /></Link>
         </div>
         <div data-project-scroll className="p-4 md:flex-1 md:min-h-0 md:overflow-y-auto">
-          <h1 data-scroll-text className="text-lg lg:text-xl leading-snug tracking-tight uppercase break-words">
+          <h1 data-scroll-text className="type-display break-words">
             {project.title}
           </h1>
           <p data-scroll-text className="mt-3 text-muted">{project.subtitle}</p>
 
           <div className="border-t border-border mt-8 pt-4">
-            <dl>
-              {project.details.map(({ label, value }) => (
-                <div key={label} data-scroll-text className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-b border-border py-3 first:pt-0">
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="min-w-0">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <ProjectDetails details={project.details} />
           </div>
         </div>
       </aside>
       {/* Story and images fill the wider column. */}
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
         <div className="hidden md:flex p-4 inset-divider min-h-[88px] items-center sticky top-0 bg-background z-10">
-          <span className="uppercase tracking-wide">
+          <span className="type-label">
             <Link href="/">WORK</Link>
             {" / "}{project.label}
           </span>
@@ -153,7 +129,7 @@ export default function Project() {
               <div className="space-y-12">
                 {/* Introduction */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">OVERVIEW</h3>
+                  <h3 className="type-label mb-6">OVERVIEW</h3>
                   <div className="space-y-6">
                     <p>
                       <em>Sony Pictures needed to transform a successful but rough internal proof-of-concept — a system for automating VFX "pulls" and "pushes" — into a production-ready feature within their existing SaaS platform, Ci Media Cloud.</em>
@@ -169,17 +145,17 @@ export default function Project() {
 
                 {/* The Problem */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">THE PROBLEM</h3>
+                  <h3 className="type-label mb-6">THE PROBLEM</h3>
                   <div className="space-y-6">
                     <p>
                       Major film productions rely on dozens of coordinated file transfers between editorial teams, VFX vendors, and studios — a process called a "VFX pull." Traditionally, this involved a tangle of manual coordination: emails, spreadsheets, multiple file transfer tools, and several people acting as human traffic controllers for critical unreleased assets.
                     </p>
                     <p>The pain points were clear:</p>
                     <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
-                      <li><strong className="text-foreground font-normal">Fragmented communication</strong> across editorial, VFX vendors, studios, and data teams.</li>
-                      <li><strong className="text-foreground font-normal">No single source of truth</strong> for original camera files (OCFs), leading to duplicated assets.</li>
-                      <li><strong className="text-foreground font-normal">High error potential</strong> when hundreds of pulls run concurrently across a production.</li>
-                      <li><strong className="text-foreground font-normal">Wasted creative time</strong> with VFX editors and vendors managing infrastructure instead of doing creative work.</li>
+                      <li><strong>Fragmented communication</strong> across editorial, VFX vendors, studios, and data teams.</li>
+                      <li><strong>No single source of truth</strong> for original camera files (OCFs), leading to duplicated assets.</li>
+                      <li><strong>High error potential</strong> when hundreds of pulls run concurrently across a production.</li>
+                      <li><strong>Wasted creative time</strong> with VFX editors and vendors managing infrastructure instead of doing creative work.</li>
                     </ul>
                   </div>
                 </div>
@@ -191,7 +167,7 @@ export default function Project() {
 
                 {/* My Role */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">MY ROLE & ENGAGEMENT</h3>
+                  <h3 className="type-label mb-6">MY ROLE & ENGAGEMENT</h3>
                   <div className="space-y-6">
                     <p>
                       An internal Sony team had built the initial proof-of-concept, codenamed <strong>Tiburon</strong>, and validated it against a real production. The system worked — but its interface was minimal and utilitarian, built to prove technical feasibility rather than to serve as a scalable product experience.
@@ -210,7 +186,7 @@ export default function Project() {
 
                 {/* Design Challenges */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">DESIGN CHALLENGES</h3>
+                  <h3 className="type-label mb-6">DESIGN CHALLENGES</h3>
                   <div className="space-y-6">
                     <p>
                       <strong>Fitting a Complex Workflow into an Existing Product</strong><br/>
@@ -229,7 +205,7 @@ export default function Project() {
 
                 {/* Understanding the Domain */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">UNDERSTANDING THE DOMAIN</h3>
+                  <h3 className="type-label mb-6">UNDERSTANDING THE DOMAIN</h3>
                   <div className="space-y-6">
                     <p>
                       VFX workflows are deeply specialized. Before designing anything, I needed to understand the mental models of every user in the chain — VFX editors, VFX supervisors, editorial teams, studio executives, and vendor data teams. Each group had different priorities, different vocabularies, and different expectations for what "done" looked like.
@@ -239,16 +215,16 @@ export default function Project() {
                     </p>
                     <p>Key things I learned:</p>
                     <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
-                      <li><strong className="text-foreground font-normal">VFX editors think in shots and sequences, not files and folders.</strong> The system needed to reflect their creative frame of reference, even though it was fundamentally a file management tool.</li>
-                      <li><strong className="text-foreground font-normal">Trust is everything.</strong> When you're handling unreleased film assets worth millions, users need absolute confidence that the right files are going to the right people. Ambiguity in the interface wasn't just a UX problem — it was a security concern.</li>
-                      <li><strong className="text-foreground font-normal">Speed matters, but so does visibility.</strong> Users wanted automation that ran around the clock, but they also needed to see exactly where every pull stood at any moment.</li>
+                      <li><strong>VFX editors think in shots and sequences, not files and folders.</strong> The system needed to reflect their creative frame of reference, even though it was fundamentally a file management tool.</li>
+                      <li><strong>Trust is everything.</strong> When you're handling unreleased film assets worth millions, users need absolute confidence that the right files are going to the right people. Ambiguity in the interface wasn't just a UX problem — it was a security concern.</li>
+                      <li><strong>Speed matters, but so does visibility.</strong> Users wanted automation that ran around the clock, but they also needed to see exactly where every pull stood at any moment.</li>
                     </ul>
                   </div>
                 </div>
 
                 {/* What I Designed */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">WHAT I DESIGNED</h3>
+                  <h3 className="type-label mb-6">WHAT I DESIGNED</h3>
                   <div className="space-y-6">
                     <p>
                       <strong>Workflow Configuration & File Ingest</strong><br/>
@@ -271,19 +247,19 @@ export default function Project() {
 
                 {/* Design Principles I Followed */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">DESIGN PRINCIPLES I FOLLOWED</h3>
+                  <h3 className="type-label mb-6">DESIGN PRINCIPLES I FOLLOWED</h3>
                   <div className="space-y-6">
                     <ul className="list-disc pl-4 space-y-2 text-muted">
-                      <li><strong className="text-foreground font-normal">Seamless over flashy.</strong> The best outcome was for Ci Workflow to feel like it had always been part of the product. No jarring transitions, no new paradigms to learn. Existing Ci users should be able to walk up to it and understand it.</li>
-                      <li><strong className="text-foreground font-normal">Automate the tedious, surface the meaningful.</strong> The system should handle the mechanical work silently, and only interrupt users when there's something that requires their judgment or attention.</li>
-                      <li><strong className="text-foreground font-normal">Clarity builds trust.</strong> Every status indicator, every notification, every label needed to be unambiguous. When you're working with assets for an unreleased film, "probably fine" isn't good enough.</li>
+                      <li><strong>Seamless over flashy.</strong> The best outcome was for Ci Workflow to feel like it had always been part of the product. No jarring transitions, no new paradigms to learn. Existing Ci users should be able to walk up to it and understand it.</li>
+                      <li><strong>Automate the tedious, surface the meaningful.</strong> The system should handle the mechanical work silently, and only interrupt users when there's something that requires their judgment or attention.</li>
+                      <li><strong>Clarity builds trust.</strong> Every status indicator, every notification, every label needed to be unambiguous. When you're working with assets for an unreleased film, "probably fine" isn't good enough.</li>
                     </ul>
                   </div>
                 </div>
 
                 {/* Outcome & Impact */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">OUTCOME & IMPACT</h3>
+                  <h3 className="type-label mb-6">OUTCOME & IMPACT</h3>
                   <div className="space-y-6">
                     <p>
                       Ci Workflow shipped as a commercially available feature within Ci Media Cloud, announced at NAB 2022. On its first two productions alone:
@@ -304,7 +280,7 @@ export default function Project() {
 
                 {/* Reflection */}
                 <div data-scroll-text>
-                  <h3 className="uppercase tracking-wide mb-6">REFLECTION</h3>
+                  <h3 className="type-label mb-6">REFLECTION</h3>
                   <div className="space-y-6">
                     <p>
                       This project reinforced something I come back to often: the best design work in enterprise and B2B products is frequently invisible. The goal wasn't to make something that looked impressive in a portfolio screenshot — it was to make a genuinely complex process feel simple enough that VFX editors could focus on their creative work instead of managing file logistics.

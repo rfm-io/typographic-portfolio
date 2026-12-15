@@ -86,5 +86,5 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       reduced.removeEventListener("change", stop);
     };
   }, [rootRef]);
-  return <span ref={labelRef} className="portfolio-pointer-label" aria-hidden="true">View Details</span>;
+  return <span ref={labelRef} className="portfolio-pointer-label type-label" aria-hidden="true">View Details</span>;
 }

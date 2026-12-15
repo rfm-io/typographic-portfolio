@@ -20,7 +20,6 @@ type PortfolioProject = {
     summary: string;
     image: string;
     priority?: boolean;
-    uppercaseTitle?: boolean;
     hasDivider: boolean;
     roomyDivider?: boolean;
   };
@@ -45,7 +44,6 @@ export const portfolioProjects: PortfolioProject[] = [
       summary: "Sony Pictures needed to transform a successful but rough internal proof-of-concept into a production-ready feature within their existing SaaS platform, Ci Media Cloud.",
       image: project1,
       priority: true,
-      uppercaseTitle: true,
       hasDivider: true,
       roomyDivider: true,
     },
