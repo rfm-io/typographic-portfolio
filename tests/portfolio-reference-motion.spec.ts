@@ -313,7 +313,7 @@ for (const rate of [1, 0.25]) {
     test(`record coordinated story reveal at ${rate}x and ${width}px`, async ({ browser }, testInfo) => {
       const context = await browser.newContext({
         viewport: { width, height: 844 },
-        baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5000",
+        baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173",
         recordVideo: { dir: testInfo.outputPath("recordings"), size: { width, height: 844 } },
       });
       const page = await context.newPage();

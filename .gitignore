@@ -5,3 +5,7 @@ server/public
 vite.config.ts.*
 *.tar.gz
 test-results/
+# local / tooling
+.wrangler
+.env*
+attached_assets/

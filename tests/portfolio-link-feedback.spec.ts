@@ -42,7 +42,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 test("touch devices do not retain text-link hover colors and the active tab remains distinct", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5000",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173",
   });
   try {
     const page = await context.newPage();

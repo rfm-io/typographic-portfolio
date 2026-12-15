@@ -108,7 +108,7 @@ test("tracking is consistent over equal elapsed time at 60Hz and 120Hz", async (
 
 test("follower stays hidden without a fine pointer", async ({ browser }) => {
   const context = await browser.newContext({
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5000",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173",
     viewport: { width: 390, height: 844 },
     isMobile: true,
     hasTouch: true,

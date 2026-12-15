@@ -309,7 +309,7 @@ test("touch presses give feedback without sticky image zoom, and reduced motion 
     viewport: { width: 390, height: 844 },
     isMobile: true,
     hasTouch: true,
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5000",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173",
   });
   const page = await context.newPage();
   try {

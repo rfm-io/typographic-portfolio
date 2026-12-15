@@ -63,7 +63,7 @@ test("native browser 200% zoom preserves every home state and project", async ()
   try {
     const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker");
     const page = await context.newPage();
-    const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5000";
+    const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:5173";
     await page.goto(`${baseURL}/`);
     const initialWidth = await page.evaluate(() => innerWidth);
     await worker.evaluate(async () => {
