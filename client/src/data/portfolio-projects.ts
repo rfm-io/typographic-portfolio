@@ -21,7 +21,6 @@ type PortfolioProject = {
     image: string;
     priority?: boolean;
     hasDivider: boolean;
-    roomyDivider?: boolean;
   };
 };
 
@@ -45,7 +44,6 @@ export const portfolioProjects: PortfolioProject[] = [
       image: project1,
       priority: true,
       hasDivider: true,
-      roomyDivider: true,
     },
   },
   {

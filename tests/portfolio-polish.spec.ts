@@ -163,7 +163,7 @@ test("late scroll images start the mask and zoom together after decoding, withou
   await expect(root).toHaveAttribute("data-image-state", "loading");
   expect(await root.locator(".portfolio-image-crop").evaluate((element) => getComputedStyle(element).clipPath))
     .toBe("inset(100% 0px 0px)");
-  await expect(page.getByRole("heading", { name: "MY ROLE & ENGAGEMENT", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "My role & engagement", exact: true })).toBeVisible();
   release();
   await expect(root).toHaveAttribute("data-image-state", "loaded");
   expect((await card.boundingBox())!.height).toBeCloseTo(before.height, 1);
@@ -275,7 +275,7 @@ test("below-the-fold images reveal once and reading text is never hidden", async
   await expect(visual).toHaveAttribute("data-revealed", "false");
   await visual.scrollIntoViewIfNeeded();
   await expect(visual).toHaveAttribute("data-revealed", "true");
-  await expect(page.getByRole("heading", { name: "OVERVIEW", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Overview", exact: true })).toBeVisible();
 });
 
 test("cached images and changing project image sources settle into a loaded state", async ({ page }) => {

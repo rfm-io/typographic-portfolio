@@ -152,7 +152,7 @@ for (const width of [1280, 390]) {
     await summary.scrollIntoViewIfNeeded();
     expect(await summary.evaluate((element) => element.getAnimations().length)).toBe(0);
     await page.goto("/project/1");
-    const section = page.locator("[data-scroll-text]").filter({ has: page.getByRole("heading", { name: "DESIGN CHALLENGES", exact: true }) });
+    const section = page.locator("[data-scroll-text]").filter({ has: page.getByRole("heading", { name: "Design challenges", exact: true }) });
     await expect(section).toHaveAttribute("data-reveal-pending", "");
     // Small incremental scrolling preserves the presentation budget, unlike a
     // fast reading jump which deliberately settles decorations.

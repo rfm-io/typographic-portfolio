@@ -6,10 +6,16 @@ import PortfolioName from "@/components/PortfolioName";
 import PortfolioFooter from "@/components/PortfolioFooter";
 import ProjectNavigation from "@/components/ProjectNavigation";
 import ProjectDetails from "@/components/ProjectDetails";
+import CaseSection from "@/components/CaseSection";
+import CaseStudyHeader from "@/components/CaseStudyHeader";
 import PortfolioImage from "@/components/PortfolioImage";
 import { portfolioProjects } from "@/data/portfolio-projects";
 import { restorePagePosition } from "@/hooks/use-portfolio-route";
 import { usePortfolioReveals } from "@/hooks/use-portfolio-reveals";
+
+// Header section breadcrumb entries; must match the CaseSection titles below (dev warns on mismatch).
+const sonySectionTitles = ["Overview", "The problem", "My role & engagement", "Design challenges", "Understanding the domain", "What I designed", "Design principles I followed", "Outcome & impact", "Reflection"];
+const placeholderSectionTitles = ["Overview", "The challenge", "Approach & outcome"];
 
 const projectIds = portfolioProjects.map(({ id }) => id);
 
@@ -17,29 +23,26 @@ function PlaceholderCaseStudy() {
   return (
     <div className="border-t border-border pt-4">
       <div className="space-y-12">
-           <div data-scroll-text>
-             <h3 className="type-label mb-6">OVERVIEW</h3>
+           <CaseSection title="Overview">
              <p>
               <em>This case study is a placeholder for a future project.</em>
             </p>
-             <p className="mt-6">
+             <p>
               Add the project context, your role, the problem you addressed, and the outcome here. The page structure is ready for the full story.
             </p>
-          </div>
+           </CaseSection>
 
-           <div data-scroll-text>
-            <h3 className="type-label mb-6">THE CHALLENGE</h3>
-            <p className="text-muted">
+           <CaseSection title="The challenge">
+             <p className="text-muted">
               Describe the product, business, or user challenge that shaped the work.
             </p>
-          </div>
+           </CaseSection>
 
-           <div data-scroll-text>
-            <h3 className="type-label mb-6">APPROACH & OUTCOME</h3>
-            <p className="text-muted">
+           <CaseSection title="Approach & outcome">
+             <p className="text-muted">
               Document the process, decisions, collaboration, and measurable result when this project is ready to publish.
             </p>
-          </div>
+           </CaseSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-media aspect-square flex items-center justify-center text-muted type-label">
@@ -64,6 +67,7 @@ export default function Project() {
   }, [projectId]);
   usePortfolioReveals(rootRef, projectId);
   const isSony = project.id === "1";
+  const sectionTitles = isSony ? sonySectionTitles : placeholderSectionTitles;
   const projectIndex = projectIds.indexOf(projectId);
   const previousId = projectIndex > 0 ? projectIds[projectIndex - 1] : undefined;
   const nextId = projectIndex >= 0 ? projectIds[projectIndex + 1] : undefined;
@@ -71,7 +75,7 @@ export default function Project() {
   return (
     <div ref={rootRef} id="project-top" tabIndex={-1} className="min-h-screen flex flex-col md:flex-row">
       <div className="md:hidden p-4 border-b border-border min-h-[60px] flex items-center bg-background">
-        <span className="type-label">
+        <span data-breadcrumb className="type-label">
           <Link href="/">Work</Link>
           {" / "}{project.label}
         </span>
@@ -104,12 +108,7 @@ export default function Project() {
       </aside>
       {/* Story and images fill the wider column. */}
       <main className="w-full md:w-[75%] min-w-0 flex flex-col min-h-screen">
-        <div className="hidden md:flex p-4 inset-divider min-h-[88px] items-center sticky top-0 bg-background z-10">
-          <span className="type-label">
-            <Link href="/">WORK</Link>
-            {" / "}{project.label}
-          </span>
-        </div>
+        <CaseStudyHeader label={project.label} titles={sectionTitles} />
         
         <div key={projectId} className="case-study-story p-4 pb-8 md:pb-12 flex flex-col gap-8 md:gap-12">
           {/* Header Image */}
@@ -128,10 +127,8 @@ export default function Project() {
           <div className="border-border text-left border-t-[0px] pt-[0px]">
               <div className="space-y-12">
                 {/* Introduction */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">OVERVIEW</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="Overview">
+                  <p>
                       <em>Sony Pictures needed to transform a successful but rough internal proof-of-concept — a system for automating VFX "pulls" and "pushes" — into a production-ready feature within their existing SaaS platform, Ci Media Cloud.</em>
                     </p>
                     <p>
@@ -140,25 +137,21 @@ export default function Project() {
                     <p>
                       The feature, branded <strong>Ci Workflow</strong>, went on to process over 1,750 VFX pulls across 975 shots on its first two productions, and was subsequently rolled out to four additional titles.
                     </p>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* The Problem */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">THE PROBLEM</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="The problem">
+                  <p>
                       Major film productions rely on dozens of coordinated file transfers between editorial teams, VFX vendors, and studios — a process called a "VFX pull." Traditionally, this involved a tangle of manual coordination: emails, spreadsheets, multiple file transfer tools, and several people acting as human traffic controllers for critical unreleased assets.
                     </p>
                     <p>The pain points were clear:</p>
-                    <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 text-muted">
                       <li><strong>Fragmented communication</strong> across editorial, VFX vendors, studios, and data teams.</li>
                       <li><strong>No single source of truth</strong> for original camera files (OCFs), leading to duplicated assets.</li>
                       <li><strong>High error potential</strong> when hundreds of pulls run concurrently across a production.</li>
                       <li><strong>Wasted creative time</strong> with VFX editors and vendors managing infrastructure instead of doing creative work.</li>
                     </ul>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* Full Width Image Mid-case study */}
                 <div className="w-full aspect-[21/9] relative overflow-hidden my-8">
@@ -166,29 +159,24 @@ export default function Project() {
                 </div>
 
                 {/* My Role */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">MY ROLE & ENGAGEMENT</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="My role & engagement">
+                  <p>
                       An internal Sony team had built the initial proof-of-concept, codenamed <strong>Tiburon</strong>, and validated it against a real production. The system worked — but its interface was minimal and utilitarian, built to prove technical feasibility rather than to serve as a scalable product experience.
                     </p>
                     <p>
                       I was brought in as a product design consultant to take Tiburon from POC to a fully integrated feature within Ci Media Cloud. My responsibilities spanned:
                     </p>
-                    <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 text-muted">
                       <li><span className="text-foreground">End-to-end UX/UI design for the workflow configuration, file ingest, and jobs dashboard views.</span></li>
                       <li><span className="text-foreground">UX writing across the product — making VFX-specific terminology accessible without dumbing it down.</span></li>
                       <li><span className="text-foreground">Email notification design — a critical touchpoint for automated delivery.</span></li>
                       <li><span className="text-foreground">Close collaboration with product and engineering throughout implementation.</span></li>
                     </ul>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* Design Challenges */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">DESIGN CHALLENGES</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="Design challenges">
+                  <p>
                       <strong>Fitting a Complex Workflow into an Existing Product</strong><br/>
                       Ci Media Cloud is a broad SaaS platform. Ci Workflow had to feel like it belonged — not like a bolted-on tool with its own design language. This meant working within Ci's existing design system while introducing significant new functionality for complex VFX pulls.
                     </p>
@@ -200,33 +188,27 @@ export default function Project() {
                       <strong>Designing for Multiple User Types</strong><br/>
                       A VFX editor initiating a pull has different needs than a studio executive monitoring asset security, and both differ from a VFX vendor receiving a delivery notification. Each touchpoint had to serve its specific audience clearly.
                     </p>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* Understanding the Domain */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">UNDERSTANDING THE DOMAIN</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="Understanding the domain">
+                  <p>
                       VFX workflows are deeply specialized. Before designing anything, I needed to understand the mental models of every user in the chain — VFX editors, VFX supervisors, editorial teams, studio executives, and vendor data teams. Each group had different priorities, different vocabularies, and different expectations for what "done" looked like.
                     </p>
                     <p>
                       Our client partners led the formal research, but I participated in feedback sessions with a core group of users as we built out each stage of the workflow. These conversations were essential for validating that the design decisions we were making matched how people actually thought about their work — not just how the system processed it technically.
                     </p>
                     <p>Key things I learned:</p>
-                    <ul className="list-disc pl-4 space-y-2 mt-4 text-muted">
+                    <ul className="list-disc pl-4 space-y-2 text-muted">
                       <li><strong>VFX editors think in shots and sequences, not files and folders.</strong> The system needed to reflect their creative frame of reference, even though it was fundamentally a file management tool.</li>
                       <li><strong>Trust is everything.</strong> When you're handling unreleased film assets worth millions, users need absolute confidence that the right files are going to the right people. Ambiguity in the interface wasn't just a UX problem — it was a security concern.</li>
                       <li><strong>Speed matters, but so does visibility.</strong> Users wanted automation that ran around the clock, but they also needed to see exactly where every pull stood at any moment.</li>
                     </ul>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* What I Designed */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">WHAT I DESIGNED</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="What I designed">
+                  <p>
                       <strong>Workflow Configuration & File Ingest</strong><br/>
                       The entry point for creating a VFX pull. Users upload EDLs and reference QuickTime files, configure delivery parameters, and add metadata to provide context for the receiving vendor. I focused on making this flow feel lightweight and sequential — guiding users through what is technically a multi-step process without it feeling like a form. All screens were designed in Figma and iterated on closely with engineering to ensure feasibility within Ci's existing front-end architecture.
                     </p>
@@ -242,26 +224,20 @@ export default function Project() {
                       <strong>UX Writing</strong><br/>
                       Across every surface, I worked to establish language that was precise enough for VFX professionals but accessible enough for anyone in the production who might interact with the system. This meant defining consistent terminology for workflow states, error messages, and instructional copy — bridging the gap between technical system language and the vocabulary production teams actually use.
                     </p>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* Design Principles I Followed */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">DESIGN PRINCIPLES I FOLLOWED</h3>
-                  <div className="space-y-6">
-                    <ul className="list-disc pl-4 space-y-2 text-muted">
+                <CaseSection title="Design principles I followed">
+                  <ul className="list-disc pl-4 space-y-2 text-muted">
                       <li><strong>Seamless over flashy.</strong> The best outcome was for Ci Workflow to feel like it had always been part of the product. No jarring transitions, no new paradigms to learn. Existing Ci users should be able to walk up to it and understand it.</li>
                       <li><strong>Automate the tedious, surface the meaningful.</strong> The system should handle the mechanical work silently, and only interrupt users when there's something that requires their judgment or attention.</li>
                       <li><strong>Clarity builds trust.</strong> Every status indicator, every notification, every label needed to be unambiguous. When you're working with assets for an unreleased film, "probably fine" isn't good enough.</li>
                     </ul>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* Outcome & Impact */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">OUTCOME & IMPACT</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="Outcome & impact">
+                  <p>
                       Ci Workflow shipped as a commercially available feature within Ci Media Cloud, announced at NAB 2022. On its first two productions alone:
                     </p>
                     <ul className="list-disc pl-4 space-y-2 text-muted">
@@ -275,14 +251,11 @@ export default function Project() {
                     <p>
                       The feature was subsequently deployed on four additional productions, and MovieLabs recognized the project as a case study in their 2030 Vision initiative — highlighting its alignment with industry principles around cloud-native workflows, single source of truth, and software-defined automation.
                     </p>
-                  </div>
-                </div>
+                </CaseSection>
 
                 {/* Reflection */}
-                <div data-scroll-text>
-                  <h3 className="type-label mb-6">REFLECTION</h3>
-                  <div className="space-y-6">
-                    <p>
+                <CaseSection title="Reflection">
+                  <p>
                       This project reinforced something I come back to often: the best design work in enterprise and B2B products is frequently invisible. The goal wasn't to make something that looked impressive in a portfolio screenshot — it was to make a genuinely complex process feel simple enough that VFX editors could focus on their creative work instead of managing file logistics.
                     </p>
                     <p>
@@ -291,8 +264,7 @@ export default function Project() {
                     <p>
                       I'm proud that the result felt like a natural part of Ci rather than an afterthought — and that it's still in production, helping real teams ship real movies.
                     </p>
-                  </div>
-                </div>
+                </CaseSection>
               </div>
           </div>
           
