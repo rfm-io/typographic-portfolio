@@ -4,6 +4,8 @@ import PortfolioName from "@/components/PortfolioName";
 import PortfolioFooter, { footerRowClassName, footerTypeClassName } from "@/components/PortfolioFooter";
 import PortfolioImage from "@/components/PortfolioImage";
 import ProjectCard, { projectCardImageClassName } from "@/components/ProjectCard";
+import CaseSection from "@/components/CaseSection";
+import RollingText, { type RollDirection } from "@/components/RollingText";
 import ProjectDetails from "@/components/ProjectDetails";
 import ProjectNavigation from "@/components/ProjectNavigation";
 import ProjectPointerLabel from "@/components/ProjectPointerLabel";
@@ -190,8 +192,8 @@ const spacingScale = [
   { px: 16, use: "Column padding p-4, grid gap-4, inset-divider inset" },
   { px: 24, use: "Section heading → body (mb-6), paragraph rhythm (space-y-6)" },
   { px: 32, use: "CV group spacing (pb-8 mb-8), story gap mobile" },
-  { px: 40, use: "Card bottom padding — first card only (roomyDivider)" },
-  { px: 48, use: "Card bottom padding — others (pb-12), story gap desktop, card gap mobile" },
+  { px: 40, use: "Card bottom padding, every card (pb-10)" },
+  { px: 48, use: "Story gap desktop, card gap mobile, case-study section gap" },
   { px: 64, use: "Card gap desktop (md:gap-16)" },
   { px: 88, use: "Column header height desktop (60 mobile)" },
 ];
@@ -303,6 +305,35 @@ function TextEnterReplay() {
   );
 }
 
+function HeaderDemo() {
+  const titles = ["Overview", "The problem", "My role & engagement", "Design challenges"];
+  const [state, setState] = useState<{ index: number; direction: RollDirection }>({ index: -1, direction: 1 });
+  const go = (step: 1 | -1) => setState(({ index }) => ({
+    index: Math.min(titles.length - 1, Math.max(-1, index + step)),
+    direction: step,
+  }));
+  const hasSection = state.index >= 0;
+  return (
+    <div>
+      <div className="border border-border p-4 flex items-center">
+        <p className="type-label flex min-w-0 items-center gap-[1ch] whitespace-nowrap">
+          <span>WORK</span>
+          <span aria-hidden="true">/</span>
+          <span className="shrink-0">Sony Ci Workflow</span>
+          <span aria-hidden="true" className={`transition-opacity duration-200 ${hasSection ? "opacity-100" : "opacity-0"}`}>/</span>
+          <RollingText rollKey={state.index} direction={state.direction}>
+            {hasSection ? titles[state.index] : null}
+          </RollingText>
+        </p>
+      </div>
+      <div className="flex gap-6 mt-3">
+        <button type="button" onClick={() => go(-1)} className="type-label">↑ Previous section</button>
+        <button type="button" onClick={() => go(1)} className="type-label">↓ Next section</button>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- page ---------- */
 
 export default function UiKit() {
@@ -368,13 +399,14 @@ export default function UiKit() {
             <Specimen name="Scale" spec={[["Source", "index.css — Type system"]]} note="Four styles. Use the class, never raw sizes or tracking.">
               <div className="flex flex-col">
                 {[
-                  ["type-display", "Display", "18 / 20px · 1.35 · caps · 0"],
+                  ["type-display", "Display", "18 / 20 / 22px · 1.35 · caps · 0"],
+                  ["type-prose", "Prose", "12 / 13px · 1.65 · as written"],
                   ["", "Body", "11 / 12px · 1.6 · as written (body default)"],
                   ["type-label", "Label", "body size · caps · +0.025em"],
                   ["type-meta", "Meta", "10px · 1.6 · caps · +0.025em"],
                 ].map(([cls, label, values]) => (
                   <div key={label} className="grid grid-cols-[minmax(0,1fr)_minmax(0,14rem)] items-baseline gap-4 border-b border-border py-3 first:pt-0 last:border-b-0">
-                    <span className={cls}>{label === "Body" ? "Designing a seamless workflow" : `${label} — Designing a workflow`}</span>
+                    <span className={cls}>{label === "Body" || label === "Prose" ? `${label} — Designing a seamless workflow` : `${label} — Designing a workflow`}</span>
                     <span className={`${specType} text-muted`}>{cls ? `.${cls}` : "body"} · {values}</span>
                   </div>
                 ))}
@@ -389,6 +421,11 @@ export default function UiKit() {
             <Specimen name="Body" measure spec={[["Class", "none — set on body"], ["Measure", "75ch max in case studies"], ["Wrap", "pretty (no orphans)"]]}>
               <p className="max-w-[75ch]">
                 Major film productions rely on dozens of coordinated file transfers between editorial teams, VFX vendors, and studios — a process called a "VFX pull."
+              </p>
+            </Specimen>
+            <Specimen name="Prose" measure spec={[["Class", <Code>type-prose</Code>], ["Used in", "Case-study section text (CaseSection)"]]} note="One step up from body so long reads are easier, while interface text stays at 12px.">
+              <p className="type-prose max-w-[75ch]">
+                VFX editors think in shots and sequences, not files and folders. The system needed to reflect their creative frame of reference.
               </p>
             </Specimen>
             <Specimen name="Meta" measure spec={[["Class", <Code>type-meta</Code>], ["Used in", "Footer, project navigation"]]}>
@@ -420,7 +457,7 @@ export default function UiKit() {
                 caption="Details rail is sticky with its own scroll; story column scrolls the page."
               />
             </Specimen>
-            <Specimen name="Spacing in use" spec={[["Base", "16px (p-4)"]]} note="Card bottom padding is 40px on the first card and 48px on the rest (roomyDivider), and section headers use mb-6 while CV groups use mb-8.">
+            <Specimen name="Spacing in use" spec={[["Base", "16px (p-4)"]]} note="CV groups use 32px between groups; case-study sections use 48px (space-y-12).">
               <div className="flex flex-col gap-2">
                 {spacingScale.map(({ px, use }) => (
                   <div key={px} className="grid grid-cols-[2.5rem_6rem_minmax(0,1fr)] items-center gap-4">
@@ -486,23 +523,25 @@ export default function UiKit() {
 
           {/* 06 COMPONENTS */}
           <Section id="components" index={5} title="Components">
-            <Specimen name="Project card" spec={[["Source", "components/ProjectCard.tsx"], ["Image", "3:2, two punched dots on the left"], ["Text", "Two columns from md"]]} note="The punch-hole dots are the only rounded shapes on the site.">
+            <Specimen name="Project card" spec={[["Source", "components/ProjectCard.tsx"], ["Image", "3:2, two punched dots on the left"], ["Index", "01, muted, hidden from screen readers"], ["Meta", "Role line; status tag when details has Status"]]} note="The punch-hole dots are the only rounded shapes on the site.">
               <ProjectCard project={sony} index={0} />
             </Specimen>
             <Specimen name="Project details" spec={[["Source", "components/ProjectDetails.tsx"], ["Label column", "72px"]]}>
               <div className="max-w-sm"><ProjectDetails details={sony.details} /></div>
             </Specimen>
-            <Specimen name="Case-study section" spec={[["Heading gap", "24px (mb-6)"], ["Paragraphs", "space-y-6, max 75ch"], ["Source", "Project.tsx (inline, repeated 8×)"]]}>
+            <Specimen name="Case-study section" spec={[["Source", "components/CaseSection.tsx"], ["Layout", "10rem label | prose from lg, stacked below"], ["Label", "Plain type-label, no number"]]} note="Same label | content pattern as the CV and project details.">
               <div className="case-study-story">
-                <h3 className="type-label mb-6">The problem</h3>
-                <div className="space-y-6">
+                <CaseSection title="The problem">
                   <p>Traditionally, this involved a tangle of manual coordination: emails, spreadsheets, and several people acting as human traffic controllers.</p>
                   <ul className="list-disc pl-4 space-y-2 text-muted">
                     <li><strong>Fragmented communication</strong> across editorial, VFX vendors, and studios.</li>
                     <li><strong>No single source of truth</strong> for original camera files.</li>
                   </ul>
-                </div>
+                </CaseSection>
               </div>
+            </Specimen>
+            <Specimen name="Case-study header" spec={[["Source", "components/CaseStudyHeader.tsx, RollingText.tsx"], ["Current", "Last section whose top reached the header’s bottom edge (112px)"], ["Roll", "Section name only: 320ms, ease-out; forward rolls up, back rolls down"], ["Slash", "Fixed; fades in (200ms) when the first section becomes current"], ["Reduced motion", "120ms fade, no movement"]]} note="Keeps the sidebar a pure summary; “where am I” lives in the breadcrumb.">
+              <HeaderDemo />
             </Specimen>
             <Specimen name="CV group" spec={[["Layout", "1 col, 3 cols when column ≥ 18rem"], ["Source", "Home.tsx (inline)"]]}>
               <div className="@container max-w-sm">

@@ -31,6 +31,10 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       if (settled) {
         x = targetX; y = targetY;
       }
+      // Re-measure each frame: the web font can load after activation and widen the label.
+      const bounds = label.getBoundingClientRect();
+      maxX = innerWidth - bounds.width - 8;
+      maxY = innerHeight - bounds.height - 8;
       label.style.transform = `translate3d(${Math.max(8, Math.min(x, maxX))}px, ${Math.max(8, Math.min(y, maxY))}px, 0)`;
       if (!settled) frame = requestAnimationFrame(tick);
     };
@@ -49,9 +53,6 @@ export default function ProjectPointerLabel({ rootRef }: { rootRef: RefObject<HT
       }
       stop();
       active = link;
-      const bounds = label.getBoundingClientRect();
-      maxX = innerWidth - bounds.width - 8;
-      maxY = innerHeight - bounds.height - 8;
       x = targetX; y = targetY;
       lastFrameTime = event.timeStamp;
       label.dataset.visible = "";

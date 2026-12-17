@@ -50,7 +50,7 @@ test("touch devices do not retain text-link hover colors and the active tab rema
     const work = page.getByRole("button", { name: "WORK", exact: true });
     await work.tap();
     await expect(work).toHaveCSS("text-decoration-line", "underline");
-    const project = page.getByRole("link", { name: "1. Sony Ci Workflow", exact: true });
+    const project = page.getByRole("link", { name: "Sony Ci Workflow", exact: true });
     await project.hover();
     expect(await project.evaluate((element) => {
       const css = getComputedStyle(element);
