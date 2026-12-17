@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "typographic-portfolio",
   "compatibility_date": "2026-12-01",
+  // Required for Workers Builds preview URLs (non-production branches). Can stay empty.
+  "previews": {},
   "assets": {
     "directory": "./dist/public",
     "not_found_handling": "single-page-application"
